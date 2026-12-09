@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ current_locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101416">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}{{ _('Scorer') }} — {{ app_name }}{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="scorer-body">
+  <div class="scorer-shell">
+    <header class="scorer-header">
+      <a class="scorer-brand" href="{{ url_for('scorer.console', match_id=match.id) }}">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="32" height="32">
+        <span>{{ app_name }} <strong>{{ _('Scorer') }}</strong></span>
+      </a>
+      <div class="scorer-header-meta">
+        <span id="network-status" class="network-pill">{{ _('Online') }}</span>
+        {% if current_user.is_admin %}
+          <a class="scorer-link" href="{{ url_for('admin_matches.matches') }}">{{ _('Admin') }}</a>
+        {% endif %}
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="scorer-link" type="submit">{{ _('Sign out') }}</button>
+        </form>
+      </div>
+    </header>
+    <main id="main" class="scorer-main">
+      {% include "_flashes.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

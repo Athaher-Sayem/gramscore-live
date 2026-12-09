@@ -165,3 +165,41 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - Scoped scorer permissions are assigned now but enforced when the scoring consoles land in Phases 5–7.
 - Standings depend on the `score_summary` convention and are empty until matches are completed by a scorer.
 - No public tournament, fixture, or match pages yet; those arrive in Phase 8.
+
+## 2026-12-10 — Phase 5: Football scoring
+
+### Branch
+
+- `feature/05-football-scoring`.
+
+### Implemented
+
+- Append-only `match_event` store with per-match sequence, client UUID idempotency, actor, match version, voiding, correction links, and reasons.
+- `football_match_state`, `football_lineup`, and typed `football_event` projection tables.
+- Pure football engine for clock start/pause/resume, period transitions, extra time, stoppage time, goals, own goals, penalty goals, missed penalties, shootout kicks, cards, substitutions, injuries, and full time.
+- Server-authoritative clock that survives refreshes, with period bases and accumulated time.
+- Optimistic concurrency with `expected_version` and `409` conflicts.
+- Undo as a compensating event: the original event and projection are voided, the score is corrected, and history is preserved.
+- Lineup confirmation with starters, substitutes, captain, goalkeeper, roster validation, and ruleset-driven squad sizes.
+- Match and career player statistics derived from non-voided events.
+- Public state API with ETag/`If-None-Match`, scorer event and undo APIs, and player stats API.
+- Dedicated dark, mobile-first football scorer console with large controls, player selection, clock controls, event history, undo, shootout controls, network status, sync time, and player stats.
+- Bengali translations for the scorer interface.
+- Football scoring and API tests.
+
+### Verified results
+
+- `pytest -q`: 139 passed.
+- `pytest --cov=app`: 83% total coverage.
+- `ruff check .` and `ruff format --check .`: clean.
+- Migration `ba45202982bc` applied to the development database and to a freshly reset test schema; `flask db check` reports no pending operations.
+- Integration tests render the scorer console and lineup page and exercise the public state, event, idempotency, conflict, undo, and permission paths.
+
+### Known gaps
+
+- Clock events cannot be undone from the console; an administrative correction workflow is a follow-up.
+- No offline event queue or multi-device conflict reconciliation yet; these belong to Phase 9.
+- The scorer console JavaScript is not browser-tested with Playwright yet; that is part of Phase 10.
+- No public football match page yet; the public state API is ready for Phase 8.
+- No VAR or goal-line technology.
+- `MatchCorrection` is represented by the compensating event, correction link, and reason rather than a separate table.

@@ -325,6 +325,8 @@ Unique `(match_id, side)`, unique `(match_id, entry_id)` (nulls allowed). Knocko
 
 Unique `(match_id, client_uuid)`, unique `(match_id, seq)`. Index `(match_id, created_at)`, `(match_id, event_type)`.
 
+`match_event` is the canonical audit and synchronization record. The typed `football_event` projection is derived from it. Undo creates a new event with `correction_of_id`, marks the target `voided_at`, and sets the football projection's `is_void` flag; nothing is deleted.
+
 ### `match_correction`
 
 - id, match_id, original_event_id, correction_event_id, corrected_by_id, reason, old_payload jsonb, new_payload jsonb, created_at.
@@ -341,7 +343,8 @@ Unique `(match_id, client_uuid)`, unique `(match_id, seq)`. Index `(match_id, cr
 
 One row per match.
 
-- match_id PK/FK, period, period_length_seconds, clock_started_at, accumulated_seconds, is_clock_running, stoppage_seconds, score_a, score_b, shootout_a, shootout_b, status, last_event_seq, updated_at.
+- match_id PK/FK, period, period_length_seconds, period_base_seconds, clock_started_at, accumulated_seconds, is_clock_running, stoppage_seconds, score_a, score_b, shootout_a, shootout_b, status, last_event_seq, updated_at.
+- `period_base_seconds` is the total match time at the start of the current period; the display clock is elapsed time minus this base.
 
 ### `football_lineup`
 

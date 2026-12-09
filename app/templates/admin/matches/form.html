@@ -11,6 +11,9 @@
     <p>{{ match.slug }}</p>
   </div>
   <div class="cluster">
+    {% if match.sport.code == 'football' %}
+      <a class="btn btn-primary" href="{{ url_for('scorer.console', match_id=match.id) }}">{{ _('Score match') }}</a>
+    {% endif %}
     {% if match.tournament %}
       <a class="btn btn-secondary" href="{{ url_for('admin_tournaments.detail', tournament_id=match.tournament.id) }}">{{ _('Back to tournament') }}</a>
     {% endif %}

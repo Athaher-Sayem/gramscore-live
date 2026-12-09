@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GramScore 0.1.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 05:06+0600\n"
+"POT-Creation-Date: 2026-12-10 05:27+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app/__init__.py:180
+#: app/__init__.py:186
 msgid "Your account is inactive. Contact an administrator."
 msgstr "আপনার অ্যাকাউন্ট নিষ্ক্রিয়। একজন প্রশাসকের সাথে যোগাযোগ করুন।"
 
@@ -251,6 +251,10 @@ msgstr "ব্যবহারকারীর নাম বা পাসওয়
 msgid "You have been signed out."
 msgstr "আপনি সাইন আউট হয়েছেন।"
 
+#: app/blueprints/scorer/routes.py:115
+msgid "Lineups saved."
+msgstr "লাইনআপ সংরক্ষিত হয়েছে।"
+
 #: app/templates/_pagination.html:2
 msgid "Pagination"
 msgstr "পৃষ্ঠা বিভাজন"
@@ -284,7 +288,7 @@ msgstr "হোম"
 msgid "Live now"
 msgstr "এখন লাইভ"
 
-#: app/templates/base.html:28
+#: app/templates/base.html:28 app/templates/scorer/base.html:23
 msgid "Admin"
 msgstr "অ্যাডমিন"
 
@@ -391,7 +395,7 @@ msgstr "পাবলিক সাইট দেখুন"
 msgid "Signed in as"
 msgstr "সাইন ইন করেছেন"
 
-#: app/templates/admin/base.html:67
+#: app/templates/admin/base.html:67 app/templates/scorer/base.html:27
 msgid "Sign out"
 msgstr "সাইন আউট"
 
@@ -539,7 +543,7 @@ msgid "Back to locations"
 msgstr "লোকেশন তালিকায় ফিরে যান"
 
 #: app/templates/admin/locations/form.html:18
-#: app/templates/admin/matches/form.html:23
+#: app/templates/admin/matches/form.html:26
 #: app/templates/admin/pairs/form.html:18
 #: app/templates/admin/players/form.html:18
 #: app/templates/admin/rulesets/form.html:18
@@ -550,7 +554,7 @@ msgstr "লোকেশন তালিকায় ফিরে যান"
 #: app/templates/admin/tournaments/fixture_form.html:18
 #: app/templates/admin/tournaments/form.html:21
 #: app/templates/admin/users/form.html:18
-#: app/templates/admin/venues/form.html:18
+#: app/templates/admin/venues/form.html:18 app/templates/scorer/lineups.html:18
 msgid "Please correct the errors below."
 msgstr "নিচের ত্রুটিগুলো সংশোধন করুন।"
 
@@ -583,7 +587,7 @@ msgid "Save location"
 msgstr "লোকেশন সংরক্ষণ করুন"
 
 #: app/templates/admin/locations/form.html:31
-#: app/templates/admin/matches/form.html:45
+#: app/templates/admin/matches/form.html:48
 #: app/templates/admin/pairs/form.html:30
 #: app/templates/admin/players/form.html:49
 #: app/templates/admin/rulesets/form.html:30
@@ -595,7 +599,7 @@ msgstr "লোকেশন সংরক্ষণ করুন"
 #: app/templates/admin/tournaments/fixture_form.html:35
 #: app/templates/admin/tournaments/form.html:52
 #: app/templates/admin/users/form.html:83
-#: app/templates/admin/venues/form.html:52
+#: app/templates/admin/venues/form.html:52 app/templates/scorer/lineups.html:60
 msgid "Cancel"
 msgstr "বাতিল করুন"
 
@@ -705,7 +709,7 @@ msgid "Inactive"
 msgstr "নিষ্ক্রিয়"
 
 #: app/templates/admin/locations/list.html:63
-#: app/templates/admin/matches/list.html:77
+#: app/templates/admin/matches/list.html:82
 #: app/templates/admin/pairs/list.html:56
 #: app/templates/admin/players/list.html:80
 #: app/templates/admin/rulesets/list.html:37
@@ -754,24 +758,29 @@ msgid "Edit match"
 msgstr "ম্যাচ সম্পাদনা"
 
 #: app/templates/admin/matches/form.html:9
+#: app/templates/scorer/football.html:17 app/templates/scorer/lineups.html:9
 msgid "Match"
 msgstr "ম্যাচ"
 
 #: app/templates/admin/matches/form.html:15
+msgid "Score match"
+msgstr "ম্যাচ স্কোর করুন"
+
+#: app/templates/admin/matches/form.html:18
 #: app/templates/admin/tournaments/entry_form.html:13
 #: app/templates/admin/tournaments/fixture_form.html:13
 msgid "Back to tournament"
 msgstr "টুর্নামেন্টে ফিরে যান"
 
-#: app/templates/admin/matches/form.html:17
+#: app/templates/admin/matches/form.html:20
 msgid "Back to fixtures"
 msgstr "ম্যাচসূচিতে ফিরে যান"
 
-#: app/templates/admin/matches/form.html:42
+#: app/templates/admin/matches/form.html:45
 msgid "Side labels are used when a knockout slot is still unknown."
 msgstr "নকআউট স্লট অনিশ্চিত থাকলে সাইড লেবেল ব্যবহার করা হয়।"
 
-#: app/templates/admin/matches/form.html:44
+#: app/templates/admin/matches/form.html:47
 msgid "Save match"
 msgstr "ম্যাচ সংরক্ষণ করুন"
 
@@ -842,23 +851,31 @@ msgstr "ভেন্যু"
 
 #: app/templates/admin/matches/list.html:61
 #: app/templates/admin/tournaments/detail.html:156
+#: app/templates/scorer/base.html:8 app/templates/scorer/base.html:18
+#: app/templates/scorer/football.html:3
 msgid "Scorer"
 msgstr "স্কোরার"
 
 #: app/templates/admin/matches/list.html:72
+#: app/templates/scorer/football.html:3 app/templates/scorer/football.html:18
+#: app/templates/scorer/lineups.html:11
 msgid "vs"
 msgstr "বনাম"
 
-#: app/templates/admin/matches/list.html:86
+#: app/templates/admin/matches/list.html:80
+msgid "Score"
+msgstr "স্কোর"
+
+#: app/templates/admin/matches/list.html:93
 #: app/templates/admin/tournaments/detail.html:176
 msgid "No fixtures yet."
 msgstr "এখনো কোনো ম্যাচসূচি নেই।"
 
-#: app/templates/admin/matches/list.html:87
+#: app/templates/admin/matches/list.html:94
 msgid "Generate fixtures from a tournament or add one manually."
 msgstr "টুর্নামেন্ট থেকে ম্যাচসূচি তৈরি করুন বা ম্যানুয়ালি একটি যোগ করুন।"
 
-#: app/templates/admin/matches/list.html:88
+#: app/templates/admin/matches/list.html:95
 msgid "Open tournaments"
 msgstr "টুর্নামেন্ট দেখুন"
 
@@ -979,6 +996,7 @@ msgstr "সব"
 
 #: app/templates/admin/players/list.html:46
 #: app/templates/admin/teams/roster.html:47
+#: app/templates/scorer/football.html:157
 msgid "Player"
 msgstr "খেলোয়াড়"
 
@@ -1771,4 +1789,158 @@ msgstr "এক্সট্রা, উইকেট ও পূর্ণ স্ক�
 #: app/templates/public/home.html:84
 msgid "Singles and doubles with 21-point, 15-point, and custom rules."
 msgstr "২১ পয়েন্ট, ১৫ পয়েন্ট ও কাস্টম নিয়মে সিঙ্গেলস ও ডাবলস।"
+
+#: app/templates/scorer/base.html:21
+msgid "Online"
+msgstr "অনলাইন"
+
+#: app/templates/scorer/football.html:22
+msgid "Not synced yet"
+msgstr "এখনো সিঙ্ক হয়নি"
+
+#: app/templates/scorer/football.html:24
+msgid "pending"
+msgstr "অপেক্ষমাণ"
+
+#: app/templates/scorer/football.html:26 app/templates/scorer/lineups.html:4
+msgid "Lineups"
+msgstr "লাইনআপ"
+
+#: app/templates/scorer/football.html:32
+msgid "Set both lineups before scoring."
+msgstr "স্কোরিং শুরুর আগে দুই দলের লাইনআপ সেট করুন।"
+
+#: app/templates/scorer/football.html:33
+msgid "Open lineup setup"
+msgstr "লাইনআপ সেটআপ খুলুন"
+
+#: app/templates/scorer/football.html:37
+msgid "Scoreboard"
+msgstr "স্কোরবোর্ড"
+
+#: app/templates/scorer/football.html:60
+msgid "Match clock"
+msgstr "ম্যাচ ঘড়ি"
+
+#: app/templates/scorer/football.html:62
+msgid "Start"
+msgstr "শুরু"
+
+#: app/templates/scorer/football.html:63
+msgid "Pause"
+msgstr "বিরতি"
+
+#: app/templates/scorer/football.html:64
+msgid "Resume"
+msgstr "চালু করুন"
+
+#: app/templates/scorer/football.html:65
+msgid "End period"
+msgstr "পর্ব শেষ"
+
+#: app/templates/scorer/football.html:66
+msgid "Next period"
+msgstr "পরবর্তী পর্ব"
+
+#: app/templates/scorer/football.html:67
+msgid "Extra time"
+msgstr "অতিরিক্ত সময়"
+
+#: app/templates/scorer/football.html:68
+msgid "+ Stoppage"
+msgstr "+ স্টপেজ"
+
+#: app/templates/scorer/football.html:69
+msgid "Full time"
+msgstr "পূর্ণ সময়"
+
+#: app/templates/scorer/football.html:73
+msgid "No player selected"
+msgstr "কোনো খেলোয়াড় নির্বাচন করা হয়নি"
+
+#: app/templates/scorer/football.html:97
+msgid "Record an event"
+msgstr "ইভেন্ট রেকর্ড করুন"
+
+#: app/templates/scorer/football.html:99
+msgid "Goal"
+msgstr "গোল"
+
+#: app/templates/scorer/football.html:100
+msgid "Own goal"
+msgstr "আত্মঘাতী গোল"
+
+#: app/templates/scorer/football.html:101
+msgid "Penalty"
+msgstr "পেনাল্টি"
+
+#: app/templates/scorer/football.html:102
+msgid "Missed pen"
+msgstr "মিস পেনাল্টি"
+
+#: app/templates/scorer/football.html:103
+#: app/templates/scorer/football.html:157
+msgid "Yellow"
+msgstr "হলুদ"
+
+#: app/templates/scorer/football.html:104
+#: app/templates/scorer/football.html:157
+msgid "Red"
+msgstr "লাল"
+
+#: app/templates/scorer/football.html:105
+msgid "Injury"
+msgstr "আঘাত"
+
+#: app/templates/scorer/football.html:109
+msgid "Assist (optional)"
+msgstr "অ্যাসিস্ট (ঐচ্ছিক)"
+
+#: app/templates/scorer/football.html:118
+msgid "Substitute in"
+msgstr "বিকল্প খেলোয়াড়"
+
+#: app/templates/scorer/football.html:126
+msgid "Substitution"
+msgstr "বদল"
+
+#: app/templates/scorer/football.html:131
+msgid "Events"
+msgstr "ইভেন্ট"
+
+#: app/templates/scorer/football.html:143
+msgid "Undo"
+msgstr "আনডু"
+
+#: app/templates/scorer/football.html:147
+msgid "No events yet."
+msgstr "এখনো কোনো ইভেন্ট নেই।"
+
+#: app/templates/scorer/football.html:153
+msgid "Player stats"
+msgstr "খেলোয়াড় পরিসংখ্যান"
+
+#: app/templates/scorer/football.html:157
+msgid "Side"
+msgstr "পক্ষ"
+
+#: app/templates/scorer/football.html:157
+msgid "Goals"
+msgstr "গোল"
+
+#: app/templates/scorer/football.html:157
+msgid "Assists"
+msgstr "অ্যাসিস্ট"
+
+#: app/templates/scorer/lineups.html:10
+msgid "Confirm lineups"
+msgstr "লাইনআপ নিশ্চিত করুন"
+
+#: app/templates/scorer/lineups.html:13
+msgid "Back to scorer"
+msgstr "স্কোরারে ফিরে যান"
+
+#: app/templates/scorer/lineups.html:59
+msgid "Save lineups"
+msgstr "লাইনআপ সংরক্ষণ করুন"
 
