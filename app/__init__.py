@@ -10,8 +10,12 @@ from flask_babel import gettext as _
 from flask_login import current_user, logout_user
 from flask_wtf.csrf import CSRFError
 
-from app.blueprints import admin_blueprints
-from app.blueprints.api import api_bp
+from app.blueprints import (
+    admin_blueprints,
+    api_bp,
+    football_api_bp,
+    scorer_bp,
+)
 from app.blueprints.api.routes import healthz
 from app.blueprints.authentication import auth_bp
 from app.blueprints.public import public_bp
@@ -77,6 +81,8 @@ def create_app(config_name: str | None = None) -> Flask:
     for blueprint in admin_blueprints:
         app.register_blueprint(blueprint)
     app.register_blueprint(api_bp)
+    app.register_blueprint(football_api_bp)
+    app.register_blueprint(scorer_bp)
     app.add_url_rule("/healthz", "healthz", healthz)
 
     _register_error_handlers(app)

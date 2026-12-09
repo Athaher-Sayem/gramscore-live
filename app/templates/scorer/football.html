@@ -1,0 +1,179 @@
+{% extends "scorer/base.html" %}
+
+{% block title %}{{ state.sides.A.display_name }} {{ _('vs') }} {{ state.sides.B.display_name }} — {{ _('Scorer') }}{% endblock %}
+
+{% block content %}
+<div id="scorer"
+     class="scorer-console"
+     data-match-id="{{ match.id }}"
+     data-version="{{ state.match.version }}"
+     data-etag="{{ state.etag }}"
+     data-state-url="{{ state_url }}"
+     data-events-url="{{ events_url }}"
+     data-undo-url="{{ undo_url }}">
+
+  <div class="scorer-match-meta">
+    <div>
+      <p class="eyebrow">{{ state.match.tournament or _('Match') }}</p>
+      <h1>{{ state.sides.A.display_name }} <span class="text-muted">{{ _('vs') }}</span> {{ state.sides.B.display_name }}</h1>
+      <p class="text-muted">{{ state.match.round or '' }} · {{ match.slug }}</p>
+    </div>
+    <div class="scorer-sync">
+      <span id="last-sync">{{ _('Not synced yet') }}</span>
+      <span>·</span>
+      <span><strong id="pending-count">0</strong> {{ _('pending') }}</span>
+      <span>·</span>
+      <a href="{{ lineups_url }}">{{ _('Lineups') }}</a>
+    </div>
+  </div>
+
+  {% if not state.lineups %}
+    <div class="alert alert-warning">
+      {{ _('Set both lineups before scoring.') }}
+      <a href="{{ lineups_url }}">{{ _('Open lineup setup') }}</a>
+    </div>
+  {% endif %}
+
+  <section class="scorer-scoreboard" aria-label="{{ _('Scoreboard') }}">
+    <div class="scorer-team">
+      <span class="team-label">{{ state.sides.A.display_name }}</span>
+    </div>
+    <div class="scorer-score">
+      <span id="score-a">{{ state.score.a }}</span>
+      <span class="score-dash">–</span>
+      <span id="score-b">{{ state.score.b }}</span>
+    </div>
+    <div class="scorer-team scorer-team-right">
+      <span class="team-label">{{ state.sides.B.display_name }}</span>
+    </div>
+    <div class="scorer-clock-row">
+      <span id="clock" class="scorer-clock" data-seconds="{{ state.clock.period_elapsed_seconds }}" data-running="{{ 'true' if state.clock.is_running else 'false' }}">{{ state.clock.clock }}</span>
+      <span id="minute" class="scorer-minute">{{ state.clock.minute }}'</span>
+      <span id="period" class="scorer-period" data-period="{{ state.clock.period }}">P{{ state.clock.period }}</span>
+      <span id="match-status" class="scorer-status">{{ state.status|title }}</span>
+      <span id="shootout" class="scorer-shootout">{% if state.shootout.a or state.shootout.b %}Pens {{ state.shootout.a }} – {{ state.shootout.b }}{% endif %}</span>
+    </div>
+  </section>
+
+  <div id="scorer-error" class="alert alert-danger" hidden></div>
+
+  <section class="scorer-panel" aria-labelledby="clock-heading">
+    <h2 id="clock-heading">{{ _('Match clock') }}</h2>
+    <div class="touch-grid">
+      <button class="touch-btn touch-btn-primary" type="button" data-clock="match_start">{{ _('Start') }}</button>
+      <button class="touch-btn" type="button" data-clock="clock_pause">{{ _('Pause') }}</button>
+      <button class="touch-btn" type="button" data-clock="clock_resume">{{ _('Resume') }}</button>
+      <button class="touch-btn" type="button" data-clock="period_end">{{ _('End period') }}</button>
+      <button class="touch-btn" type="button" data-clock="period_start">{{ _('Next period') }}</button>
+      <button class="touch-btn" type="button" data-clock="extra_time_start">{{ _('Extra time') }}</button>
+      <button class="touch-btn" type="button" data-clock="stoppage_time">{{ _('+ Stoppage') }}</button>
+      <button class="touch-btn touch-btn-danger" type="button" data-clock="full_time">{{ _('Full time') }}</button>
+    </div>
+  </section>
+
+  <p id="selected-player" class="selected-player">{{ _('No player selected') }}</p>
+
+  <div class="player-panels">
+    {% for side, label in [('A', state.sides.A.display_name), ('B', state.sides.B.display_name)] %}
+      <section class="scorer-panel">
+        <h2>{{ label }}</h2>
+        <div class="player-grid">
+          {% for player in state.lineups if player.side == side %}
+            <button class="player-btn" type="button"
+                    data-player-id="{{ player.player_id }}"
+                    data-side="{{ side }}"
+                    data-starter="{{ 'true' if player.is_starter else 'false' }}">
+              <span class="jersey">{{ player.jersey_number if player.jersey_number is not none else '—' }}</span>
+              <span class="player-name">{{ player.player_name }}</span>
+              {% if player.is_captain %}<span class="player-role">C</span>{% endif %}
+              {% if player.is_goalkeeper %}<span class="player-role">GK</span>{% endif %}
+            </button>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+
+  <section class="scorer-panel" aria-labelledby="actions-heading">
+    <h2 id="actions-heading">{{ _('Record an event') }}</h2>
+    <div class="scorer-actions">
+      <button class="action-btn action-goal" type="button" data-action="goal">{{ _('Goal') }}</button>
+      <button class="action-btn" type="button" data-action="own_goal">{{ _('Own goal') }}</button>
+      <button class="action-btn" type="button" data-action="penalty_goal">{{ _('Penalty') }}</button>
+      <button class="action-btn" type="button" data-action="missed_penalty">{{ _('Missed pen') }}</button>
+      <button class="action-btn" type="button" data-action="yellow_card">{{ _('Yellow') }}</button>
+      <button class="action-btn" type="button" data-action="red_card">{{ _('Red') }}</button>
+      <button class="action-btn" type="button" data-action="injury">{{ _('Injury') }}</button>
+      <button class="action-btn" type="button" data-action="shootout_goal">{{ _('Shootout goal') }}</button>
+      <button class="action-btn" type="button" data-action="shootout_miss">{{ _('Shootout miss') }}</button>
+    </div>
+    <div class="scorer-sub">
+      <label class="scorer-select">
+        <span>{{ _('Assist (optional)') }}</span>
+        <select id="assist-player">
+          <option value="">—</option>
+          {% for player in state.lineups %}
+            <option value="{{ player.player_id }}" data-side="{{ player.side }}">{{ player.player_name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="scorer-select">
+        <span>{{ _('Substitute in') }}</span>
+        <select id="sub-in">
+          <option value="">—</option>
+          {% for player in state.lineups if not player.is_starter %}
+            <option value="{{ player.player_id }}" data-side="{{ player.side }}">{{ player.player_name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="action-btn" type="button" data-action="substitution">{{ _('Substitution') }}</button>
+    </div>
+  </section>
+
+  <section class="scorer-panel" aria-labelledby="events-heading">
+    <h2 id="events-heading">{{ _('Events') }}</h2>
+    <div id="event-list" class="event-list">
+      {% for event in state.events %}
+        <div class="event-row {{ 'voided' if event.voided else '' }}" data-event-id="{{ event.id }}">
+          <span class="event-minute">{{ event.payload.minute }}'</span>
+          <span class="event-side">{{ event.payload.side or '' }}</span>
+          <span class="event-text">
+            {{ event.event_type.replace('_', ' ')|title }}
+            {% if event.payload.player_name %} — {{ event.payload.player_name }}{% endif %}
+            {% if event.payload.related_player_name %} → {{ event.payload.related_player_name }}{% endif %}
+          </span>
+          {% if not event.voided and event.event_type not in ['match_start','clock_pause','clock_resume','period_end','period_start','extra_time_start','stoppage_time','full_time','undo'] %}
+            <button class="event-undo" type="button" data-undo-event="{{ event.id }}">{{ _('Undo') }}</button>
+          {% endif %}
+        </div>
+      {% else %}
+        <p class="text-muted">{{ _('No events yet.') }}</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="scorer-panel" aria-labelledby="stats-heading">
+    <h2 id="stats-heading">{{ _('Player stats') }}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>{{ _('Player') }}</th><th>{{ _('Side') }}</th><th>{{ _('Goals') }}</th><th>{{ _('Assists') }}</th><th>{{ _('Yellow') }}</th><th>{{ _('Red') }}</th></tr>
+        </thead>
+        <tbody id="stats-body">
+          {% for row in state.stats %}
+            <tr>
+              <td>{{ row.player_name }}</td><td>{{ row.side }}</td>
+              <td>{{ row.goals }}</td><td>{{ row.assists }}</td>
+              <td>{{ row.yellow_cards }}</td><td>{{ row.red_cards }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/football_scorer.js') }}" defer></script>
+{% endblock %}

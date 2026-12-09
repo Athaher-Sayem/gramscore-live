@@ -1,7 +1,9 @@
 from app.models.audit import AuditLog
 from app.models.base import ApplicationSetting, JSONType, TimestampMixin, utcnow
+from app.models.football import FootballEvent, FootballLineup, FootballMatchState
 from app.models.location import Location
 from app.models.match import Match, MatchOfficial, MatchSide
+from app.models.match_event import MatchEvent
 from app.models.organization import Organization
 from app.models.pair import Pair
 from app.models.player import Player
@@ -15,9 +17,13 @@ from app.models.venue import Venue, VenueSport
 __all__ = [
     "ApplicationSetting",
     "AuditLog",
+    "FootballEvent",
+    "FootballLineup",
+    "FootballMatchState",
     "JSONType",
     "Location",
     "Match",
+    "MatchEvent",
     "MatchOfficial",
     "MatchSide",
     "Organization",

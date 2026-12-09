@@ -93,6 +93,16 @@ The community directory includes locations, venues, sports and categories, teams
 4. Edit kick-off times, venues, scorers, officials, and knockout placeholders.
 5. Standings are derived from completed matches; no standings are hardcoded.
 
+## Scoring a football match
+
+1. Open the match from the admin Fixtures page and choose **Score**, or go to `/scorer/matches/<match_id>`.
+2. Confirm both lineups first, including starters, substitutes, captain, and goalkeeper.
+3. Start the clock, record goals, own goals, penalties, cards, substitutions, injuries, shootout kicks, and stoppage time.
+4. Undo an accidental goal, card, or substitution from the event history. Clock events require an administrative correction.
+5. Finish with **Full time**. The result, player statistics, and tournament standings update from the event log.
+
+Every scoring action is stored with a sequence, client UUID, actor, and match version. Replayed requests are idempotent, and stale versions return a conflict instead of overwriting the server.
+
 Only a super administrator can create or edit staff accounts. Administrators can view the dashboard and audit log.
 
 ## Development server

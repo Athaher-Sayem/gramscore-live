@@ -28,6 +28,15 @@ GramScore is currently a local-only build. This document records the controls th
 - Team managers and scorers will receive scoped tournament and match permissions in later phases; a global role alone will not grant access to another organizer's matches.
 - Authorization is enforced on the server. Hiding a button is not treated as a security control.
 
+### Scoring authorization
+
+- A football match can be scored by its assigned scorer, a tournament staff member with the scorer role, or an administrator.
+- The scorer API returns `401` for an unauthenticated session and `403` for an unassigned user.
+- Every scoring event records the actor, client UUID, sequence, event type, payload, and match version.
+- The server validates the event type, side, player lineup membership, and expected version. It never accepts a browser-supplied total score.
+- Undo is a compensating event. The original event and its typed projection remain in the audit history, with the correcting user and reason.
+- Clock events cannot be undone from the scorer console; they require an administrative correction.
+
 ### Audit logging
 
 - User creation, updates, activation, deactivation, login, and logout write an `audit_log` row.
@@ -55,7 +64,8 @@ GramScore is currently a local-only build. This document records the controls th
 
 - No email verification, password reset, or multi-factor authentication.
 - Rate limiting uses in-memory storage, which is per-process. A shared store is needed if the app is ever run with multiple workers.
-- Audit coverage is limited to account administration. Scoring corrections and tournament changes will add their own audit rows in later phases.
+- Account administration writes `audit_log` rows. Scoring uses the append-only `match_event` history with actor, reason, correction link, and voided targets.
+- Offline scoring and multi-device conflict reconciliation are not implemented yet; those controls belong to Phase 9.
 - No dependency vulnerability scan or container scan yet; these belong to Phase 10.
 - No production HTTPS, reverse proxy, or secure backup process because deployment is out of scope for this build.
 - Upload validation is not implemented yet; team, player, and tournament images arrive in Phase 3.
