@@ -83,7 +83,15 @@ flask create-admin
 
 `create-admin` prompts for a username, email, full name, and password. Sign in at `/auth/login`; the administration portal is at `/admin/`.
 
-The community directory includes locations, venues, sports and categories, teams, player profiles, rosters, and badminton pairs. Run `flask seed-sports` once to create the three scoring sports and their default categories.
+The community directory includes locations, venues, sports and categories, teams, player profiles, rosters, and badminton pairs. Run `flask seed-sports` once to create the three scoring sports, their default categories, and rulesets.
+
+## Tournament workflow
+
+1. Create a tournament and choose its sport, category, ruleset, location, dates, and format.
+2. Add approved entries: teams, individual players, or badminton pairs.
+3. Generate fixtures for round robin/league, knockout, or group stage plus knockout, or add a fixture manually.
+4. Edit kick-off times, venues, scorers, officials, and knockout placeholders.
+5. Standings are derived from completed matches; no standings are hardcoded.
 
 Only a super administrator can create or edit staff accounts. Administrators can view the dashboard and audit log.
 

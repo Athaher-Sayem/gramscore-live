@@ -127,6 +127,11 @@ def update_venue(
     return venue
 
 
+def venue_choices():
+    stmt = select(Venue).where(Venue.is_active.is_(True)).order_by(Venue.name)
+    return [(venue.id, venue.name) for venue in db.session.scalars(stmt).all()]
+
+
 def list_venues(
     *,
     search: str = "",

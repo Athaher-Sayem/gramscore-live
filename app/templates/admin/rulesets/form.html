@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Edit ruleset') if ruleset else _('Add ruleset') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Rulesets') }}</p>
+    <h1>{{ _('Edit ruleset') if ruleset else _('Add ruleset') }}</h1>
+    <p>{{ _('The JSON is validated against the selected sport’s scoring schema.') }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_rulesets.rulesets') }}">{{ _('Back to rulesets') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.sport_id, "select") }}
+        {{ field(form.name) }}
+        {{ field(form.version) }}
+      </div>
+      {{ field(form.config_json, "textarea code-input") }}
+      {{ checkbox(form.is_default, _('Default ruleset for this sport')) }}
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save ruleset') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_rulesets.rulesets') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

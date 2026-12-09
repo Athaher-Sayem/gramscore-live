@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field %}
+
+{% block title %}{{ _('Add entry') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ tournament.name }}</p>
+    <h1>{{ _('Add entry') }}</h1>
+    <p>{{ _('Participant type') }}: <strong>{{ tournament.category.participant_type.title() }}</strong></p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_tournaments.detail', tournament_id=tournament.id) }}">{{ _('Back to tournament') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      {{ form.entry_type() }}
+      <div class="form-grid">
+        {{ field(form.participant_id, "select") }}
+        {{ field(form.seed) }}
+        {{ field(form.status, "select") }}
+      </div>
+      {{ field(form.notes, "textarea") }}
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Add entry') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_tournaments.detail', tournament_id=tournament.id) }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

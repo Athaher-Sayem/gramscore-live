@@ -10,6 +10,7 @@
     <p>{{ _('The three scoring engines are football, cricket, and badminton. Categories are configurable.') }}</p>
   </div>
   <div class="cluster">
+    <a class="btn btn-secondary" href="{{ url_for('admin_rulesets.rulesets') }}">{{ _('Rulesets') }}</a>
     <form method="post" action="{{ url_for('admin_sports.seed') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button class="btn btn-secondary" type="submit">{{ _('Seed defaults') }}</button>

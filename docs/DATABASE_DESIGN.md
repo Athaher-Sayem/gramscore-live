@@ -184,13 +184,11 @@ Badminton doubles pair profile, reusable or temporary.
 | name | varchar(120) | required |
 | version | integer | required |
 | config | jsonb | validated by sport schema |
-| is_default | boolean | default false |
-| is_template | boolean | default true |
-| tournament_id | FK tournament | nullable for custom rules |
+| is_default | boolean | default false, one default per sport |
 | created_by_id | FK user | nullable |
 | created_at, updated_at | timestamptz | |
 
-Unique `(sport_id, name, version)`.
+Unique `(sport_id, name, version)`. Tournaments select a ruleset; every match stores a full `ruleset_snapshot` so completed matches keep their rules.
 
 ### `tournament`
 
@@ -231,7 +229,7 @@ Indexes: `sport_id`, `status`, `start_date`, `location_id`, `(sport_id, status)`
 | Column | Type | Notes |
 |---|---|---|
 | id | integer PK | |
-| tournament_id | FK tournament | nullable for ad-hoc matches |
+| tournament_id | FK tournament | required in Phase 4; ad-hoc entries arrive with casual matches |
 | entry_type | varchar(16) | team, player, pair |
 | team_id, player_id, pair_id | FK nullable | exactly one set |
 | display_name | varchar(200) | snapshot for display |
@@ -243,10 +241,10 @@ Indexes: `sport_id`, `status`, `start_date`, `location_id`, `(sport_id, status)`
 
 Check constraint: exactly one participant column is non-null. Partial unique indexes for tournament entries.
 
-### `tournament_squad_member`
+### `tournament_squad_member` (deferred)
 
-- id, entry_id FK tournament_entry (team entry), player_id FK player, jersey_number, position, is_captain, is_active.
-- Unique `(entry_id, player_id)`.
+- Planned for competition-specific eligibility: id, entry_id FK tournament_entry (team entry), player_id FK player, jersey_number, position, is_captain, is_active; unique `(entry_id, player_id)`.
+- Phase 4 uses the team roster as the eligibility source. The separate squad table is added when tournament-specific squad locks are required.
 
 ## 5. Matches
 
@@ -287,13 +285,15 @@ Indexes: `status`, `sport_id`, `tournament_id`, `venue_id`, `scheduled_at`, `(sp
 | id | integer PK | |
 | match_id | FK match | required |
 | side | char(1) | A or B |
-| entry_id | FK tournament_entry | required |
+| entry_id | FK tournament_entry | nullable for a TBD knockout slot |
+| source_match_id | FK match | nullable; winner of an earlier match |
+| source_side | char(1) | nullable; specific side or null for the winner |
 | display_name_snapshot | varchar(200) | |
 | score | integer | nullable primary score |
 | score_detail | jsonb | sport-specific display data |
 | is_home | boolean | default false |
 
-Unique `(match_id, side)`, unique `(match_id, entry_id)`.
+Unique `(match_id, side)`, unique `(match_id, entry_id)` (nulls allowed). Knockout brackets link later rounds through `source_match_id`; the organizer resolves placeholders through the match edit form.
 
 ### `match_official`
 

@@ -9,7 +9,17 @@ from wtforms import SelectChoice
 
 from app.blueprints.admin.forms import UserForm
 from app.extensions import db
-from app.models import AuditLog, Location, Player, Role, Team, User, Venue
+from app.models import (
+    AuditLog,
+    Location,
+    Match,
+    Player,
+    Role,
+    Team,
+    Tournament,
+    User,
+    Venue,
+)
 from app.services.audit import record_audit
 from app.services.users import (
     count_active_admins,
@@ -71,6 +81,22 @@ def dashboard():
         "total_players": int(db.session.scalar(select(func.count(Player.id))) or 0),
         "total_venues": int(db.session.scalar(select(func.count(Venue.id))) or 0),
         "total_locations": int(db.session.scalar(select(func.count(Location.id))) or 0),
+        "total_tournaments": int(db.session.scalar(select(func.count(Tournament.id))) or 0),
+        "total_matches": int(db.session.scalar(select(func.count(Match.id))) or 0),
+        "live_matches": int(
+            db.session.scalar(
+                select(func.count(Match.id)).where(Match.status.in_(("live", "paused", "interval")))
+            )
+            or 0
+        ),
+        "upcoming_tournaments": int(
+            db.session.scalar(
+                select(func.count(Tournament.id)).where(
+                    Tournament.status.in_(("registration_open", "upcoming"))
+                )
+            )
+            or 0
+        ),
     }
     recent = db.session.scalars(
         select(AuditLog).order_by(AuditLog.created_at.desc()).limit(8)
