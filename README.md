@@ -71,6 +71,19 @@ flask db upgrade
 
 Tests use a separate `gramscore_test` database. The test fixture creates it if it does not exist, using the credentials in `TEST_DATABASE_URL`.
 
+## First administrator
+
+Create the built-in roles and the first super administrator:
+
+```powershell
+flask seed-roles
+flask create-admin
+```
+
+`create-admin` prompts for a username, email, full name, and password. Sign in at `/auth/login`; the administration portal is at `/admin/`.
+
+Only a super administrator can create or edit staff accounts. Administrators can view the dashboard and audit log.
+
 ## Development server
 
 ```powershell

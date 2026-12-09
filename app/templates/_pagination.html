@@ -1,0 +1,23 @@
+{% if pagination.pages > 1 %}
+  <nav class="pagination" aria-label="{{ _('Pagination') }}">
+    {% if pagination.has_prev %}
+      <a href="{{ page_url(pagination.prev_num) }}" rel="prev">{{ _('Previous') }}</a>
+    {% endif %}
+
+    {% for page in pagination.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+      {% if page %}
+        {% if page == pagination.page %}
+          <span aria-current="page">{{ page }}</span>
+        {% else %}
+          <a href="{{ page_url(page) }}">{{ page }}</a>
+        {% endif %}
+      {% else %}
+        <span aria-hidden="true">…</span>
+      {% endif %}
+    {% endfor %}
+
+    {% if pagination.has_next %}
+      <a href="{{ page_url(pagination.next_num) }}" rel="next">{{ _('Next') }}</a>
+    {% endif %}
+  </nav>
+{% endif %}

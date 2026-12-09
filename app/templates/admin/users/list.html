@@ -1,0 +1,111 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ _('Users') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Administration') }}</p>
+    <h1>{{ _('Users') }}</h1>
+    <p>{{ _('Manage staff accounts and their roles.') }}</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin.user_new') }}">{{ _('Add user') }}</a>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('admin.users') }}">
+  <div class="form-field">
+    <label for="q">{{ _('Search') }}</label>
+    <input class="input" id="q" name="q" value="{{ filters.q }}" placeholder="{{ _('Name, username, or email') }}">
+  </div>
+  <div class="form-field">
+    <label for="role">{{ _('Role') }}</label>
+    <select class="select" id="role" name="role">
+      <option value="">{{ _('All roles') }}</option>
+      {% for role in roles %}
+        <option value="{{ role.name }}" {% if filters.role == role.name %}selected{% endif %}>
+          {{ role.name.replace('_', ' ')|title }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="active">{{ _('Status') }}</label>
+    <select class="select" id="active" name="active">
+      <option value="">{{ _('All') }}</option>
+      <option value="1" {% if filters.active == '1' %}selected{% endif %}>{{ _('Active') }}</option>
+      <option value="0" {% if filters.active == '0' %}selected{% endif %}>{{ _('Inactive') }}</option>
+    </select>
+  </div>
+  <button class="btn btn-secondary" type="submit">{{ _('Filter') }}</button>
+  <a class="btn btn-ghost" href="{{ url_for('admin.users') }}">{{ _('Reset') }}</a>
+</form>
+
+{% if pagination.items %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ _('User') }}</th>
+          <th>{{ _('Roles') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th>{{ _('Last sign-in') }}</th>
+          <th>{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in pagination.items %}
+          <tr>
+            <td>
+              <div class="user-cell">
+                <strong>{{ user.full_name }}</strong>
+                <span>@{{ user.username }} · {{ user.email }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="role-list">
+                {% if user.is_superadmin %}
+                  <span class="role-chip">{{ _('Super admin') }}</span>
+                {% endif %}
+                {% for role in user.roles %}
+                  {% if role.name != 'super_admin' %}
+                    <span class="role-chip">{{ role.name.replace('_', ' ') }}</span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </td>
+            <td>
+              {% if user.is_active %}
+                <span class="badge badge-scheduled">{{ _('Active') }}</span>
+              {% else %}
+                <span class="badge badge-danger">{{ _('Inactive') }}</span>
+              {% endif %}
+            </td>
+            <td>{{ user.last_login_at|datetime if user.last_login_at else _('Never') }}</td>
+            <td>
+              <div class="table-actions">
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('admin.user_edit', user_id=user.id) }}">{{ _('Edit') }}</a>
+                {% if user.id != current_user.id %}
+                  <form method="post"
+                        action="{{ url_for('admin.user_toggle_active', user_id=user.id) }}"
+                        data-confirm="{{ _('Change this user’s access?') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm {{ 'btn-danger' if user.is_active else 'btn-secondary' }}" type="submit">
+                      {{ _('Deactivate') if user.is_active else _('Activate') }}
+                    </button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "_pagination.html" %}
+{% else %}
+  <div class="empty-state">
+    <h3>{{ _('No users match these filters.') }}</h3>
+    <p>{{ _('Try a different search or clear the filters.') }}</p>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ _('Dashboard') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Administration') }}</p>
+    <h1>{{ _('Dashboard') }}</h1>
+    <p>{{ _('A live view of the platform. Numbers come from the database.') }}</p>
+  </div>
+  {% if current_user.is_superadmin %}
+    <a class="btn btn-primary" href="{{ url_for('admin.user_new') }}">{{ _('Add user') }}</a>
+  {% endif %}
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <span>{{ _('Total users') }}</span>
+    <strong>{{ stats.total_users }}</strong>
+  </div>
+  <div class="stat-card">
+    <span>{{ _('Active users') }}</span>
+    <strong>{{ stats.active_users }}</strong>
+  </div>
+  <div class="stat-card">
+    <span>{{ _('Administrators') }}</span>
+    <strong>{{ stats.admin_users }}</strong>
+  </div>
+  <div class="stat-card">
+    <span>{{ _('Audit events') }}</span>
+    <strong>{{ stats.audit_events }}</strong>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2>{{ _('Recent activity') }}</h2>
+    <a href="{{ url_for('admin.audit_log') }}">{{ _('View all') }}</a>
+  </div>
+  {% if recent %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ _('Time') }}</th>
+            <th>{{ _('Actor') }}</th>
+            <th>{{ _('Action') }}</th>
+            <th>{{ _('Entity') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in recent %}
+            <tr>
+              <td>{{ log.created_at|datetime }}</td>
+              <td>{{ log.user.username if log.user else _('System') }}</td>
+              <td>{{ log.action.replace('_', ' ')|title }}</td>
+              <td>{{ log.entity_type.replace('_', ' ')|title }}{% if log.entity_id %} #{{ log.entity_id }}{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-table">{{ _('No activity yet.') }}</div>
+  {% endif %}
+</div>
+{% endblock %}
