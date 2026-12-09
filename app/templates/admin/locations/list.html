@@ -1,0 +1,87 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Locations') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Community') }}</p>
+    <h1>{{ _('Locations') }}</h1>
+    <p>{{ _('Build the division, district, upazila, union, and village hierarchy.') }}</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin_locations.new') }}">{{ _('Add location') }}</a>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('admin_locations.locations') }}">
+  <div class="form-field">
+    <label for="q">{{ _('Search') }}</label>
+    <input class="input" id="q" name="q" value="{{ filters.q }}" placeholder="{{ _('Location name') }}">
+  </div>
+  <div class="form-field">
+    <label for="type">{{ _('Type') }}</label>
+    <select class="select" id="type" name="type">
+      <option value="">{{ _('All types') }}</option>
+      {% for value in location_types %}
+        <option value="{{ value }}" {% if filters.type == value %}selected{% endif %}>{{ value.title() }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-secondary" type="submit">{{ _('Filter') }}</button>
+  <a class="btn btn-ghost" href="{{ url_for('admin_locations.locations') }}">{{ _('Reset') }}</a>
+</form>
+
+{% if pagination.items %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ _('Name') }}</th>
+          <th>{{ _('Type') }}</th>
+          <th>{{ _('Parent') }}</th>
+          <th>{{ _('Code') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th>{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for location in pagination.items %}
+          <tr>
+            <td><strong>{{ location.name }}</strong>{% if location.name_bn %}<div class="text-muted text-small">{{ location.name_bn }}</div>{% endif %}</td>
+            <td>{{ location.location_type.title() }}</td>
+            <td>{{ location.parent.name if location.parent else '—' }}</td>
+            <td>{{ location.code or '—' }}</td>
+            <td>
+              {% if location.is_active %}
+                <span class="badge badge-scheduled">{{ _('Active') }}</span>
+              {% else %}
+                <span class="badge badge-danger">{{ _('Inactive') }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="table-actions">
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_locations.edit', location_id=location.id) }}">{{ _('Edit') }}</a>
+                <form method="post"
+                      action="{{ url_for('admin_locations.toggle_active', location_id=location.id) }}"
+                      data-confirm="{{ _('Change this location’s status?') }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm {{ 'btn-danger' if location.is_active else 'btn-secondary' }}" type="submit">
+                    {{ _('Archive') if location.is_active else _('Activate') }}
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "_pagination.html" %}
+{% else %}
+  <div class="empty-state">
+    <h3>{{ _('No locations yet.') }}</h3>
+    <p>{{ _('Add a division first, then build the hierarchy beneath it.') }}</p>
+    <a class="btn btn-primary" href="{{ url_for('admin_locations.new') }}">{{ _('Add location') }}</a>
+  </div>
+{% endif %}
+{% endblock %}

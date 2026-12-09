@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Edit player') if player else _('Add player') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Players') }}</p>
+    <h1>{{ _('Edit player') if player else _('Add player') }}</h1>
+    <p>{{ _('Contact details are private and never shown on the public profile.') }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_players.players') }}">{{ _('Back to players') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.full_name) }}
+        {{ field(form.display_name) }}
+        {{ field(form.nickname) }}
+        {{ field(form.primary_location_id, "select") }}
+        {{ field(form.primary_sport_id, "select") }}
+        {{ field(form.position) }}
+        {{ field(form.gender, "select") }}
+        {{ field(form.age_category, "select") }}
+        {{ field(form.contact_phone) }}
+        {{ field(form.contact_email) }}
+      </div>
+      {{ field(form.biography, "textarea") }}
+
+      {% if player and player.photo_path %}
+        <div class="form-field">
+          <span class="form-label">{{ _('Current photo') }}</span>
+          <img class="preview" src="{{ url_for('static', filename='uploads/' ~ player.photo_path) }}" alt="">
+        </div>
+      {% endif %}
+      {{ field(form.photo) }}
+      <div class="cluster">
+        {{ checkbox(form.is_public, _('Public profile')) }}
+        {{ checkbox(form.is_active, _('Active')) }}
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save player') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_players.players') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

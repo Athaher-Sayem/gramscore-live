@@ -10,7 +10,7 @@ from flask_babel import gettext as _
 from flask_login import current_user, logout_user
 from flask_wtf.csrf import CSRFError
 
-from app.blueprints.admin import admin_bp
+from app.blueprints import admin_blueprints
 from app.blueprints.api import api_bp
 from app.blueprints.api.routes import healthz
 from app.blueprints.authentication import auth_bp
@@ -74,7 +74,8 @@ def create_app(config_name: str | None = None) -> Flask:
 
     app.register_blueprint(public_bp)
     app.register_blueprint(auth_bp)
-    app.register_blueprint(admin_bp)
+    for blueprint in admin_blueprints:
+        app.register_blueprint(blueprint)
     app.register_blueprint(api_bp)
     app.add_url_rule("/healthz", "healthz", healthz)
 
@@ -200,6 +201,15 @@ def _register_cli(app: Flask) -> None:
         ensure_roles()
         db.session.commit()
         click.echo("Roles seeded.")
+
+    @app.cli.command("seed-sports")
+    def seed_sports_command():
+        """Create the default sports and competition categories."""
+        from app.services.sports import seed_sports
+
+        seed_sports()
+        db.session.commit()
+        click.echo("Sports and categories seeded.")
 
     @app.cli.command("create-admin")
     @click.option("--username", prompt=True)

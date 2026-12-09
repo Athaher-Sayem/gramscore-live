@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Edit venue') if venue else _('Add venue') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Venues') }}</p>
+    <h1>{{ _('Edit venue') if venue else _('Add venue') }}</h1>
+    <p>{{ _('A venue may host more than one sport.') }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_venues.venues') }}">{{ _('Back to venues') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.name) }}
+        {{ field(form.venue_type, "select") }}
+        {{ field(form.location_id, "select") }}
+        {{ field(form.address) }}
+      </div>
+      {{ field(form.description, "textarea") }}
+
+      <div class="form-grid">
+        {{ field(form.football_fields) }}
+        {{ field(form.cricket_grounds) }}
+        {{ field(form.badminton_courts) }}
+      </div>
+
+      <div class="form-field">
+        {{ form.sport_ids.label }}
+        <div class="checkbox-grid">{{ form.sport_ids() }}</div>
+        {% for error in form.sport_ids.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      {% if venue and venue.photo_path %}
+        <div class="form-field">
+          <span class="form-label">{{ _('Current photograph') }}</span>
+          <img class="preview" src="{{ url_for('static', filename='uploads/' ~ venue.photo_path) }}" alt="">
+        </div>
+      {% endif %}
+      {{ field(form.photo) }}
+      {{ checkbox(form.is_active, _('Active')) }}
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save venue') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_venues.venues') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

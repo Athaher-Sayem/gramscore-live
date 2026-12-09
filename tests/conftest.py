@@ -2,10 +2,14 @@ import psycopg
 import pytest
 from app import create_app
 from app.extensions import db as _db
+from app.models import Sport
+from app.services.locations import create_location
+from app.services.sports import seed_sports
 from app.services.users import ensure_roles
 from psycopg import sql
-from sqlalchemy import text
+from sqlalchemy import select, text
 from sqlalchemy.engine import make_url
+from tests.factories import make_user
 
 
 def _ensure_test_database(application):
@@ -47,6 +51,45 @@ def client(app):
 def db(app):
     with app.app_context():
         yield _db
+
+
+@pytest.fixture()
+def sports(app):
+    with app.app_context():
+        seed_sports()
+        _db.session.commit()
+        return {sport.code: sport.id for sport in _db.session.scalars(select(Sport)).all()}
+
+
+@pytest.fixture()
+def division_id(app):
+    with app.app_context():
+        location = create_location(
+            name="Test Division",
+            name_bn=None,
+            location_type="division",
+            parent_id=None,
+        )
+        _db.session.commit()
+        return location.id
+
+
+@pytest.fixture()
+def admin_client(client, app):
+    with app.app_context():
+        make_user(username="admin", roles=("admin",))
+    client.post(
+        "/auth/login?lang=en",
+        data={"username": "admin", "password": "secret123"},
+    )
+    return client
+
+
+@pytest.fixture()
+def team_manager_id(app):
+    with app.app_context():
+        user = make_user(username="manager", roles=("team_manager",))
+        return user.id
 
 
 @pytest.fixture(autouse=True)

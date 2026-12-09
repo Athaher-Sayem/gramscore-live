@@ -114,7 +114,6 @@ Indexes: `parent_id`, `location_type`, `(parent_id, location_type)`.
 | founded_year | smallint | nullable |
 | manager_id | FK user | nullable |
 | coach_name | varchar(160) | nullable |
-| captain_player_id | FK player | nullable |
 | contact_phone, contact_email | varchar | private |
 | description | text | |
 | is_active | boolean | default true |
@@ -143,9 +142,10 @@ Indexes: `parent_id`, `location_type`, `(parent_id, location_type)`.
 
 Do not enforce global uniqueness on player names. The slug is unique, with a numeric suffix when needed.
 
-### `player_sport`
+### `player_sport` (deferred)
 
-- id, player_id, sport_id, position, is_primary, unique `(player_id, sport_id)`.
+- Planned for multi-sport eligibility: id, player_id, sport_id, position, is_primary, unique `(player_id, sport_id)`.
+- Phase 3 uses `player.primary_sport_id` plus team roster membership. The separate table is added when competition-specific multi-sport eligibility requires it.
 
 ### `team_membership`
 
@@ -163,15 +163,15 @@ Do not enforce global uniqueness on player names. The slug is unique, with a num
 | is_active | boolean | default true |
 | created_at, updated_at | timestamptz | |
 
-Unique `(team_id, player_id)`. The service enforces one active membership per player per team.
+Unique `(team_id, player_id)`. The service enforces one active membership per player per team. Captain and vice-captain are stored on the membership, not on the team, so the roster is the single source of truth.
 
 ### `pair`
 
-Badminton doubles pair, temporary or persistent.
+Badminton doubles pair profile, reusable or temporary.
 
-- id, tournament_id FK nullable, name, player_a_id FK player, player_b_id FK player, status, created_at, updated_at.
+- Phase 3: id, name, player_a_id FK player, player_b_id FK player, status, is_active, created_at, updated_at.
 - Check `player_a_id <> player_b_id`.
-- Unique `(tournament_id, player_a_id, player_b_id)`.
+- Phase 4 adds `tournament_id` and the tournament entry relationship. The current pair profile is intentionally reusable across competitions.
 
 ## 4. Competition
 

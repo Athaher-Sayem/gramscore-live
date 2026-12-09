@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Edit team') if team else _('Add team') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Teams') }}</p>
+    <h1>{{ _('Edit team') if team else _('Add team') }}</h1>
+    <p>{{ _('Contact details stay private. The roster is managed separately.') }}</p>
+  </div>
+  <div class="cluster">
+    {% if team %}
+      <a class="btn btn-secondary" href="{{ url_for('admin_teams.roster', team_id=team.id) }}">{{ _('Manage roster') }}</a>
+    {% endif %}
+    <a class="btn btn-secondary" href="{{ url_for('admin_teams.teams') }}">{{ _('Back to teams') }}</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.name) }}
+        {{ field(form.short_name) }}
+        {{ field(form.sport_id, "select") }}
+        {{ field(form.home_location_id, "select") }}
+        {{ field(form.founded_year) }}
+        {{ field(form.manager_id, "select") }}
+        {{ field(form.coach_name) }}
+        {{ field(form.color_primary) }}
+        {{ field(form.color_secondary) }}
+        {{ field(form.contact_phone) }}
+        {{ field(form.contact_email) }}
+      </div>
+      {{ field(form.description, "textarea") }}
+
+      {% if team and team.logo_path %}
+        <div class="form-field">
+          <span class="form-label">{{ _('Current logo') }}</span>
+          <img class="preview" src="{{ url_for('static', filename='uploads/' ~ team.logo_path) }}" alt="">
+        </div>
+      {% endif %}
+      {{ field(form.logo) }}
+      {{ checkbox(form.is_active, _('Active')) }}
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save team') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_teams.teams') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

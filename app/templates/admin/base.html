@@ -23,6 +23,18 @@
       <nav class="admin-nav" aria-label="{{ _('Administration') }}">
         <a href="{{ url_for('admin.dashboard') }}"
            {% if request.endpoint == 'admin.dashboard' %}aria-current="page"{% endif %}>{{ _('Dashboard') }}</a>
+        <a href="{{ url_for('admin_locations.locations') }}"
+           {% if request.endpoint == 'admin_locations.locations' %}aria-current="page"{% endif %}>{{ _('Locations') }}</a>
+        <a href="{{ url_for('admin_venues.venues') }}"
+           {% if request.endpoint == 'admin_venues.venues' %}aria-current="page"{% endif %}>{{ _('Venues') }}</a>
+        <a href="{{ url_for('admin_sports.sports') }}"
+           {% if request.endpoint == 'admin_sports.sports' %}aria-current="page"{% endif %}>{{ _('Sports') }}</a>
+        <a href="{{ url_for('admin_teams.teams') }}"
+           {% if request.endpoint == 'admin_teams.teams' %}aria-current="page"{% endif %}>{{ _('Teams') }}</a>
+        <a href="{{ url_for('admin_players.players') }}"
+           {% if request.endpoint == 'admin_players.players' %}aria-current="page"{% endif %}>{{ _('Players') }}</a>
+        <a href="{{ url_for('admin_pairs.pairs') }}"
+           {% if request.endpoint == 'admin_pairs.pairs' %}aria-current="page"{% endif %}>{{ _('Pairs') }}</a>
         {% if current_user.is_superadmin %}
           <a href="{{ url_for('admin.users') }}"
              {% if request.endpoint in ['admin.users', 'admin.user_new', 'admin.user_edit'] %}aria-current="page"{% endif %}>{{ _('Users') }}</a>

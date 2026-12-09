@@ -45,7 +45,7 @@ class Config:
     WTF_CSRF_TIME_LIMIT = None
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024
 
-    UPLOAD_FOLDER = str(BASE_DIR / "instance" / "uploads")
+    UPLOAD_FOLDER = str(BASE_DIR / "app" / "static" / "uploads")
     RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI", "memory://")
     RATELIMIT_HEADERS_ENABLED = True
     RATELIMIT_ENABLED = True

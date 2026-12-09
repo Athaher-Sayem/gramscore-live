@@ -1418,6 +1418,26 @@ tr:last-child td {
   text-align: center;
 }
 
+.thumb {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  border-radius: 8px;
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+.preview {
+  max-width: 220px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.card-header p {
+  margin: 4px 0 0;
+}
+
 @media (max-width: 900px) {
   .admin-shell {
     grid-template-columns: 1fr;

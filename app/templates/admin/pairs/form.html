@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Edit pair') if pair else _('Add pair') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Pairs') }}</p>
+    <h1>{{ _('Edit pair') if pair else _('Add pair') }}</h1>
+    <p>{{ _('Choose two different active players. Leave the name blank to generate one.') }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_pairs.pairs') }}">{{ _('Back to pairs') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.name) }}
+        {{ field(form.player_a_id, "select") }}
+        {{ field(form.player_b_id, "select") }}
+        {{ field(form.status, "select") }}
+      </div>
+      {{ checkbox(form.is_active, _('Active')) }}
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save pair') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_pairs.pairs') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Edit sport') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Sports') }}</p>
+    <h1>{{ _('Edit sport') }}</h1>
+    <p>{{ _('Sport codes are fixed because each one maps to a scoring engine.') }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_sports.sports') }}">{{ _('Back to sports') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.name) }}
+        {{ field(form.name_bn) }}
+        {{ field(form.sort_order) }}
+      </div>
+      {{ checkbox(form.is_active, _('Active')) }}
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save sport') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_sports.sports') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
