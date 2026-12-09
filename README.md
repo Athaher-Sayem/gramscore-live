@@ -1,0 +1,111 @@
+# GramScore
+
+Community sports live scoring and tournament management for local football, cricket, and badminton.
+
+GramScore lets organizers run village and neighborhood competitions, lets scorers record matches from a phone, and lets anyone follow live scores without an account.
+
+## Status
+
+Under active development. See [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md) for the current phase and verified test results.
+
+## Planned features
+
+- Public live scores, fixtures, results, tournaments, teams, and player profiles.
+- Dedicated scoring consoles for football, cricket, and badminton.
+- Tournament formats: knockout, round robin, league, and group stage plus knockout.
+- Configurable local rulesets, versioned and snapshotted onto every match.
+- Bengali-first interface with an English option.
+- Offline-capable scoring with IndexedDB and idempotent synchronization.
+- Role-based administration with scoped tournament and match permissions.
+- Audit history for scoring events, undo, and corrections.
+
+## Technology stack
+
+- Python 3.12, Flask application factory, blueprints.
+- Flask-SQLAlchemy, SQLAlchemy 2.x, Flask-Migrate/Alembic.
+- PostgreSQL 17 for development, tests, and CI. SQLite is available only as an optional convenience.
+- Jinja2, HTML5, a small custom CSS design system, and vanilla JavaScript.
+- Pytest, Playwright, and Locust for tests and performance checks.
+- Docker Compose for the local PostgreSQL service.
+
+## Local installation
+
+Requirements: Python 3.12, Docker Desktop (for PostgreSQL), and Git.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements-dev.txt
+Copy-Item .env.example .env
+docker compose up -d db
+flask db upgrade
+flask run
+```
+
+Open http://127.0.0.1:5000.
+
+## Environment configuration
+
+Copy `.env.example` to `.env` and change values for your machine. Never commit `.env`.
+
+| Variable | Purpose |
+|---|---|
+| `SECRET_KEY` | Flask session and CSRF signing key. Use a long random value. |
+| `DATABASE_URL` | SQLAlchemy database URL. Defaults to local PostgreSQL. |
+| `TEST_DATABASE_URL` | Database used by the test suite. |
+| `APP_NAME` | Configurable product name. |
+| `DEFAULT_LOCALE` | `bn` or `en`. |
+| `APP_TIMEZONE` | Display timezone, default `Asia/Dhaka`. |
+
+## Database and migrations
+
+```powershell
+docker compose up -d db
+flask db upgrade
+flask db migrate -m "describe change"
+flask db upgrade
+```
+
+Tests use a separate `gramscore_test` database. The test fixture creates it if it does not exist.
+
+## Development server
+
+```powershell
+flask run
+```
+
+The Flask development server is used for local development only. This build is intentionally local-only; production deployment artifacts are out of scope by project decision.
+
+## Tests
+
+```powershell
+pytest
+pytest --cov=app --cov-report=term-missing
+```
+
+CI runs linting, the test suite, and a fresh database migration on every push and pull request.
+
+## Git workflow
+
+- `main` holds stable releases.
+- `develop` integrates completed feature work.
+- Work happens on short-lived `feature/*` branches.
+- Feature branches are pushed, opened as pull requests into `develop`, and merged after checks pass.
+- Releases move from `develop` to `main` through a release pull request.
+
+## Documentation
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- [`docs/DATABASE_DESIGN.md`](docs/DATABASE_DESIGN.md)
+- [`docs/SCORING_RULES.md`](docs/SCORING_RULES.md)
+- [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md)
+
+Additional sport, API, offline, security, and performance documents are added as their phases land.
+
+## Known limitations
+
+- This build is local-only. There is no production deployment, HTTPS setup, reverse proxy, or backup automation.
+- Email delivery is not configured, so there is no email verification or self-service password reset in the first release.
+- Bengali interface strings are maintained in the repository; native-speaker review is recommended before a public launch.
+- Performance figures are measured on the development machine and are not production claims.
