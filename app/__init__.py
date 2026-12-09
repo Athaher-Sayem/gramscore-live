@@ -204,12 +204,14 @@ def _register_cli(app: Flask) -> None:
 
     @app.cli.command("seed-sports")
     def seed_sports_command():
-        """Create the default sports and competition categories."""
+        """Create the default sports, categories, and rulesets."""
+        from app.services.scoring.rules import seed_rulesets
         from app.services.sports import seed_sports
 
         seed_sports()
+        seed_rulesets()
         db.session.commit()
-        click.echo("Sports and categories seeded.")
+        click.echo("Sports, categories, and rulesets seeded.")
 
     @app.cli.command("create-admin")
     @click.option("--username", prompt=True)

@@ -23,6 +23,10 @@
       <nav class="admin-nav" aria-label="{{ _('Administration') }}">
         <a href="{{ url_for('admin.dashboard') }}"
            {% if request.endpoint == 'admin.dashboard' %}aria-current="page"{% endif %}>{{ _('Dashboard') }}</a>
+        <a href="{{ url_for('admin_tournaments.tournaments') }}"
+           {% if request.endpoint == 'admin_tournaments.tournaments' %}aria-current="page"{% endif %}>{{ _('Tournaments') }}</a>
+        <a href="{{ url_for('admin_matches.matches') }}"
+           {% if request.endpoint == 'admin_matches.matches' %}aria-current="page"{% endif %}>{{ _('Fixtures') }}</a>
         <a href="{{ url_for('admin_locations.locations') }}"
            {% if request.endpoint == 'admin_locations.locations' %}aria-current="page"{% endif %}>{{ _('Locations') }}</a>
         <a href="{{ url_for('admin_venues.venues') }}"

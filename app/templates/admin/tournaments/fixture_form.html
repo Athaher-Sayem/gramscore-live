@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field %}
+
+{% block title %}{{ _('Add fixture') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ tournament.name }}</p>
+    <h1>{{ _('Add fixture') }}</h1>
+    <p>{{ _('Choose two approved entries. Use the tournament page to resolve TBD knockout slots.') }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_tournaments.detail', tournament_id=tournament.id) }}">{{ _('Back to tournament') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.scheduled_at) }}
+        {{ field(form.status, "select") }}
+        {{ field(form.side_a_entry_id, "select") }}
+        {{ field(form.side_b_entry_id, "select") }}
+        {{ field(form.venue_id, "select") }}
+        {{ field(form.scorer_id, "select") }}
+        {{ field(form.official_id, "select") }}
+        {{ field(form.round_name) }}
+        {{ field(form.group_name) }}
+        {{ field(form.stage) }}
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Create fixture') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_tournaments.detail', tournament_id=tournament.id) }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ _('Rulesets') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Competition setup') }}</p>
+    <h1>{{ _('Rulesets') }}</h1>
+    <p>{{ _('Versioned rules are validated, selected by tournaments, and snapshotted onto matches.') }}</p>
+  </div>
+  <div class="cluster">
+    <a class="btn btn-primary" href="{{ url_for('admin_rulesets.new') }}">{{ _('Add ruleset') }}</a>
+    <a class="btn btn-secondary" href="{{ url_for('admin_sports.sports') }}">{{ _('Back to sports') }}</a>
+  </div>
+</div>
+
+{% if rulesets %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ _('Sport') }}</th>
+          <th>{{ _('Name') }}</th>
+          <th>{{ _('Version') }}</th>
+          <th>{{ _('Default') }}</th>
+          <th>{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ruleset in rulesets %}
+          <tr>
+            <td>{{ ruleset.sport.name }}</td>
+            <td><strong>{{ ruleset.name }}</strong></td>
+            <td>v{{ ruleset.version }}</td>
+            <td>{% if ruleset.is_default %}<span class="badge badge-scheduled">{{ _('Default') }}</span>{% else %}—{% endif %}</td>
+            <td><a class="btn btn-sm btn-secondary" href="{{ url_for('admin_rulesets.edit', ruleset_id=ruleset.id) }}">{{ _('Edit') }}</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <h3>{{ _('No rulesets yet.') }}</h3>
+    <p>{{ _('Run flask seed-sports to create the default rulesets, or add one manually.') }}</p>
+    <a class="btn btn-primary" href="{{ url_for('admin_rulesets.new') }}">{{ _('Add ruleset') }}</a>
+  </div>
+{% endif %}
+{% endblock %}

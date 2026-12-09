@@ -129,3 +129,39 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - Public team and player profile pages arrive in Phase 8.
 - Location reference data is not seeded; administrators add their own hierarchy.
 - Multi-sport player eligibility is represented by the primary sport and roster membership; a dedicated `player_sport` table is deferred.
+
+## 2026-12-10 — Phase 4: Tournaments, rulesets, and fixtures
+
+### Branch
+
+- `feature/04-tournaments-fixtures`.
+
+### Implemented
+
+- Ruleset model with integer versioning, Pydantic-validated JSON config, one default per sport, and seeded presets for 11/7/5-a-side football, T10/T12/T20/custom cricket, and 3×21/3×15 badminton.
+- Tournament model with sport, category, organizer, location, venue, ruleset, dates, registration settings, format, status, entry limit, and configurable tiebreak keys.
+- Tournament staff assignments and approved-entry management with team, player, and pair entries, seeds, statuses, and duplicate prevention.
+- Match, MatchSide, and MatchOfficial models with a ruleset snapshot, version field, score summary, winner, status, venue, scorer, and official assignment.
+- Fixture generation for round robin/league, single-elimination knockout with byes and source-match links, and a two-group plus knockout structure.
+- Manual fixture creation, match editing, TBD placeholder labels, and knockout slot resolution.
+- Standings derived from completed matches for football (points, goal difference), cricket (points, net run rate when overs are available), and badminton (wins, games, points).
+- Admin tournament list/form/detail pages, entry and fixture forms, match list/edit pages, and a JSON ruleset editor.
+- `flask seed-sports` now seeds sports, categories, and rulesets.
+- Bengali translations for the tournament, fixture, and ruleset administration.
+
+### Verified results
+
+- `pytest -q`: 120 passed.
+- `pytest --cov=app`: 84% total coverage.
+- `ruff check .` and `ruff format --check .`: clean.
+- Migration `0964e48f28ec` applied to the development database and to a freshly reset test schema; `flask db check` reports no pending operations.
+- Real server check: `/admin/`, `/admin/tournaments/`, `/admin/tournaments/new`, `/admin/matches/`, `/admin/rulesets/`, and `/admin/rulesets/new` all return 200 after login.
+
+### Known gaps
+
+- `league` currently generates a single round robin, not home-and-away fixtures.
+- Group-plus-knockout semifinal slots are placeholders until the organizer resolves them from the match edit form.
+- Tournament squad eligibility is represented by the team roster; a dedicated `tournament_squad_member` table is deferred.
+- Scoped scorer permissions are assigned now but enforced when the scoring consoles land in Phases 5–7.
+- Standings depend on the `score_summary` convention and are empty until matches are completed by a scorer.
+- No public tournament, fixture, or match pages yet; those arrive in Phase 8.

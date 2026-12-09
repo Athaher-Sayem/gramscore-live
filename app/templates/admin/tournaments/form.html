@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Edit tournament') if tournament else _('Add tournament') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Tournaments') }}</p>
+    <h1>{{ _('Edit tournament') if tournament else _('Add tournament') }}</h1>
+    <p>{{ _('The category and ruleset must belong to the selected sport.') }}</p>
+  </div>
+  <div class="cluster">
+    <a class="btn btn-secondary" href="{{ url_for('admin_rulesets.rulesets') }}">{{ _('Manage rulesets') }}</a>
+    <a class="btn btn-secondary" href="{{ url_for('admin_tournaments.tournaments') }}">{{ _('Back to tournaments') }}</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.name) }}
+        {{ field(form.sport_id, "select") }}
+        {{ field(form.category_id, "select") }}
+        {{ field(form.location_id, "select") }}
+        {{ field(form.venue_id, "select") }}
+        {{ field(form.ruleset_id, "select") }}
+        {{ field(form.start_date) }}
+        {{ field(form.end_date) }}
+        {{ field(form.registration_deadline) }}
+        {{ field(form.registration_fee) }}
+        {{ field(form.format, "select") }}
+        {{ field(form.status, "select") }}
+        {{ field(form.max_entries) }}
+      </div>
+      {{ field(form.description, "textarea") }}
+      {{ field(form.prize_info, "textarea") }}
+
+      {% if tournament and tournament.image_path %}
+        <div class="form-field">
+          <span class="form-label">{{ _('Current image') }}</span>
+          <img class="preview" src="{{ url_for('static', filename='uploads/' ~ tournament.image_path) }}" alt="">
+        </div>
+      {% endif %}
+      {{ field(form.image) }}
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save tournament') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_tournaments.tournaments') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

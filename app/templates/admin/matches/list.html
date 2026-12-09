@@ -1,0 +1,91 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ _('Fixtures') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Match operations') }}</p>
+    <h1>{{ _('Fixtures and matches') }}</h1>
+    <p>{{ _('Schedules, venues, scorers, and match status across tournaments.') }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_tournaments.tournaments') }}">{{ _('Tournaments') }}</a>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('admin_matches.matches') }}">
+  <div class="form-field">
+    <label for="q">{{ _('Search') }}</label>
+    <input class="input" id="q" name="q" value="{{ filters.q }}" placeholder="{{ _('Match or round') }}">
+  </div>
+  <div class="form-field">
+    <label for="tournament">{{ _('Tournament') }}</label>
+    <select class="select" id="tournament" name="tournament">
+      <option value="">{{ _('All tournaments') }}</option>
+      {% for tournament in tournaments %}
+        <option value="{{ tournament.id }}" {% if filters.tournament == tournament.id %}selected{% endif %}>{{ tournament.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="sport">{{ _('Sport') }}</label>
+    <select class="select" id="sport" name="sport">
+      <option value="">{{ _('All sports') }}</option>
+      {% for sport_id, sport_name in sports %}
+        <option value="{{ sport_id }}" {% if filters.sport == sport_id %}selected{% endif %}>{{ sport_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="status">{{ _('Status') }}</label>
+    <select class="select" id="status" name="status">
+      <option value="">{{ _('All statuses') }}</option>
+      {% for value in statuses %}
+        <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ value.replace('_', ' ')|title }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-secondary" type="submit">{{ _('Filter') }}</button>
+  <a class="btn btn-ghost" href="{{ url_for('admin_matches.matches') }}">{{ _('Reset') }}</a>
+</form>
+
+{% if pagination.items %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ _('Kick-off') }}</th>
+          <th>{{ _('Tournament') }}</th>
+          <th>{{ _('Sides') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th>{{ _('Venue') }}</th>
+          <th>{{ _('Scorer') }}</th>
+          <th>{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for match in pagination.items %}
+          <tr>
+            <td>{{ match.scheduled_at|datetime }}<div class="text-muted text-small">{{ match.round_name or '' }}</div></td>
+            <td>{{ match.tournament.name if match.tournament else '—' }}</td>
+            <td>
+              <strong>{{ match.side('A').display_name_snapshot if match.side('A') else 'TBD' }}</strong>
+              <div class="text-muted text-small">{{ _('vs') }} {{ match.side('B').display_name_snapshot if match.side('B') else 'TBD' }}</div>
+            </td>
+            <td><span class="badge">{{ match.status.replace('_', ' ')|title }}</span></td>
+            <td>{{ match.venue.name if match.venue else '—' }}</td>
+            <td>{{ match.scorer.full_name if match.scorer else '—' }}</td>
+            <td><a class="btn btn-sm btn-secondary" href="{{ url_for('admin_matches.edit', match_id=match.id) }}">{{ _('Edit') }}</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "_pagination.html" %}
+{% else %}
+  <div class="empty-state">
+    <h3>{{ _('No fixtures yet.') }}</h3>
+    <p>{{ _('Generate fixtures from a tournament or add one manually.') }}</p>
+    <a class="btn btn-primary" href="{{ url_for('admin_tournaments.tournaments') }}">{{ _('Open tournaments') }}</a>
+  </div>
+{% endif %}
+{% endblock %}

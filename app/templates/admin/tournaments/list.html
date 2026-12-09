@@ -1,0 +1,96 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ _('Tournaments') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Competition') }}</p>
+    <h1>{{ _('Tournaments') }}</h1>
+    <p>{{ _('Create competitions, register entries, and generate fixtures.') }}</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin_tournaments.new') }}">{{ _('Add tournament') }}</a>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('admin_tournaments.tournaments') }}">
+  <div class="form-field">
+    <label for="q">{{ _('Search') }}</label>
+    <input class="input" id="q" name="q" value="{{ filters.q }}" placeholder="{{ _('Tournament name') }}">
+  </div>
+  <div class="form-field">
+    <label for="sport">{{ _('Sport') }}</label>
+    <select class="select" id="sport" name="sport">
+      <option value="">{{ _('All sports') }}</option>
+      {% for sport_id, sport_name in sports %}
+        <option value="{{ sport_id }}" {% if filters.sport == sport_id %}selected{% endif %}>{{ sport_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="status">{{ _('Status') }}</label>
+    <select class="select" id="status" name="status">
+      <option value="">{{ _('All statuses') }}</option>
+      {% for value in ['draft','registration_open','registration_closed','upcoming','ongoing','completed','cancelled'] %}
+        <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ value.replace('_', ' ')|title }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-secondary" type="submit">{{ _('Filter') }}</button>
+  <a class="btn btn-ghost" href="{{ url_for('admin_tournaments.tournaments') }}">{{ _('Reset') }}</a>
+</form>
+
+{% if pagination.items %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ _('Tournament') }}</th>
+          <th>{{ _('Sport / category') }}</th>
+          <th>{{ _('Dates') }}</th>
+          <th>{{ _('Location') }}</th>
+          <th>{{ _('Format') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th>{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tournament in pagination.items %}
+          <tr>
+            <td><strong>{{ tournament.name }}</strong><div class="text-muted text-small">{{ tournament.slug }}</div></td>
+            <td>{{ tournament.sport.name }}<div class="text-muted text-small">{{ tournament.category.name }}</div></td>
+            <td>{{ tournament.start_date.strftime('%d %b %Y') }}<div class="text-muted text-small">{{ _('to') }} {{ tournament.end_date.strftime('%d %b %Y') }}</div></td>
+            <td>{{ tournament.location.name }}</td>
+            <td>{{ tournament.format.replace('_', ' ')|title }}</td>
+            <td>
+              {% if tournament.status == 'ongoing' %}
+                <span class="badge badge-warning">{{ tournament.status.replace('_', ' ')|title }}</span>
+              {% elif tournament.status == 'completed' %}
+                <span class="badge badge-completed">{{ tournament.status.replace('_', ' ')|title }}</span>
+              {% elif tournament.status == 'cancelled' %}
+                <span class="badge badge-danger">{{ tournament.status.replace('_', ' ')|title }}</span>
+              {% elif tournament.status in ['registration_open','upcoming'] %}
+                <span class="badge badge-scheduled">{{ tournament.status.replace('_', ' ')|title }}</span>
+              {% else %}
+                <span class="badge">{{ tournament.status.replace('_', ' ')|title }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="table-actions">
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_tournaments.detail', tournament_id=tournament.id) }}">{{ _('View') }}</a>
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_tournaments.edit', tournament_id=tournament.id) }}">{{ _('Edit') }}</a>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "_pagination.html" %}
+{% else %}
+  <div class="empty-state">
+    <h3>{{ _('No tournaments yet.') }}</h3>
+    <p>{{ _('Create a competition, add entries, then generate the fixtures.') }}</p>
+    <a class="btn btn-primary" href="{{ url_for('admin_tournaments.new') }}">{{ _('Add tournament') }}</a>
+  </div>
+{% endif %}
+{% endblock %}

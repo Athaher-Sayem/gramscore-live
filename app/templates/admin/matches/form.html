@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field %}
+
+{% block title %}{{ _('Edit match') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ match.tournament.name if match.tournament else _('Match') }}</p>
+    <h1>{{ _('Edit match') }}</h1>
+    <p>{{ match.slug }}</p>
+  </div>
+  <div class="cluster">
+    {% if match.tournament %}
+      <a class="btn btn-secondary" href="{{ url_for('admin_tournaments.detail', tournament_id=match.tournament.id) }}">{{ _('Back to tournament') }}</a>
+    {% endif %}
+    <a class="btn btn-secondary" href="{{ url_for('admin_matches.matches') }}">{{ _('Back to fixtures') }}</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.scheduled_at) }}
+        {{ field(form.status, "select") }}
+        {{ field(form.side_a_entry_id, "select") }}
+        {{ field(form.side_b_entry_id, "select") }}
+        {{ field(form.side_a_label) }}
+        {{ field(form.side_b_label) }}
+        {{ field(form.venue_id, "select") }}
+        {{ field(form.scorer_id, "select") }}
+        {{ field(form.official_id, "select") }}
+        {{ field(form.round_name) }}
+        {{ field(form.group_name) }}
+        {{ field(form.stage) }}
+        {{ field(form.winner_side, "select") }}
+      </div>
+      {{ field(form.result_summary, "textarea") }}
+      <p class="form-hint">{{ _('Side labels are used when a knockout slot is still unknown.') }}</p>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save match') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_matches.matches') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
