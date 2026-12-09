@@ -1,0 +1,251 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GramScore 0.1.0\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Live scores and tournament management for community sports."
+msgstr "কমিউনিটি খেলার লাইভ স্কোর ও টুর্নামেন্ট ব্যবস্থাপনা।"
+
+msgid "Skip to content"
+msgstr "মূল বিষয়বস্তুতে যান"
+
+msgid "Main navigation"
+msgstr "প্রধান নেভিগেশন"
+
+msgid "Home"
+msgstr "হোম"
+
+msgid "Live now"
+msgstr "এখন লাইভ"
+
+msgid "Language"
+msgstr "ভাষা"
+
+msgid "Community sports, live"
+msgstr "কমিউনিটি খেলা, লাইভ"
+
+msgid "Local Sports. Live Everywhere."
+msgstr "স্থানীয় খেলা। সবখানে লাইভ।"
+
+msgid "Follow football, cricket and badminton matches happening in your community."
+msgstr "আপনার এলাকায় হওয়া ফুটবল, ক্রিকেট ও ব্যাডমিন্টন ম্যাচ লাইভ দেখুন।"
+
+msgid "See live matches"
+msgstr "লাইভ ম্যাচ দেখুন"
+
+msgid "Match centre"
+msgstr "ম্যাচ সেন্টার"
+
+msgid "Updates automatically"
+msgstr "স্বয়ংক্রিয়ভাবে হালনাগাদ হয়"
+
+msgid "No matches are live right now."
+msgstr "এই মুহূর্তে কোনো ম্যাচ লাইভ নেই।"
+
+msgid "Once a scorer starts a match, the score will appear here."
+msgstr "স্কোরার ম্যাচ শুরু করলে স্কোর এখানে দেখা যাবে।"
+
+msgid "Three sports, one platform"
+msgstr "তিনটি খেলা, একটি প্ল্যাটফর্ম"
+
+msgid "Built for the field, not the office."
+msgstr "মাঠের জন্য তৈরি, অফিসের জন্য নয়।"
+
+msgid "GramScore helps local organizers run tournaments and lets anyone follow the score."
+msgstr "GramScore স্থানীয় আয়োজকদের টুর্নামেন্ট পরিচালনায় সাহায্য করে এবং সবাইকে স্কোর লাইভ দেখার সুযোগ দেয়।"
+
+msgid "Football"
+msgstr "ফুটবল"
+
+msgid "Cricket"
+msgstr "ক্রিকেট"
+
+msgid "Badminton"
+msgstr "ব্যাডমিন্টন"
+
+msgid "Goals, cards, lineups, and a match clock built for local formats."
+msgstr "গোল, কার্ড, লাইনআপ এবং স্থানীয় ফরম্যাটের জন্য তৈরি ম্যাচ ঘড়ি।"
+
+msgid "Ball-by-ball scoring with extras, wickets, and full scorecards."
+msgstr "এক্সট্রা, উইকেট ও পূর্ণ স্কোরকার্ডসহ বল-বল স্কোরিং।"
+
+msgid "Singles and doubles with 21-point, 15-point, and custom rules."
+msgstr "২১ পয়েন্ট, ১৫ পয়েন্ট ও কাস্টম নিয়মে সিঙ্গেলস ও ডাবলস।"
+
+msgid "Local-first. Bengali and English."
+msgstr "স্থানীয়ভাবে তৈরি। বাংলা ও ইংরেজি।"
+
+msgid "Version"
+msgstr "সংস্করণ"
+
+msgid "Page not found"
+msgstr "পৃষ্ঠা পাওয়া যায়নি"
+
+msgid "The page you are looking for does not exist."
+msgstr "আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি নেই।"
+
+msgid "Back to home"
+msgstr "হোমে ফিরে যান"
+
+msgid "Forbidden"
+msgstr "প্রবেশ নিষিদ্ধ"
+
+msgid "You do not have permission to view this page."
+msgstr "এই পৃষ্ঠাটি দেখার অনুমতি আপনার নেই।"
+
+msgid "Bad request"
+msgstr "ভুল অনুরোধ"
+
+msgid "The request could not be processed."
+msgstr "অনুরোধটি প্রক্রিয়া করা যায়নি।"
+
+msgid "Something went wrong"
+msgstr "কিছু একটা সমস্যা হয়েছে"
+
+msgid "Please try again."
+msgstr "আবার চেষ্টা করুন।"
+
+msgid "Live"
+msgstr "লাইভ"
+
+msgid "Scheduled"
+msgstr "নির্ধারিত"
+
+msgid "Completed"
+msgstr "সম্পন্ন"
+
+msgid "Cancelled"
+msgstr "বাতিল"
+
+msgid "Postponed"
+msgstr "স্থগিত"
+
+msgid "Paused"
+msgstr "বিরতিতে"
+
+msgid "Interval"
+msgstr "বিরতি"
+
+msgid "Abandoned"
+msgstr "পরিত্যক্ত"
+
+msgid "Forfeited"
+msgstr "বাজেয়াপ্ত"
+
+msgid "Draft"
+msgstr "খসড়া"
+
+msgid "Registration open"
+msgstr "নিবন্ধন চলছে"
+
+msgid "Registration closed"
+msgstr "নিবন্ধন বন্ধ"
+
+msgid "Upcoming"
+msgstr "আসন্ন"
+
+msgid "Ongoing"
+msgstr "চলমান"
+
+msgid "Save"
+msgstr "সংরক্ষণ করুন"
+
+msgid "Cancel"
+msgstr "বাতিল করুন"
+
+msgid "Delete"
+msgstr "মুছে ফেলুন"
+
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+msgid "View"
+msgstr "দেখুন"
+
+msgid "Search"
+msgstr "খুঁজুন"
+
+msgid "Filter"
+msgstr "ফিল্টার"
+
+msgid "Reset"
+msgstr "রিসেট"
+
+msgid "Actions"
+msgstr "কার্যক্রম"
+
+msgid "No results found."
+msgstr "কোনো ফলাফল পাওয়া যায়নি।"
+
+msgid "Previous"
+msgstr "আগের"
+
+msgid "Next"
+msgstr "পরের"
+
+msgid "Sign in"
+msgstr "সাইন ইন"
+
+msgid "Sign out"
+msgstr "সাইন আউট"
+
+msgid "Username"
+msgstr "ব্যবহারকারীর নাম"
+
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+msgid "Email"
+msgstr "ইমেইল"
+
+msgid "Phone"
+msgstr "ফোন"
+
+msgid "Team"
+msgstr "দল"
+
+msgid "Player"
+msgstr "খেলোয়াড়"
+
+msgid "Tournament"
+msgstr "টুর্নামেন্ট"
+
+msgid "Venue"
+msgstr "ভেন্যু"
+
+msgid "Location"
+msgstr "অবস্থান"
+
+msgid "Date"
+msgstr "তারিখ"
+
+msgid "Time"
+msgstr "সময়"
+
+msgid "Status"
+msgstr "অবস্থা"
+
+msgid "Score"
+msgstr "স্কোর"
+
+msgid "Result"
+msgstr "ফলাফল"
+
+msgid "Fixture"
+msgstr "ম্যাচসূচি"
+
+msgid "Fixtures"
+msgstr "ম্যাচসূচি"
+
+msgid "Standings"
+msgstr "পয়েন্ট তালিকা"
+
+msgid "Statistics"
+msgstr "পরিসংখ্যান"
+
+msgid "Leaderboard"
+msgstr "লিডারবোর্ড"
