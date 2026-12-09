@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Edit roster member') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Team roster') }}</p>
+    <h1>{{ membership.player.display_name }}</h1>
+    <p>{{ team.name }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_teams.roster', team_id=team.id) }}">{{ _('Back to roster') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="visually-hidden">{{ form.player_id() }}</div>
+      <div class="form-grid">
+        {{ field(form.jersey_number) }}
+        {{ field(form.position) }}
+      </div>
+      <div class="cluster">
+        {{ checkbox(form.is_captain, _('Captain')) }}
+        {{ checkbox(form.is_vice_captain, _('Vice-captain')) }}
+        {{ checkbox(form.is_active, _('Active')) }}
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save roster member') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_teams.roster', team_id=team.id) }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ _('Sports') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Competition setup') }}</p>
+    <h1>{{ _('Sports and categories') }}</h1>
+    <p>{{ _('The three scoring engines are football, cricket, and badminton. Categories are configurable.') }}</p>
+  </div>
+  <div class="cluster">
+    <form method="post" action="{{ url_for('admin_sports.seed') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-secondary" type="submit">{{ _('Seed defaults') }}</button>
+    </form>
+    <a class="btn btn-primary" href="{{ url_for('admin_sports.category_new') }}">{{ _('Add category') }}</a>
+  </div>
+</div>
+
+{% if sports %}
+  <div class="stack">
+    {% for sport in sports %}
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>{{ sport.name }}{% if sport.name_bn %} <span class="text-muted text-small">{{ sport.name_bn }}</span>{% endif %}</h2>
+            <p class="text-muted text-small">{{ _('Code') }}: {{ sport.code }}</p>
+          </div>
+          <div class="cluster">
+            {% if sport.is_active %}
+              <span class="badge badge-scheduled">{{ _('Active') }}</span>
+            {% else %}
+              <span class="badge badge-danger">{{ _('Inactive') }}</span>
+            {% endif %}
+            <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_sports.edit', sport_id=sport.id) }}">{{ _('Edit sport') }}</a>
+          </div>
+        </div>
+
+        {% if sport.categories %}
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>{{ _('Category') }}</th>
+                  <th>{{ _('Participant') }}</th>
+                  <th>{{ _('Players per side') }}</th>
+                  <th>{{ _('Status') }}</th>
+                  <th>{{ _('Actions') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for category in sport.categories %}
+                  <tr>
+                    <td><strong>{{ category.name }}</strong>{% if category.name_bn %}<div class="text-muted text-small">{{ category.name_bn }}</div>{% endif %}</td>
+                    <td>{{ category.participant_type.title() }}</td>
+                    <td>{{ category.default_players_per_side }}</td>
+                    <td>
+                      {% if category.is_active %}
+                        <span class="badge badge-scheduled">{{ _('Active') }}</span>
+                      {% else %}
+                        <span class="badge badge-danger">{{ _('Inactive') }}</span>
+                      {% endif %}
+                    </td>
+                    <td><a class="btn btn-sm btn-secondary" href="{{ url_for('admin_sports.category_edit', category_id=category.id) }}">{{ _('Edit') }}</a></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty-table">{{ _('No categories yet for this sport.') }}</div>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    <h3>{{ _('No sports configured.') }}</h3>
+    <p>{{ _('Seed the default football, cricket, and badminton categories to begin.') }}</p>
+    <form method="post" action="{{ url_for('admin_sports.seed') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-primary" type="submit">{{ _('Seed defaults') }}</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

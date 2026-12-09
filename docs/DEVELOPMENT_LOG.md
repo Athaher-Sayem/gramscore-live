@@ -92,3 +92,40 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - Password reset, email verification, and multi-factor authentication are not implemented.
 - Organizer and scorer portals are not built yet; global roles are in place for later scoped permissions.
 - Audit coverage currently focuses on account administration.
+
+## 2026-12-10 — Phase 3: Community directory
+
+### Branch
+
+- `feature/03-community-directory`.
+
+### Implemented
+
+- Location hierarchy with division, district, upazila, union/ward, village, and locality types, parent validation, cycle prevention, and archive safeguards.
+- Venues with location, venue type, multiple sports, facilities counts, optional photo, and archive status.
+- Sport and sport-category management, including idempotent seeding of football, cricket, and badminton defaults.
+- Team profiles with sport, home location, manager, colors, founded year, logo, private contact details, and archive status.
+- Player profiles with display name, nickname, locality, primary sport, position, optional gender and age category, biography, private contact details, photo, and public visibility.
+- Team rosters with jersey numbers, positions, captain and vice-captain uniqueness, active/inactive membership, and removal.
+- Reusable badminton pairs with two different active players.
+- Reusable image upload service: extension check, Pillow verification, EXIF-stripping re-encode to JPEG, size limit, and UUID filenames.
+- Admin pages for locations, venues, sports/categories, teams, rosters, players, and pairs with search, filters, pagination, validation, flash messages, and confirmation prompts.
+- Dashboard community counts and sidebar navigation.
+- Bengali translations for the new administration chrome.
+- `flask seed-sports` CLI command.
+
+### Verified results
+
+- `pytest -q`: 94 passed.
+- `pytest --cov=app`: 87% total coverage.
+- `ruff check .` and `ruff format --check .`: clean after excluding the one-off translation script from the line-length rule.
+- Migration `c8c3039ae2b9` applied to the development database and to a freshly reset test schema.
+- Real server check: `/admin/locations/`, `/admin/venues/`, `/admin/sports/`, `/admin/teams/`, `/admin/players/`, and `/admin/pairs/` all return 200 after login.
+
+### Known gaps
+
+- WTForms field labels are currently English while the surrounding administration chrome is Bengali. Wrapping the form labels with `lazy_gettext` is a follow-up.
+- Badminton pairs are reusable profiles; tournament scoping and entries arrive in Phase 4.
+- Public team and player profile pages arrive in Phase 8.
+- Location reference data is not seeded; administrators add their own hierarchy.
+- Multi-sport player eligibility is represented by the primary sport and roster membership; a dedicated `player_sport` table is deferred.

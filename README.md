@@ -77,10 +77,13 @@ Create the built-in roles and the first super administrator:
 
 ```powershell
 flask seed-roles
+flask seed-sports
 flask create-admin
 ```
 
 `create-admin` prompts for a username, email, full name, and password. Sign in at `/auth/login`; the administration portal is at `/admin/`.
+
+The community directory includes locations, venues, sports and categories, teams, player profiles, rosters, and badminton pairs. Run `flask seed-sports` once to create the three scoring sports and their default categories.
 
 Only a super administrator can create or edit staff accounts. Administrators can view the dashboard and audit log.
 

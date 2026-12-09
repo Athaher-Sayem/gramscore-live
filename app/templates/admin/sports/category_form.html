@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Edit category') if category else _('Add category') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Sports') }}</p>
+    <h1>{{ _('Edit category') if category else _('Add category') }}</h1>
+    <p>{{ _('Categories define the participant type and default players per side.') }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_sports.sports') }}">{{ _('Back to sports') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.sport_id, "select") }}
+        {{ field(form.name) }}
+        {{ field(form.name_bn) }}
+        {{ field(form.participant_type, "select") }}
+        {{ field(form.default_players_per_side) }}
+        {{ field(form.sort_order) }}
+      </div>
+      {{ checkbox(form.is_active, _('Active')) }}
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save category') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_sports.sports') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
