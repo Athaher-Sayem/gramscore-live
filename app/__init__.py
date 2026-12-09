@@ -5,14 +5,19 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import click
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, flash, jsonify, redirect, render_template, request, url_for
+from flask_babel import gettext as _
+from flask_login import current_user, logout_user
 from flask_wtf.csrf import CSRFError
 
+from app.blueprints.admin import admin_bp
 from app.blueprints.api import api_bp
 from app.blueprints.api.routes import healthz
+from app.blueprints.authentication import auth_bp
 from app.blueprints.public import public_bp
 from app.config import CONFIG_MAP, validate_production_config
-from app.extensions import babel, csrf, db, limiter, migrate
+from app.extensions import babel, csrf, db, limiter, login_manager, migrate
+from app.utils.http import page_url
 from app.utils.i18n import format_datetime, get_locale, get_timezone
 
 __version__ = "0.1.0"
@@ -28,6 +33,19 @@ CSP = (
     "script-src 'self'; "
     "connect-src 'self'"
 )
+
+login_manager.login_view = "auth.login"
+login_manager.login_message = None
+
+
+@login_manager.user_loader
+def load_user(user_id: str):
+    from app.models import User
+
+    try:
+        return db.session.get(User, int(user_id))
+    except (TypeError, ValueError):
+        return None
 
 
 def create_app(config_name: str | None = None) -> Flask:
@@ -46,7 +64,7 @@ def create_app(config_name: str | None = None) -> Flask:
 
     db.init_app(app)
     migrate.init_app(app, db)
-    # Flask-Login is initialized in Phase 2 together with the User model.
+    login_manager.init_app(app)
     csrf.init_app(app)
     babel.init_app(app, locale_selector=get_locale, timezone_selector=get_timezone)
     limiter.init_app(app)
@@ -55,12 +73,15 @@ def create_app(config_name: str | None = None) -> Flask:
     from app import models  # noqa: F401
 
     app.register_blueprint(public_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(admin_bp)
     app.register_blueprint(api_bp)
     app.add_url_rule("/healthz", "healthz", healthz)
 
     _register_error_handlers(app)
     _register_security_headers(app)
     _register_template_context(app)
+    _register_active_user_guard(app)
     _register_cli(app)
 
     app.logger.setLevel(logging.INFO)
@@ -132,9 +153,32 @@ def _register_template_context(app: Flask) -> None:
             "current_locale": get_locale(),
             "supported_locales": [("bn", "বাংলা"), ("en", "English")],
             "current_year": datetime.now(UTC).year,
+            "page_url": page_url,
         }
 
     app.jinja_env.filters["datetime"] = format_datetime
+
+
+def _register_active_user_guard(app: Flask) -> None:
+    @app.before_request
+    def enforce_active_user():
+        if request.endpoint == "static":
+            return None
+        if current_user.is_authenticated and not current_user.is_active:
+            logout_user()
+            if request.path.startswith("/api/"):
+                return (
+                    jsonify(
+                        error={
+                            "code": "inactive_user",
+                            "message": "This account is inactive.",
+                        }
+                    ),
+                    401,
+                )
+            flash(_("Your account is inactive. Contact an administrator."), "danger")
+            return redirect(url_for("auth.login"))
+        return None
 
 
 def _register_cli(app: Flask) -> None:
@@ -147,3 +191,37 @@ def _register_cli(app: Flask) -> None:
             click.echo("Database OK")
         else:
             raise click.ClickException("Database unavailable")
+
+    @app.cli.command("seed-roles")
+    def seed_roles_command():
+        """Create the built-in roles if they are missing."""
+        from app.services.users import ensure_roles
+
+        ensure_roles()
+        db.session.commit()
+        click.echo("Roles seeded.")
+
+    @app.cli.command("create-admin")
+    @click.option("--username", prompt=True)
+    @click.option("--email", prompt=True)
+    @click.option("--full-name", prompt="Full name")
+    @click.option("--password", prompt=True, hide_input=True, confirmation_prompt=True)
+    def create_admin_command(username, email, full_name, password):
+        """Create an initial super administrator."""
+        from app.services.users import create_user, ensure_roles
+
+        ensure_roles()
+        try:
+            user = create_user(
+                username=username,
+                email=email,
+                full_name=full_name,
+                password=password,
+                role_names=("admin",),
+                is_superadmin=True,
+            )
+            db.session.commit()
+        except ValueError as error:
+            db.session.rollback()
+            raise click.ClickException(str(error)) from error
+        click.echo(f"Super admin created: {user.username}")

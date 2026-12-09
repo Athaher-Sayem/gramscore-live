@@ -2,7 +2,9 @@ import psycopg
 import pytest
 from app import create_app
 from app.extensions import db as _db
+from app.services.users import ensure_roles
 from psycopg import sql
+from sqlalchemy import text
 from sqlalchemy.engine import make_url
 
 
@@ -45,3 +47,16 @@ def client(app):
 def db(app):
     with app.app_context():
         yield _db
+
+
+@pytest.fixture(autouse=True)
+def clean_database(app):
+    with app.app_context():
+        table_names = [name for name in _db.metadata.tables if name != "role"]
+        if table_names:
+            quoted = ", ".join(f'"{name}"' for name in table_names)
+            _db.session.execute(text(f"TRUNCATE TABLE {quoted} RESTART IDENTITY CASCADE"))
+            _db.session.commit()
+        ensure_roles()
+        _db.session.commit()
+    yield

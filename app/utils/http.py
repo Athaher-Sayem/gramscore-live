@@ -1,5 +1,14 @@
 from urllib.parse import urlsplit
 
+from flask import request, url_for
+
+
+def page_url(page: int) -> str:
+    """Build a pagination URL that preserves the current query filters."""
+    args = request.args.to_dict()
+    args["page"] = page
+    return url_for(request.endpoint, **args)
+
 
 def is_safe_next(value: str) -> bool:
     """Return True only for local absolute paths.

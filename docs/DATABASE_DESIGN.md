@@ -331,8 +331,9 @@ Unique `(match_id, client_uuid)`, unique `(match_id, seq)`. Index `(match_id, cr
 
 ### `audit_log`
 
-- id, user_id nullable, action, entity_type, entity_id, before jsonb, after jsonb, ip, user_agent, created_at.
+- id, user_id nullable, action, entity_type, entity_id, before_data jsonb, after_data jsonb, ip, user_agent, created_at.
 - Index `(entity_type, entity_id)`, `created_at`.
+- The acting user is loaded with a joined relationship for the audit list.
 
 ## 6. Football
 

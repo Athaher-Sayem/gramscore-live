@@ -53,3 +53,42 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - Live match data, authentication, and sport scoring are not implemented yet.
 - The homepage live section intentionally shows an empty state; no fake statistics are used.
 - Production deployment is out of scope by project decision.
+
+## 2026-12-10 — Phase 2: Authentication and administration
+
+### Branch
+
+- `feature/02-authentication-admin`.
+
+### Implemented
+
+- Organization, User, Role, UserRole, and AuditLog models.
+- Scrypt password hashing, username/email login, inactive-account rejection, session rotation, and remember-me support.
+- Flask-Login user loader, login/logout routes, safe `next` redirects, and a 10-per-minute login rate limit.
+- Super-admin-only user management: list, search, filters, pagination, create, edit, activate/deactivate, and last-admin safeguards.
+- Admin dashboard with database-derived user and audit counts.
+- Filterable, paginated audit log.
+- CLI commands `seed-roles` and `create-admin`.
+- Admin layout, login page, Bengali translations, and responsive admin styles.
+- Security documentation in `docs/SECURITY.md`.
+
+### Security decisions
+
+- Only super administrators can manage staff accounts; administrators can view the dashboard and audit log.
+- A super administrator cannot deactivate themselves, and the last active super administrator or administrator cannot be removed.
+- CSRF is enforced on all POST forms; the real login flow was verified against a running server with a CSRF token.
+- Inactive accounts are logged out on their next request.
+
+### Verified results
+
+- `pytest -q`: 45 passed.
+- `pytest --cov=app`: 88% total coverage.
+- `ruff check .` and `ruff format --check .`: clean.
+- Migration `11a97328f3de` applied to the development and test databases; `flask db check` reports no pending operations.
+- Real server flow: login page 200, valid CSRF login 200, `/admin/users` 200.
+
+### Known gaps
+
+- Password reset, email verification, and multi-factor authentication are not implemented.
+- Organizer and scorer portals are not built yet; global roles are in place for later scoped permissions.
+- Audit coverage currently focuses on account administration.

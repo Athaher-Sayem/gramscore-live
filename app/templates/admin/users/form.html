@@ -1,0 +1,88 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ _('Edit user') if user else _('Add user') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Users') }}</p>
+    <h1>{{ _('Edit user') if user else _('Add user') }}</h1>
+    <p>{{ _('Assign a role and keep contact details private.') }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin.users') }}">{{ _('Back to users') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}
+      <div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>
+    {% endif %}
+
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="form-grid">
+        <div class="form-field">
+          {{ form.username.label }}
+          {{ form.username(class="input", autocomplete="off") }}
+          {% for error in form.username.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.email.label }}
+          {{ form.email(class="input", autocomplete="off") }}
+          {% for error in form.email.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.full_name.label }}
+          {{ form.full_name(class="input", autocomplete="off") }}
+          {% for error in form.full_name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.phone.label }}
+          {{ form.phone(class="input", autocomplete="off") }}
+          {% for error in form.phone.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.locale.label }}
+          {{ form.locale(class="select") }}
+          {% for error in form.locale.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+      </div>
+
+      <div class="form-field">
+        {{ form.roles.label }}
+        <div class="checkbox-grid">{{ form.roles() }}</div>
+        {% for error in form.roles.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      <div class="cluster">
+        <label class="checkbox-inline">{{ form.is_active() }} {{ _('Active') }}</label>
+        {% if current_user.is_superadmin %}
+          <label class="checkbox-inline">{{ form.is_superadmin() }} {{ _('Super admin') }}</label>
+        {% endif %}
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          {{ form.password.label }}
+          {{ form.password(class="input", autocomplete="new-password") }}
+          <p class="form-hint">
+            {{ _('Leave blank to keep the current password.') if user else _('At least 8 characters.') }}
+          </p>
+          {% for error in form.password.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.confirm_password.label }}
+          {{ form.confirm_password(class="input", autocomplete="new-password") }}
+          {% for error in form.confirm_password.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save user') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin.users') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
