@@ -45,6 +45,8 @@ flask run
 
 Open http://127.0.0.1:5000.
 
+PostgreSQL is exposed on host port **5433** by default so it does not clash with a local PostgreSQL installation on 5432.
+
 ## Environment configuration
 
 Copy `.env.example` to `.env` and change values for your machine. Never commit `.env`.
@@ -67,7 +69,7 @@ flask db migrate -m "describe change"
 flask db upgrade
 ```
 
-Tests use a separate `gramscore_test` database. The test fixture creates it if it does not exist.
+Tests use a separate `gramscore_test` database. The test fixture creates it if it does not exist, using the credentials in `TEST_DATABASE_URL`.
 
 ## Development server
 
