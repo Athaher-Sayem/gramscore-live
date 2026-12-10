@@ -11,7 +11,7 @@ Under active development. See [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.m
 ## Planned features
 
 - Public live scores, fixtures, results, tournaments, teams, and player profiles.
-- Dedicated scoring consoles for football and cricket now; badminton follows in Phase 7.
+- Dedicated scoring consoles for football, cricket, and badminton.
 - Tournament formats: knockout, round robin, league, and group stage plus knockout.
 - Configurable local rulesets, versioned and snapshotted onto every match.
 - Bengali-first interface with an English option.
@@ -115,6 +115,14 @@ Only a super administrator can create or edit staff accounts. Administrators can
 
 Wides, no-balls, and penalty runs do not count as legal balls; byes and leg byes do. The scorecard, extras, fall of wickets, run rates, and result are derived from the delivery log.
 
+## Scoring a badminton match
+
+1. Open the match from the admin Fixtures page and choose **Score**, or go to `/scorer/badminton/matches/<match_id>`.
+2. Confirm the first serving side, first server, and first receiver.
+3. Tap the side that wins each rally. The console tracks points, service, server, receiver, and service courts.
+4. At a game break, start the next game. The previous game's winner serves first.
+5. The match ends when a side wins the majority of the configured games.
+
 ## Development server
 
 ```powershell
@@ -147,6 +155,7 @@ CI runs linting, the test suite, and a fresh database migration on every push an
 - [`docs/SCORING_RULES.md`](docs/SCORING_RULES.md)
 - [`docs/FOOTBALL_SCORING.md`](docs/FOOTBALL_SCORING.md)
 - [`docs/CRICKET_SCORING.md`](docs/CRICKET_SCORING.md)
+- [`docs/BADMINTON_SCORING.md`](docs/BADMINTON_SCORING.md)
 - [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md)
 - [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md)
 

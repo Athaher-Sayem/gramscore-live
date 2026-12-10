@@ -75,6 +75,21 @@ class CricketSetupForm(FlaskForm):
     submit = SubmitField("Start match")
 
 
+class BadmintonSetupForm(FlaskForm):
+    first_server_side = SelectField(
+        "First serving side",
+        choices=[SelectChoice("A", "Side A"), SelectChoice("B", "Side B")],
+        validators=[InputRequired()],
+    )
+    first_server_player_id = SelectField(
+        "First server", coerce=optional_int, choices=[], validators=[InputRequired()]
+    )
+    first_receiver_player_id = SelectField(
+        "First receiver", coerce=optional_int, choices=[], validators=[InputRequired()]
+    )
+    submit = SubmitField("Start match")
+
+
 class CricketSecondInningsForm(FlaskForm):
     opening_striker_id = SelectField(
         "Opening striker", coerce=optional_int, choices=[], validators=[InputRequired()]

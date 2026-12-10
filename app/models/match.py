@@ -18,6 +18,7 @@ from app.extensions import db
 from app.models.base import JSONType, TimestampMixin
 
 if TYPE_CHECKING:
+    from app.models.badminton import BadmintonGame, BadmintonMatchState
     from app.models.cricket import (
         CricketInnings,
         CricketLineup,
@@ -123,6 +124,14 @@ class Match(TimestampMixin, db.Model):
     )
     cricket_lineups: Mapped[list[CricketLineup]] = relationship(
         back_populates="match", cascade="all, delete-orphan"
+    )
+    badminton_state: Mapped[BadmintonMatchState | None] = relationship(
+        back_populates="match", cascade="all, delete-orphan", uselist=False
+    )
+    badminton_games: Mapped[list[BadmintonGame]] = relationship(
+        back_populates="match",
+        cascade="all, delete-orphan",
+        order_by="BadmintonGame.game_number",
     )
 
     def side(self, label: str) -> MatchSide | None:

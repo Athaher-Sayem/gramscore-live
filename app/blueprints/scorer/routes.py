@@ -13,6 +13,7 @@ from flask_login import current_user, login_required
 
 from app.blueprints.admin.community_forms import select_choices
 from app.blueprints.scorer.forms import (
+    BadmintonSetupForm,
     CricketSecondInningsForm,
     CricketSetupForm,
     FootballLineupForm,
@@ -21,7 +22,7 @@ from app.blueprints.scorer.forms import (
 )
 from app.extensions import db
 from app.models import Match
-from app.services import cricket_scoring
+from app.services import badminton_scoring, cricket_scoring
 from app.services.football_scoring import (
     lineups_for_match,
     player_choices_for_side,
@@ -51,6 +52,15 @@ def _cricket_match(match_id: int) -> Match:
     return match
 
 
+def _badminton_match(match_id: int) -> Match:
+    match = db.session.get(Match, match_id)
+    if match is None or match.sport.code != "badminton":
+        abort(404)
+    if not can_score_match(current_user, match):
+        abort(403)
+    return match
+
+
 def _set_lineup_choices(form: FootballLineupForm, match: Match) -> None:
     for side, prefix in (("A", "side_a"), ("B", "side_b")):
         players = player_choices_for_side(match, side)
@@ -69,6 +79,8 @@ def console(match_id: int):
         abort(404)
     if match.sport.code == "cricket":
         return redirect(url_for("scorer.cricket_console", match_id=match.id))
+    if match.sport.code == "badminton":
+        return redirect(url_for("scorer.badminton_console", match_id=match.id))
     match = _football_match(match_id)
     state = state_payload(match)
     db.session.commit()
@@ -243,3 +255,58 @@ def cricket_innings_setup(match_id: int):
         innings=innings,
         form=form,
     )
+
+
+@scorer_bp.get("/badminton/matches/<int:match_id>")
+@login_required
+def badminton_console(match_id: int):
+    match = _badminton_match(match_id)
+    state = badminton_scoring.state_payload(match)
+    db.session.commit()
+    return render_template(
+        "scorer/badminton.html",
+        match=match,
+        state=state,
+        state_url=url_for("badminton_api.state", match_id=match.id),
+        rallies_url=url_for("badminton_api.rallies", match_id=match.id),
+        game_start_url=url_for("badminton_api.game_start", match_id=match.id),
+        undo_url=url_for("badminton_api.undo", match_id=match.id),
+        setup_url=url_for("scorer.badminton_setup", match_id=match.id),
+    )
+
+
+@scorer_bp.route("/badminton/matches/<int:match_id>/setup", methods=["GET", "POST"])
+@login_required
+def badminton_setup(match_id: int):
+    match = _badminton_match(match_id)
+    state = badminton_scoring.get_or_create_state(match)
+    if state.status != "setup":
+        flash(_("The match setup has already been completed."), "danger")
+        return redirect(url_for("scorer.badminton_console", match_id=match.id))
+
+    form = BadmintonSetupForm()
+    try:
+        choices = badminton_scoring.player_choices(match)
+    except ValueError as error:
+        flash(str(error), "danger")
+        return redirect(url_for("scorer.badminton_console", match_id=match.id))
+    form.first_server_player_id.choices = select_choices(choices)
+    form.first_receiver_player_id.choices = select_choices(choices)
+
+    if form.validate_on_submit():
+        try:
+            badminton_scoring.setup_match(
+                match,
+                first_server_side=form.first_server_side.data,
+                first_server_player_id=form.first_server_player_id.data,
+                first_receiver_player_id=form.first_receiver_player_id.data,
+            )
+        except ValueError as error:
+            db.session.rollback()
+            flash(str(error), "danger")
+        else:
+            db.session.commit()
+            flash(_("Badminton match started."), "success")
+            return redirect(url_for("scorer.badminton_console", match_id=match.id))
+
+    return render_template("scorer/badminton_setup.html", match=match, form=form)

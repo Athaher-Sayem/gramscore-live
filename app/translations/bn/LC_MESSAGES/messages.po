@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GramScore 0.1.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 05:54+0600\n"
+"POT-Creation-Date: 2026-12-10 06:11+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app/__init__.py:188
+#: app/__init__.py:190
 msgid "Your account is inactive. Contact an administrator."
 msgstr "আপনার অ্যাকাউন্ট নিষ্ক্রিয়। একজন প্রশাসকের সাথে যোগাযোগ করুন।"
 
@@ -251,25 +251,29 @@ msgstr "ব্যবহারকারীর নাম বা পাসওয়
 msgid "You have been signed out."
 msgstr "আপনি সাইন আউট হয়েছেন।"
 
-#: app/blueprints/scorer/routes.py:133
+#: app/blueprints/scorer/routes.py:145
 msgid "Lineups saved."
 msgstr "লাইনআপ সংরক্ষিত হয়েছে।"
 
-#: app/blueprints/scorer/routes.py:163
+#: app/blueprints/scorer/routes.py:175 app/blueprints/scorer/routes.py:284
 msgid "The match setup has already been completed."
 msgstr "ম্যাচ সেটআপ ইতিমধ্যে সম্পন্ন হয়েছে।"
 
-#: app/blueprints/scorer/routes.py:195
+#: app/blueprints/scorer/routes.py:207
 msgid "Cricket match started."
 msgstr "ক্রিকেট ম্যাচ শুরু হয়েছে।"
 
-#: app/blueprints/scorer/routes.py:208
+#: app/blueprints/scorer/routes.py:220
 msgid "The second innings is not waiting for setup."
 msgstr "দ্বিতীয় ইনিংস সেটআপের অপেক্ষায় নেই।"
 
-#: app/blueprints/scorer/routes.py:237
+#: app/blueprints/scorer/routes.py:249
 msgid "Second innings started."
 msgstr "দ্বিতীয় ইনিংস শুরু হয়েছে।"
+
+#: app/blueprints/scorer/routes.py:309
+msgid "Badminton match started."
+msgstr "ব্যাডমিন্টন ম্যাচ শুরু হয়েছে।"
 
 #: app/templates/_pagination.html:2
 msgid "Pagination"
@@ -571,6 +575,7 @@ msgstr "লোকেশন তালিকায় ফিরে যান"
 #: app/templates/admin/tournaments/form.html:21
 #: app/templates/admin/users/form.html:18
 #: app/templates/admin/venues/form.html:18
+#: app/templates/scorer/badminton_setup.html:18
 #: app/templates/scorer/cricket_innings_setup.html:21
 #: app/templates/scorer/cricket_setup.html:18
 #: app/templates/scorer/lineups.html:18
@@ -619,6 +624,7 @@ msgstr "লোকেশন সংরক্ষণ করুন"
 #: app/templates/admin/tournaments/form.html:52
 #: app/templates/admin/users/form.html:83
 #: app/templates/admin/venues/form.html:52
+#: app/templates/scorer/badminton_setup.html:29
 #: app/templates/scorer/cricket_innings_setup.html:31
 #: app/templates/scorer/cricket_setup.html:60
 #: app/templates/scorer/lineups.html:60
@@ -779,7 +785,10 @@ msgstr "প্রথমে একটি বিভাগ যোগ করুন, 
 msgid "Edit match"
 msgstr "ম্যাচ সম্পাদনা"
 
-#: app/templates/admin/matches/form.html:9 app/templates/scorer/cricket.html:19
+#: app/templates/admin/matches/form.html:9
+#: app/templates/scorer/badminton.html:19
+#: app/templates/scorer/badminton_setup.html:9
+#: app/templates/scorer/cricket.html:19
 #: app/templates/scorer/cricket_innings_setup.html:9
 #: app/templates/scorer/cricket_setup.html:9
 #: app/templates/scorer/football.html:17 app/templates/scorer/lineups.html:9
@@ -875,13 +884,16 @@ msgstr "ভেন্যু"
 
 #: app/templates/admin/matches/list.html:61
 #: app/templates/admin/tournaments/detail.html:156
-#: app/templates/scorer/base.html:8 app/templates/scorer/base.html:18
-#: app/templates/scorer/cricket.html:3 app/templates/scorer/football.html:3
+#: app/templates/scorer/badminton.html:3 app/templates/scorer/base.html:8
+#: app/templates/scorer/base.html:18 app/templates/scorer/cricket.html:3
+#: app/templates/scorer/football.html:3
 msgid "Scorer"
 msgstr "স্কোরার"
 
-#: app/templates/admin/matches/list.html:72 app/templates/scorer/cricket.html:3
-#: app/templates/scorer/cricket.html:20
+#: app/templates/admin/matches/list.html:72
+#: app/templates/scorer/badminton.html:3 app/templates/scorer/badminton.html:20
+#: app/templates/scorer/badminton_setup.html:11
+#: app/templates/scorer/cricket.html:3 app/templates/scorer/cricket.html:20
 #: app/templates/scorer/cricket_innings_setup.html:12
 #: app/templates/scorer/cricket_setup.html:11
 #: app/templates/scorer/football.html:3 app/templates/scorer/football.html:18
@@ -1817,30 +1829,135 @@ msgstr "এক্সট্রা, উইকেট ও পূর্ণ স্ক�
 msgid "Singles and doubles with 21-point, 15-point, and custom rules."
 msgstr "২১ পয়েন্ট, ১৫ পয়েন্ট ও কাস্টম নিয়মে সিঙ্গেলস ও ডাবলস।"
 
+#: app/templates/scorer/badminton.html:24 app/templates/scorer/cricket.html:24
+#: app/templates/scorer/football.html:22
+msgid "Not synced yet"
+msgstr "এখনো সিঙ্ক হয়নি"
+
+#: app/templates/scorer/badminton.html:26
+#: app/templates/scorer/badminton.html:59 app/templates/scorer/cricket.html:26
+#: app/templates/scorer/cricket.html:46 app/templates/scorer/football.html:37
+msgid "Scoreboard"
+msgstr "স্কোরবোর্ড"
+
+#: app/templates/scorer/badminton.html:29 app/templates/scorer/cricket.html:29
+msgid "Match setup"
+msgstr "ম্যাচ সেটআপ"
+
+#: app/templates/scorer/badminton.html:36
+msgid "Choose the first server and receiver before scoring."
+msgstr "স্কোরিং শুরুর আগে প্রথম সার্ভার ও রিসিভার নির্বাচন করুন।"
+
+#: app/templates/scorer/badminton.html:37 app/templates/scorer/cricket.html:37
+msgid "Open match setup"
+msgstr "ম্যাচ সেটআপ খুলুন"
+
+#: app/templates/scorer/badminton.html:42 app/templates/scorer/cricket.html:81
+msgid "Result"
+msgstr "ফলাফল"
+
+#: app/templates/scorer/badminton.html:43 app/templates/scorer/cricket.html:82
+msgid "Match completed."
+msgstr "ম্যাচ সম্পন্ন হয়েছে।"
+
+#: app/templates/scorer/badminton.html:47
+#: app/templates/scorer/badminton.html:73
+#: app/templates/scorer/badminton.html:107
+msgid "Game"
+msgstr "গেম"
+
+#: app/templates/scorer/badminton.html:47
+msgid "complete."
+msgstr "সম্পন্ন।"
+
+#: app/templates/scorer/badminton.html:48
+msgid "Start the next game when the players are ready."
+msgstr "খেলোয়াড়রা প্রস্তুত হলে পরবর্তী গেম শুরু করুন।"
+
+#: app/templates/scorer/badminton.html:49
+msgid "Start next game"
+msgstr "পরবর্তী গেম শুরু করুন"
+
+#: app/templates/scorer/badminton.html:53
+msgid "Mid-game interval."
+msgstr "গেমের মাঝে বিরতি।"
+
+#: app/templates/scorer/badminton.html:56
+msgid "Change ends in the deciding game."
+msgstr "নির্ধারক গেমে পক্ষ পরিবর্তন করুন।"
+
+#: app/templates/scorer/badminton.html:67
+msgid "Serving"
+msgstr "সার্ভিং"
+
+#: app/templates/scorer/badminton.html:75
+msgid "Server"
+msgstr "সার্ভার"
+
+#: app/templates/scorer/badminton.html:76
+msgid "Receiver"
+msgstr "রিসিভার"
+
+#: app/templates/scorer/badminton.html:85
+msgid "Record a rally"
+msgstr "র‍্যালি রেকর্ড করুন"
+
+#: app/templates/scorer/badminton.html:97
+msgid "Undo last rally"
+msgstr "শেষ র‍্যালি আনডু করুন"
+
+#: app/templates/scorer/badminton.html:103
+msgid "Games"
+msgstr "গেম"
+
+#: app/templates/scorer/badminton.html:107
+msgid "Winner"
+msgstr "বিজয়ী"
+
+#: app/templates/scorer/badminton.html:118
+msgid "No games yet."
+msgstr "এখনো কোনো গেম নেই।"
+
+#: app/templates/scorer/badminton.html:126
+msgid "Recent rallies"
+msgstr "সাম্প্রতিক র‍্যালি"
+
+#: app/templates/scorer/badminton.html:135
+msgid "No rallies yet."
+msgstr "এখনো কোনো র‍্যালি নেই।"
+
+#: app/templates/scorer/badminton_setup.html:4
+#: app/templates/scorer/badminton_setup.html:10
+msgid "Badminton match setup"
+msgstr "ব্যাডমিন্টন ম্যাচ সেটআপ"
+
+#: app/templates/scorer/badminton_setup.html:13
+#: app/templates/scorer/cricket_innings_setup.html:16
+#: app/templates/scorer/cricket_setup.html:13
+#: app/templates/scorer/lineups.html:13
+msgid "Back to scorer"
+msgstr "স্কোরারে ফিরে যান"
+
+#: app/templates/scorer/badminton_setup.html:19
+msgid ""
+"Choose who serves first and who receives first. The first server must be "
+"on the serving side; the first receiver must be on the other side."
+msgstr ""
+"কে প্রথম সার্ভ করবে এবং কে প্রথম রিসিভ করবে তা নির্বাচন করুন। প্রথম "
+"সার্ভার সার্ভিং দলে এবং প্রথম রিসিভার অন্য দলে থাকতে হবে।"
+
+#: app/templates/scorer/badminton_setup.html:28
+#: app/templates/scorer/cricket_setup.html:59
+msgid "Start match"
+msgstr "ম্যাচ শুরু করুন"
+
 #: app/templates/scorer/base.html:21
 msgid "Online"
 msgstr "অনলাইন"
 
-#: app/templates/scorer/cricket.html:24 app/templates/scorer/football.html:22
-msgid "Not synced yet"
-msgstr "এখনো সিঙ্ক হয়নি"
-
-#: app/templates/scorer/cricket.html:26 app/templates/scorer/cricket.html:46
-#: app/templates/scorer/football.html:37
-msgid "Scoreboard"
-msgstr "স্কোরবোর্ড"
-
-#: app/templates/scorer/cricket.html:29
-msgid "Match setup"
-msgstr "ম্যাচ সেটআপ"
-
 #: app/templates/scorer/cricket.html:36
 msgid "Set the lineups, toss, and opening players before scoring."
 msgstr "স্কোরিং শুরুর আগে লাইনআপ, টস ও উদ্বোধনী খেলোয়াড় নির্ধারণ করুন।"
-
-#: app/templates/scorer/cricket.html:37
-msgid "Open match setup"
-msgstr "ম্যাচ সেটআপ খুলুন"
 
 #: app/templates/scorer/cricket.html:41
 msgid ""
@@ -1876,14 +1993,6 @@ msgstr "সিআরআর"
 #: app/templates/scorer/cricket.html:70
 msgid "RRR"
 msgstr "আরআরআর"
-
-#: app/templates/scorer/cricket.html:81
-msgid "Result"
-msgstr "ফলাফল"
-
-#: app/templates/scorer/cricket.html:82
-msgid "Match completed."
-msgstr "ম্যাচ সম্পন্ন হয়েছে।"
 
 #: app/templates/scorer/cricket.html:88
 msgid "At the crease"
@@ -2062,12 +2171,6 @@ msgstr "বোলিং"
 msgid "Second innings setup"
 msgstr "দ্বিতীয় ইনিংস সেটআপ"
 
-#: app/templates/scorer/cricket_innings_setup.html:16
-#: app/templates/scorer/cricket_setup.html:13
-#: app/templates/scorer/lineups.html:13
-msgid "Back to scorer"
-msgstr "স্কোরারে ফিরে যান"
-
 #: app/templates/scorer/cricket_innings_setup.html:30
 msgid "Start second innings"
 msgstr "দ্বিতীয় ইনিংস শুরু করুন"
@@ -2090,10 +2193,6 @@ msgid ""
 "The opening batters must be in the batting side and the opening bowler in"
 " the fielding side."
 msgstr "উদ্বোধনী ব্যাটাররা ব্যাটিং দলে এবং উদ্বোধনী বোলার ফিল্ডিং দলে থাকতে হবে।"
-
-#: app/templates/scorer/cricket_setup.html:59
-msgid "Start match"
-msgstr "ম্যাচ শুরু করুন"
 
 #: app/templates/scorer/football.html:24
 msgid "pending"
