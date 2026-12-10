@@ -56,6 +56,9 @@ jobs:
           ruff check .
           ruff format --check .
 
+      - name: Audit dependencies
+        run: pip-audit -r requirements.txt --progress-spinner off
+
       - name: Create test database
         run: |
           PGPASSWORD=gramscore psql -h 127.0.0.1 -U gramscore -d postgres \

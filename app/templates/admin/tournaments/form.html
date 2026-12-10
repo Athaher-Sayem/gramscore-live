@@ -18,6 +18,12 @@
 
 <div class="card">
   <div class="card-body">
+    {% if form.location_id.choices|length <= 1 %}
+      <div class="alert alert-warning">
+        {{ _('Create a location before adding a tournament.') }}
+        <a href="{{ url_for('admin_locations.new') }}">{{ _('Add location') }}</a>
+      </div>
+    {% endif %}
     {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
     <form method="post" action="" enctype="multipart/form-data" novalidate>
       {{ form.hidden_tag() }}

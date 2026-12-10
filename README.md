@@ -161,6 +161,10 @@ CI runs linting, the test suite, and a fresh database migration on every push an
 
 Additional sport, offline, security, and performance documents are added as their phases land.
 
+## Fonts
+
+The interface uses **Hind Siliguri**, bundled locally under the SIL Open Font License. The license text is at [`app/static/fonts/hind-siliguri/OFL.txt`](app/static/fonts/hind-siliguri/OFL.txt). Bundling the font avoids a network request and keeps Bengali typography consistent offline.
+
 ## Known limitations
 
 - This build is local-only. There is no production deployment, HTTPS setup, reverse proxy, or backup automation.

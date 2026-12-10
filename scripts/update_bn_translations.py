@@ -48,6 +48,7 @@ TRANSLATIONS = {
     "Pairs": "জোড়া",
     "Edit location": "লোকেশন সম্পাদনা",
     "Add location": "লোকেশন যোগ করুন",
+    "Create a location before adding a tournament.": "টুর্নামেন্ট যোগ করার আগে একটি লোকেশন তৈরি করুন।",
     "Back to locations": "লোকেশন তালিকায় ফিরে যান",
     "Save location": "লোকেশন সংরক্ষণ করুন",
     "Community": "কমিউনিটি",
