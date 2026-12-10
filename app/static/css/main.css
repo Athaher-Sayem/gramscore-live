@@ -2075,6 +2075,159 @@ tr:last-child td {
   }
 }
 
+/* Badminton scorer console */
+
+.badminton-scoreboard {
+  grid-template-columns: 1fr 1fr;
+}
+
+.badminton-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--charcoal-700);
+  border-radius: var(--radius-md);
+  background: var(--charcoal-800);
+}
+
+.badminton-side.is-serving {
+  border-color: var(--amber);
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+
+.badminton-games {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.badminton-points {
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 10vw, 5rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.badminton-serve {
+  min-height: 1em;
+  color: var(--amber);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badminton-match-line {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: #d7e6dc;
+  font-size: 0.85rem;
+}
+
+.badminton-point-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.badminton-point-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 110px;
+  padding: 14px;
+  border: 1px solid var(--green-600);
+  border-radius: var(--radius-md);
+  background: var(--green-800);
+  color: #ffffff;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.badminton-point-btn:hover:not(:disabled) {
+  border-color: var(--amber);
+}
+
+.badminton-point-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.badminton-point-label {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.badminton-point-value {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+.badminton-delivery-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.badminton-scorecards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.badminton-rallies {
+  display: grid;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.badminton-rally {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--charcoal-800);
+  color: #d7e6dc;
+  font-size: 0.85rem;
+}
+
+.badminton-rally-point {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-weight: 900;
+}
+
+.badminton-game-break {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .badminton-scorecards {
+    grid-template-columns: 1fr;
+  }
+
+  .badminton-point-btn {
+    min-height: 88px;
+  }
+}
+
 .lineup-section {
   padding: 18px 0;
   border-bottom: 1px solid var(--line);

@@ -405,17 +405,21 @@ Batting and bowling scorecards are derived from non-voided deliveries and wicket
 
 ### `badminton_match_state`
 
-- match_id PK/FK, current_game_number, games_a, games_b, serving_side, server_player_id, receiver_player_id, interval_state, change_ends_state, status, last_event_seq, updated_at.
+- match_id PK/FK, current_game_number, games_a, games_b, serving_side, server_player_id, receiver_player_id, first_server_side, first_server_player_id, first_receiver_player_id, interval_state, change_ends_state, game_break, status, last_event_seq, updated_at.
+- The first-server fields are the immutable setup used to replay service courts deterministically.
 
 ### `badminton_game`
 
 - id, match_id, game_number, points_a, points_b, winner_side, status, started_at, ended_at.
 - Unique `(match_id, game_number)`.
+- The next game row is created only when the scorer starts the next game.
 
 ### `badminton_rally`
 
 - id, match_id, game_id, event_id FK match_event unique, rally_number, scoring_side, server_side, server_player_id, receiver_player_id, points_a_after, points_b_after, is_void, created_at.
-- Index `(match_id, game_id, rally_number)`.
+- Index `(match_id)`, `(game_id)`.
+
+Service courts, server, and receiver are derived by replaying the rally and game-start events. The typed rally projection is for scorecards and recent-rally lists; the canonical source is `match_event`.
 
 ## 9. Platform
 

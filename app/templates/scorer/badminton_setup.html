@@ -1,0 +1,34 @@
+{% extends "scorer/base.html" %}
+{% from "admin/_form_helpers.html" import field %}
+
+{% block title %}{{ _('Badminton match setup') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ match.tournament.name if match.tournament else _('Match') }}</p>
+    <h1>{{ _('Badminton match setup') }}</h1>
+    <p>{{ match.side('A').display_name_snapshot }} {{ _('vs') }} {{ match.side('B').display_name_snapshot }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('scorer.badminton_console', match_id=match.id) }}">{{ _('Back to scorer') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <p class="form-hint">{{ _('Choose who serves first and who receives first. The first server must be on the serving side; the first receiver must be on the other side.') }}</p>
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.first_server_side, "select") }}
+        {{ field(form.first_server_player_id, "select") }}
+        {{ field(form.first_receiver_player_id, "select") }}
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Start match') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('scorer.badminton_console', match_id=match.id) }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

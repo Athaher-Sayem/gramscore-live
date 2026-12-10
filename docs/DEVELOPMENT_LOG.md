@@ -245,3 +245,40 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - No offline delivery queue or multi-device conflict reconciliation yet; these belong to Phase 9.
 - The cricket console JavaScript is not browser-tested with Playwright yet; that is part of Phase 10.
 - No public cricket match page yet; the public state API is ready for Phase 8.
+
+## 2026-12-10 — Phase 7: Badminton scoring
+
+### Branch
+
+- `feature/07-badminton-scoring`.
+
+### Implemented
+
+- Typed badminton projections: `badminton_match_state`, `badminton_game`, and `badminton_rally`, linked to the canonical `match_event` log.
+- Pure, deterministic rally engine for singles and doubles with point scoring, serving side, server, receiver, and service-court rotation.
+- Configurable best-of, game target, two-point margin, cap, mid-game interval, and deciding-game change-of-ends thresholds from the ruleset snapshot.
+- Game completion, best-of match completion, game breaks, and explicit start-next-game events.
+- Event-sourced replay of rally and game-start events, optimistic concurrency with `expected_version`, and client UUID idempotency.
+- Undo as a compensating event for rallies and game starts, including reopening a completed game and removing a pending game row.
+- Public badminton state API with ETag/`If-None-Match`; scorer rally, game-start, and undo APIs.
+- Dedicated dark, mobile-first badminton scorer console with large point buttons, serving indicator, server and receiver, games table, recent rallies, game-break action, and undo.
+- Badminton setup page for the first serving side, server, and receiver.
+- Bengali translations for the badminton scorer interface.
+- Unit tests for service rotation, deuce, the 30-point cap, game breaks, and match completion; integration tests for setup, rallies, game transitions, undo, API flow, permissions, and console rendering.
+
+### Verified results
+
+- `pytest -q`: 203 passed.
+- `pytest --cov=app`: 84% total coverage.
+- `ruff check .` and `ruff format --check .`: clean.
+- Migration `346b84f6aa7a` applied to the development database; `flask db check` reports no pending operations.
+
+### Known gaps
+
+- No instant review or Hawk-Eye.
+- The first receiver for later games is chosen deterministically; the console does not ask the receiving side to choose.
+- No injury, retirement, disqualification, or walkover workflow.
+- No manual service-court correction UI.
+- No offline rally queue or multi-device conflict reconciliation yet; these belong to Phase 9.
+- The badminton console JavaScript is not browser-tested with Playwright yet; that is part of Phase 10.
+- No public badminton match page yet; the public state API is ready for Phase 8.

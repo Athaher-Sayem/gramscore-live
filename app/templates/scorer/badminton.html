@@ -1,0 +1,147 @@
+{% extends "scorer/base.html" %}
+
+{% block title %}{{ state.sides.A.display_name }} {{ _('vs') }} {{ state.sides.B.display_name }} — {{ _('Scorer') }}{% endblock %}
+
+{% block content %}
+{% set current = state.state %}
+<div id="badminton-scorer"
+     class="scorer-console badminton-console"
+     data-match-id="{{ match.id }}"
+     data-version="{{ state.match.version }}"
+     data-etag="{{ state.etag }}"
+     data-state-url="{{ state_url }}"
+     data-rallies-url="{{ rallies_url }}"
+     data-game-start-url="{{ game_start_url }}"
+     data-undo-url="{{ undo_url }}">
+
+  <div class="scorer-match-meta">
+    <div>
+      <p class="eyebrow">{{ state.match.tournament or _('Match') }}</p>
+      <h1>{{ state.sides.A.display_name }} <span class="text-muted">{{ _('vs') }}</span> {{ state.sides.B.display_name }}</h1>
+      <p class="text-muted">{{ state.match.round or '' }} · {{ match.slug }}</p>
+    </div>
+    <div class="scorer-sync">
+      <span id="last-sync">{{ _('Not synced yet') }}</span>
+      <span>·</span>
+      <a href="{{ url_for('scorer.console', match_id=match.id) }}">{{ _('Scoreboard') }}</a>
+      {% if current.status == 'setup' %}
+        <span>·</span>
+        <a href="{{ setup_url }}">{{ _('Match setup') }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if current.status == 'setup' %}
+    <div class="alert alert-warning">
+      {{ _('Choose the first server and receiver before scoring.') }}
+      <a href="{{ setup_url }}">{{ _('Open match setup') }}</a>
+    </div>
+  {% endif %}
+
+  <div id="result-alert" class="alert alert-success" {{ 'hidden' if current.status != 'completed' else '' }}>
+    <strong>{{ _('Result') }}:</strong>
+    <span id="result-text">{{ match.result_summary or _('Match completed.') }}</span>
+  </div>
+
+  <div id="game-break-alert" class="alert alert-info badminton-game-break" {{ 'hidden' if not current.game_break else '' }}>
+    <strong>{{ _('Game') }} <span id="game-break-number">{{ current.current_game - 1 }}</span> {{ _('complete.') }}</strong>
+    {{ _('Start the next game when the players are ready.') }}
+    <button class="btn btn-primary" type="button" id="start-next-game">{{ _('Start next game') }}</button>
+  </div>
+
+  <div id="interval-alert" class="alert alert-info" {{ 'hidden' if not current.interval_state or current.status == 'completed' else '' }}>
+    {{ _('Mid-game interval.') }}
+  </div>
+  <div id="change-ends-alert" class="alert alert-info" {{ 'hidden' if not current.change_ends_state or current.status == 'completed' else '' }}>
+    {{ _('Change ends in the deciding game.') }}
+  </div>
+
+  <section class="scorer-scoreboard badminton-scoreboard" aria-label="{{ _('Scoreboard') }}">
+    {% for side in ['A', 'B'] %}
+      {% set summary = state.score[side.lower()] %}
+      <div class="badminton-side {{ 'is-serving' if current.serving_side == side else '' }}" data-side="{{ side }}">
+        <span class="team-label">{{ state.sides[side].display_name }}</span>
+        <span class="badminton-games" id="games-{{ side.lower() }}">{{ summary.games }}</span>
+        <span class="badminton-points" id="points-{{ side.lower() }}">{{ summary.points }}</span>
+        <span class="badminton-serve">
+          {% if current.serving_side == side %}{{ _('Serving') }}{% endif %}
+        </span>
+      </div>
+    {% endfor %}
+    <div class="badminton-match-line">
+      <span id="match-status" class="scorer-status">{{ current.status|replace('_', ' ')|title }}</span>
+      <span>{{ _('Game') }} <strong id="current-game">{{ current.current_game }}</strong></span>
+      <span class="cricket-rates">
+        {{ _('Server') }}: <strong id="server-name">{{ current.server or '—' }}</strong>
+        · {{ _('Receiver') }}: <strong id="receiver-name">{{ current.receiver or '—' }}</strong>
+      </span>
+    </div>
+  </section>
+
+  <div id="scorer-error" class="alert alert-danger" hidden></div>
+
+  {% if current.status != 'setup' %}
+    <section class="scorer-panel" aria-labelledby="point-heading">
+      <h2 id="point-heading">{{ _('Record a rally') }}</h2>
+      <div class="badminton-point-grid">
+        <button class="badminton-point-btn" type="button" data-side="A" {{ 'disabled' if current.game_break or current.status == 'completed' else '' }}>
+          <span class="badminton-point-label">{{ state.sides.A.display_name }}</span>
+          <span class="badminton-point-value">+1</span>
+        </button>
+        <button class="badminton-point-btn" type="button" data-side="B" {{ 'disabled' if current.game_break or current.status == 'completed' else '' }}>
+          <span class="badminton-point-label">{{ state.sides.B.display_name }}</span>
+          <span class="badminton-point-value">+1</span>
+        </button>
+      </div>
+      <div class="badminton-delivery-actions">
+        <button class="touch-btn touch-btn-danger" type="button" id="undo-rally">{{ _('Undo last rally') }}</button>
+      </div>
+    </section>
+
+    <div class="badminton-scorecards">
+      <section class="scorer-panel" aria-labelledby="games-heading">
+        <h2 id="games-heading">{{ _('Games') }}</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>{{ _('Game') }}</th><th>{{ state.sides.A.display_name }}</th><th>{{ state.sides.B.display_name }}</th><th>{{ _('Winner') }}</th></tr>
+            </thead>
+            <tbody id="games-body">
+              {% for game in state.games %}
+                <tr>
+                  <td>{{ game.game_number }}</td>
+                  <td>{{ game.points_a }}</td>
+                  <td>{{ game.points_b }}</td>
+                  <td>{% if game.winner_side %}{{ state.sides[game.winner_side].display_name }}{% else %}—{% endif %}</td>
+                </tr>
+              {% else %}
+                <tr><td colspan="4" class="text-muted">{{ _('No games yet.') }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="scorer-panel" aria-labelledby="rallies-heading">
+        <h2 id="rallies-heading">{{ _('Recent rallies') }}</h2>
+        <div id="rally-list" class="badminton-rallies">
+          {% for rally in state.recent %}
+            <div class="badminton-rally">
+              <span class="badminton-rally-point">{{ rally.points_a }}–{{ rally.points_b }}</span>
+              <span>{{ state.sides[rally.scoring_side].display_name }}</span>
+              <span class="text-muted">{{ rally.server or '—' }} → {{ rally.receiver or '—' }}</span>
+            </div>
+          {% else %}
+            <p class="text-muted">{{ _('No rallies yet.') }}</p>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script type="application/json" id="badminton-initial-state">{{ state|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/badminton_scorer.js') }}" defer></script>
+{% endblock %}
