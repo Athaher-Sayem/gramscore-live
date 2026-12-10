@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GramScore 0.1.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 06:11+0600\n"
+"POT-Creation-Date: 2026-12-10 13:46+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -547,6 +547,7 @@ msgstr "লোকেশন সম্পাদনা"
 #: app/templates/admin/locations/form.html:10
 #: app/templates/admin/locations/list.html:13
 #: app/templates/admin/locations/list.html:84
+#: app/templates/admin/tournaments/form.html:24
 msgid "Add location"
 msgstr "লোকেশন যোগ করুন"
 
@@ -572,7 +573,7 @@ msgstr "লোকেশন তালিকায় ফিরে যান"
 #: app/templates/admin/teams/roster_form.html:18
 #: app/templates/admin/tournaments/entry_form.html:18
 #: app/templates/admin/tournaments/fixture_form.html:18
-#: app/templates/admin/tournaments/form.html:21
+#: app/templates/admin/tournaments/form.html:27
 #: app/templates/admin/users/form.html:18
 #: app/templates/admin/venues/form.html:18
 #: app/templates/scorer/badminton_setup.html:18
@@ -621,7 +622,7 @@ msgstr "লোকেশন সংরক্ষণ করুন"
 #: app/templates/admin/teams/roster_form.html:33
 #: app/templates/admin/tournaments/entry_form.html:30
 #: app/templates/admin/tournaments/fixture_form.html:35
-#: app/templates/admin/tournaments/form.html:52
+#: app/templates/admin/tournaments/form.html:58
 #: app/templates/admin/users/form.html:83
 #: app/templates/admin/venues/form.html:52
 #: app/templates/scorer/badminton_setup.html:29
@@ -1528,11 +1529,15 @@ msgstr "রুলসেট পরিচালনা করুন"
 msgid "Back to tournaments"
 msgstr "টুর্নামেন্ট তালিকায় ফিরে যান"
 
-#: app/templates/admin/tournaments/form.html:44
+#: app/templates/admin/tournaments/form.html:23
+msgid "Create a location before adding a tournament."
+msgstr "টুর্নামেন্ট যোগ করার আগে একটি লোকেশন তৈরি করুন।"
+
+#: app/templates/admin/tournaments/form.html:50
 msgid "Current image"
 msgstr "বর্তমান ছবি"
 
-#: app/templates/admin/tournaments/form.html:51
+#: app/templates/admin/tournaments/form.html:57
 msgid "Save tournament"
 msgstr "টুর্নামেন্ট সংরক্ষণ করুন"
 

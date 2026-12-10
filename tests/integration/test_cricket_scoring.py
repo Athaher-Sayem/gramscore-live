@@ -426,6 +426,56 @@ def test_undo_after_innings_completion_restores_the_first_innings(
         assert match.status == "live"
 
 
+def test_undo_after_match_completion_reopens_the_chase(
+    app, sports, categories, default_rulesets, division_id
+):
+    match_id, actor_id, players_a, players_b = _setup(app, sports, categories, division_id)
+    for _ in range(6):
+        _ball(app, match_id, actor_id)
+    for _ in range(6):
+        _ball(app, match_id, actor_id, new_bowler_id=players_b[1])
+
+    with app.app_context():
+        match = db.session.get(Match, match_id)
+        setup_second_innings(
+            match,
+            opening_striker_id=players_b[0],
+            opening_non_striker_id=players_b[1],
+            opening_bowler_id=players_a[2],
+        )
+        db.session.commit()
+
+    state = _ball(app, match_id, actor_id, runs=1)
+    assert state["match"]["status"] == "completed"
+
+    with app.app_context():
+        match = db.session.get(Match, match_id)
+        actor = db.session.get(User, actor_id)
+        state = undo_last_delivery(
+            match_id,
+            actor=actor,
+            reason="Winning run was wrong",
+            client_uuid=str(uuid4()),
+            expected_version=match.version,
+        )
+
+    assert state["match"]["status"] == "live"
+    assert state["state"]["status"] == "live"
+    with app.app_context():
+        match = db.session.get(Match, match_id)
+        assert match.status == "live"
+        assert match.winner_side is None
+        assert match.result_summary is None
+        second = db.session.scalar(
+            select(CricketInnings).where(
+                CricketInnings.match_id == match_id,
+                CricketInnings.innings_number == 2,
+            )
+        )
+        assert second.status == "in_progress"
+        assert second.ended_at is None
+
+
 def test_api_state_and_delivery_flow(
     admin_client, app, sports, categories, default_rulesets, division_id
 ):

@@ -282,3 +282,29 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - No offline rally queue or multi-device conflict reconciliation yet; these belong to Phase 9.
 - The badminton console JavaScript is not browser-tested with Playwright yet; that is part of Phase 10.
 - No public badminton match page yet; the public state API is ready for Phase 8.
+
+## 2026-12-10 — Maintenance: typography and security QA
+
+### Implemented
+
+- Bundled the Hind Siliguri font family locally (Bengali, Latin, and Latin Extended subsets for weights 400–700) under the SIL Open Font License, with local `@font-face` rules and `font-src 'self'` compatibility.
+- Set Hind Siliguri as the primary interface font so Bengali text renders consistently without a network font request.
+- Added sport-aware filtering to the tournament form so category and ruleset choices only show the selected sport.
+- Added a clear warning and link when no location exists, because a location is required before a tournament can be created.
+- Upgraded Pillow from 11.3.0 to 13.0.0 to remove known vulnerabilities.
+- Added `pip-audit` to the development dependencies and CI so dependency vulnerabilities block a green build.
+
+### Verified results
+
+- `pytest -q`: 204 passed.
+- `pytest --cov=app`: 84% total coverage.
+- `ruff check .` and `ruff format --check .`: clean.
+- `pip-audit -r requirements.txt`: no known vulnerabilities.
+- `flask db check`: no pending operations.
+- Playwright smoke checks covered login, all administration pages, the location and tournament creation flows, the Bengali font load, and the badminton scorer console (rally recording and undo) with no console or page errors.
+
+### Review notes
+
+- The development server runs with the Flask debugger enabled; keep it bound to `127.0.0.1` and do not expose it to a shared network.
+- The local super admin password is intentionally simple for local use; change it before sharing the machine or database.
+- The app keeps CSRF protection, role-based authorization, security headers, upload re-encoding, and login rate limiting. Scoring mutations require an assigned scorer or administrator.
