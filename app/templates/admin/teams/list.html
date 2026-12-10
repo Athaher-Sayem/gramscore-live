@@ -1,0 +1,105 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ _('Teams') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Community') }}</p>
+    <h1>{{ _('Teams') }}</h1>
+    <p>{{ _('Team profiles, colors, managers, and rosters.') }}</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin_teams.new') }}">{{ _('Add team') }}</a>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('admin_teams.teams') }}">
+  <div class="form-field">
+    <label for="q">{{ _('Search') }}</label>
+    <input class="input" id="q" name="q" value="{{ filters.q }}" placeholder="{{ _('Team name or short name') }}">
+  </div>
+  <div class="form-field">
+    <label for="sport">{{ _('Sport') }}</label>
+    <select class="select" id="sport" name="sport">
+      <option value="">{{ _('All sports') }}</option>
+      {% for sport_id, sport_name in sports %}
+        <option value="{{ sport_id }}" {% if filters.sport == sport_id %}selected{% endif %}>{{ sport_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="active">{{ _('Status') }}</label>
+    <select class="select" id="active" name="active">
+      <option value="">{{ _('All') }}</option>
+      <option value="1" {% if filters.active == '1' %}selected{% endif %}>{{ _('Active') }}</option>
+      <option value="0" {% if filters.active == '0' %}selected{% endif %}>{{ _('Inactive') }}</option>
+    </select>
+  </div>
+  <button class="btn btn-secondary" type="submit">{{ _('Filter') }}</button>
+  <a class="btn btn-ghost" href="{{ url_for('admin_teams.teams') }}">{{ _('Reset') }}</a>
+</form>
+
+{% if pagination.items %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ _('Team') }}</th>
+          <th>{{ _('Sport') }}</th>
+          <th>{{ _('Home') }}</th>
+          <th>{{ _('Manager') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th>{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for team in pagination.items %}
+          <tr>
+            <td>
+              <div class="user-cell">
+                <strong>
+                  {% if team.logo_path %}
+                    <img class="thumb" src="{{ url_for('static', filename='uploads/' ~ team.logo_path) }}" alt="">
+                  {% endif %}
+                  {{ team.name }}
+                </strong>
+                <span>{{ team.short_name or team.slug }}</span>
+              </div>
+            </td>
+            <td>{{ team.sport.name if team.sport else '—' }}</td>
+            <td>{{ team.home_location.name if team.home_location else '—' }}</td>
+            <td>{{ team.manager.full_name if team.manager else '—' }}</td>
+            <td>
+              {% if team.is_active %}
+                <span class="badge badge-scheduled">{{ _('Active') }}</span>
+              {% else %}
+                <span class="badge badge-danger">{{ _('Inactive') }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="table-actions">
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_teams.edit', team_id=team.id) }}">{{ _('Edit') }}</a>
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_teams.roster', team_id=team.id) }}">{{ _('Roster') }}</a>
+                <form method="post"
+                      action="{{ url_for('admin_teams.toggle_active', team_id=team.id) }}"
+                      data-confirm="{{ _('Change this team’s status?') }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm {{ 'btn-danger' if team.is_active else 'btn-secondary' }}" type="submit">
+                    {{ _('Archive') if team.is_active else _('Activate') }}
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "_pagination.html" %}
+{% else %}
+  <div class="empty-state">
+    <h3>{{ _('No teams yet.') }}</h3>
+    <p>{{ _('Create a team, then add its players from the roster page.') }}</p>
+    <a class="btn btn-primary" href="{{ url_for('admin_teams.new') }}">{{ _('Add team') }}</a>
+  </div>
+{% endif %}
+{% endblock %}

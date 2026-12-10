@@ -1,0 +1,109 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ _('Venues') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Community') }}</p>
+    <h1>{{ _('Venues') }}</h1>
+    <p>{{ _('Fields, grounds, courts, and halls that host local matches.') }}</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin_venues.new') }}">{{ _('Add venue') }}</a>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('admin_venues.venues') }}">
+  <div class="form-field">
+    <label for="q">{{ _('Search') }}</label>
+    <input class="input" id="q" name="q" value="{{ filters.q }}" placeholder="{{ _('Venue or address') }}">
+  </div>
+  <div class="form-field">
+    <label for="sport">{{ _('Sport') }}</label>
+    <select class="select" id="sport" name="sport">
+      <option value="">{{ _('All sports') }}</option>
+      {% for sport_id, sport_name in sports %}
+        <option value="{{ sport_id }}" {% if filters.sport == sport_id %}selected{% endif %}>{{ sport_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="location">{{ _('Location') }}</label>
+    <select class="select" id="location" name="location">
+      <option value="">{{ _('All locations') }}</option>
+      {% for location_id, location_name in locations %}
+        <option value="{{ location_id }}" {% if filters.location == location_id %}selected{% endif %}>{{ location_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-secondary" type="submit">{{ _('Filter') }}</button>
+  <a class="btn btn-ghost" href="{{ url_for('admin_venues.venues') }}">{{ _('Reset') }}</a>
+</form>
+
+{% if pagination.items %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ _('Venue') }}</th>
+          <th>{{ _('Type') }}</th>
+          <th>{{ _('Location') }}</th>
+          <th>{{ _('Sports') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th>{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for venue in pagination.items %}
+          <tr>
+            <td>
+              <div class="user-cell">
+                <strong>
+                  {% if venue.photo_path %}
+                    <img class="thumb" src="{{ url_for('static', filename='uploads/' ~ venue.photo_path) }}" alt="">
+                  {% endif %}
+                  {{ venue.name }}
+                </strong>
+                <span>{{ venue.address or '—' }}</span>
+              </div>
+            </td>
+            <td>{{ venue.venue_type.title() }}</td>
+            <td>{{ venue.location.full_name if venue.location else '—' }}</td>
+            <td>
+              <div class="role-list">
+                {% for sport in venue.sports %}<span class="role-chip">{{ sport.name }}</span>{% endfor %}
+              </div>
+            </td>
+            <td>
+              {% if venue.is_active %}
+                <span class="badge badge-scheduled">{{ _('Active') }}</span>
+              {% else %}
+                <span class="badge badge-danger">{{ _('Inactive') }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="table-actions">
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_venues.edit', venue_id=venue.id) }}">{{ _('Edit') }}</a>
+                <form method="post"
+                      action="{{ url_for('admin_venues.toggle_active', venue_id=venue.id) }}"
+                      data-confirm="{{ _('Change this venue’s status?') }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm {{ 'btn-danger' if venue.is_active else 'btn-secondary' }}" type="submit">
+                    {{ _('Archive') if venue.is_active else _('Activate') }}
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "_pagination.html" %}
+{% else %}
+  <div class="empty-state">
+    <h3>{{ _('No venues yet.') }}</h3>
+    <p>{{ _('Add a field or court and connect it to a location.') }}</p>
+    <a class="btn btn-primary" href="{{ url_for('admin_venues.new') }}">{{ _('Add venue') }}</a>
+  </div>
+{% endif %}
+{% endblock %}

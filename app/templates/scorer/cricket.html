@@ -1,0 +1,284 @@
+{% extends "scorer/base.html" %}
+
+{% block title %}{{ state.sides.A.display_name }} {{ _('vs') }} {{ state.sides.B.display_name }} — {{ _('Scorer') }}{% endblock %}
+
+{% block content %}
+{% set card = state.scorecard %}
+{% set current = card.current if card else None %}
+<div id="cricket-scorer"
+     class="scorer-console cricket-console"
+     data-match-id="{{ match.id }}"
+     data-version="{{ state.match.version }}"
+     data-etag="{{ state.etag }}"
+     data-state-url="{{ state_url }}"
+     data-deliveries-url="{{ deliveries_url }}"
+     data-undo-url="{{ undo_url }}">
+
+  <div class="scorer-match-meta">
+    <div>
+      <p class="eyebrow">{{ state.match.tournament or _('Match') }}</p>
+      <h1>{{ state.sides.A.display_name }} <span class="text-muted">{{ _('vs') }}</span> {{ state.sides.B.display_name }}</h1>
+      <p class="text-muted">{{ state.match.round or '' }} · {{ match.slug }}</p>
+    </div>
+    <div class="scorer-sync">
+      <span id="last-sync">{{ _('Not synced yet') }}</span>
+      <span>·</span>
+      <a href="{{ url_for('scorer.console', match_id=match.id) }}">{{ _('Scoreboard') }}</a>
+      {% if state.state.status == 'setup' %}
+        <span>·</span>
+        <a href="{{ setup_url }}">{{ _('Match setup') }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if state.state.status == 'setup' %}
+    <div class="alert alert-warning">
+      {{ _('Set the lineups, toss, and opening players before scoring.') }}
+      <a href="{{ setup_url }}">{{ _('Open match setup') }}</a>
+    </div>
+  {% elif card and card.innings.status == 'pending_setup' %}
+    <div class="alert alert-info">
+      {{ _('The first innings is complete. Set the opening players for the second innings.') }}
+      <a href="{{ innings_setup_url }}">{{ _('Open second innings setup') }}</a>
+    </div>
+  {% endif %}
+
+  <section class="scorer-scoreboard cricket-scoreboard" aria-label="{{ _('Scoreboard') }}">
+    {% for side in ['A', 'B'] %}
+      {% set summary = state.score[side.lower()] %}
+      <div class="cricket-team-score {{ 'is-batting' if card and card.innings.batting_side == side else '' }}">
+        <span class="team-label">{{ state.sides[side].display_name }}</span>
+        <span class="cricket-runs" id="score-{{ side|lower }}">{{ summary.runs }}/{{ summary.wickets }}</span>
+        <span class="cricket-overs" id="overs-{{ side|lower }}">({{ summary.overs }})</span>
+      </div>
+    {% endfor %}
+    <div class="cricket-match-line">
+      <span id="match-status" class="scorer-status">{{ state.match.status|replace('_', ' ')|title }}</span>
+      {% if card and card.innings.target %}
+        <span id="target-line">
+          {{ _('Target') }} {{ card.innings.target }}
+          {% if current and current.required_runs is not none %}
+            · {{ _('Need') }} <strong id="required-runs">{{ current.required_runs }}</strong>
+            {{ _('from') }} <strong id="required-balls">{{ current.required_balls }}</strong> {{ _('balls') }}
+          {% endif %}
+        </span>
+      {% endif %}
+      {% if current %}
+        <span class="cricket-rates">
+          {{ _('CRR') }} <span id="current-rate">{{ current.current_run_rate }}</span>
+          {% if current.required_run_rate is not none %}
+            · {{ _('RRR') }} <span id="required-rate">{{ current.required_run_rate }}</span>
+          {% endif %}
+        </span>
+      {% endif %}
+    </div>
+  </section>
+
+  <div id="scorer-error" class="alert alert-danger" hidden></div>
+
+  {% if card and state.match.status == 'completed' %}
+    <div class="alert alert-success">
+      <strong>{{ _('Result') }}:</strong>
+      {{ match.result_summary or _('Match completed.') }}
+    </div>
+  {% endif %}
+
+  {% if card %}
+    <section class="scorer-panel cricket-crease" aria-labelledby="crease-heading">
+      <h2 id="crease-heading">{{ _('At the crease') }}</h2>
+      <div class="cricket-crease-grid">
+        <div class="cricket-crease-card">
+          <span class="cricket-crease-label">{{ _('Striker') }}</span>
+          <strong id="striker-name">{{ current.striker or '—' }}</strong>
+          <span class="cricket-crease-meta" id="striker-score">
+            {% for row in card.batting if row.is_striker %}{{ row.runs }} ({{ row.balls }}){% endfor %}
+          </span>
+        </div>
+        <div class="cricket-crease-card">
+          <span class="cricket-crease-label">{{ _('Non-striker') }}</span>
+          <strong id="non-striker-name">{{ current.non_striker or '—' }}</strong>
+          <span class="cricket-crease-meta" id="non-striker-score">
+            {% for row in card.batting if row.is_non_striker %}{{ row.runs }} ({{ row.balls }}){% endfor %}
+          </span>
+        </div>
+        <div class="cricket-crease-card">
+          <span class="cricket-crease-label">{{ _('Bowler') }}</span>
+          <strong id="bowler-name">{{ current.bowler or '—' }}</strong>
+          <span class="cricket-crease-meta" id="bowler-figures">
+            {% for row in card.bowling if row.player_id == current.bowler_id %}{{ row.wickets }}/{{ row.runs }} ({{ row.overs }}){% endfor %}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    {% if card.innings.status != 'pending_setup' and state.match.status != 'completed' %}
+    <section class="scorer-panel" aria-labelledby="delivery-heading">
+      <h2 id="delivery-heading">{{ _('Record a delivery') }}</h2>
+      <div class="cricket-runs-grid" role="group" aria-label="{{ _('Runs off the bat') }}">
+        {% for value in [0, 1, 2, 3, 4, 5, 6] %}
+          <button class="touch-btn cricket-run-btn {{ 'is-active' if value == 0 else '' }}" type="button" data-runs="{{ value }}">{{ value }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="cricket-form-grid">
+        <label class="scorer-select">
+          <span>{{ _('Extra') }}</span>
+          <select id="extras-type">
+            <option value="">{{ _('None') }}</option>
+            <option value="wide">{{ _('Wide') }}</option>
+            <option value="no_ball">{{ _('No-ball') }}</option>
+            <option value="bye">{{ _('Bye') }}</option>
+            <option value="leg_bye">{{ _('Leg bye') }}</option>
+            <option value="penalty">{{ _('Penalty runs') }}</option>
+          </select>
+        </label>
+        <label class="scorer-select">
+          <span id="extras-runs-label">{{ _('Extra runs') }}</span>
+          <input id="extras-runs" type="number" min="0" max="12" value="0" inputmode="numeric">
+        </label>
+        <label class="scorer-select cricket-wicket-toggle">
+          <span>{{ _('Wicket') }}</span>
+          <input id="is-wicket" type="checkbox">
+        </label>
+      </div>
+
+      <div id="wicket-fields" class="cricket-form-grid" hidden>
+        <label class="scorer-select">
+          <span>{{ _('Wicket type') }}</span>
+          <select id="wicket-type">
+            <option value="bowled">{{ _('Bowled') }}</option>
+            <option value="caught">{{ _('Caught') }}</option>
+            <option value="lbw">{{ _('LBW') }}</option>
+            <option value="run_out">{{ _('Run out') }}</option>
+            <option value="stumped">{{ _('Stumped') }}</option>
+            <option value="hit_wicket">{{ _('Hit wicket') }}</option>
+            <option value="retired_hurt">{{ _('Retired hurt') }}</option>
+            <option value="retired_out">{{ _('Retired out') }}</option>
+            <option value="other">{{ _('Other') }}</option>
+          </select>
+        </label>
+        <label class="scorer-select">
+          <span>{{ _('Dismissed batter') }}</span>
+          <select id="dismissed-player">
+            <option value="{{ current.striker_id }}">{{ current.striker or _('Striker') }}</option>
+            <option value="{{ current.non_striker_id }}">{{ current.non_striker or _('Non-striker') }}</option>
+          </select>
+        </label>
+        <label class="scorer-select">
+          <span>{{ _('Fielder') }}</span>
+          <select id="fielder-player">
+            <option value="">{{ _('— Select —') }}</option>
+            {% for row in card.bowling %}
+              <option value="{{ row.player_id }}">{{ row.player_name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="scorer-select">
+          <span>{{ _('Incoming batter') }}</span>
+          <select id="new-batter">
+            <option value="">{{ _('— None (innings ends) —') }}</option>
+            {% for player_id, player_name in card.available_batters %}
+              <option value="{{ player_id }}">{{ player_name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      <div class="cricket-form-grid">
+        <label class="scorer-select">
+          <span>{{ _('Bowler for the next over') }}</span>
+          <select id="new-bowler">
+            <option value="">{{ _('— Select —') }}</option>
+            {% for player_id, player_name in state.available_bowlers %}
+              <option value="{{ player_id }}" {{ 'disabled' if player_id == current.last_bowler_id else '' }}>{{ player_name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <div class="cricket-delivery-actions">
+          <button class="touch-btn touch-btn-primary" type="button" id="record-delivery">{{ _('Record ball') }}</button>
+          <button class="touch-btn touch-btn-danger" type="button" id="undo-delivery">{{ _('Undo last ball') }}</button>
+        </div>
+      </div>
+      <p class="text-muted">{{ _('A wide or no-ball does not count as a legal ball. Select the next bowler after the sixth legal ball.') }}</p>
+    </section>
+    {% endif %}
+
+    <section class="scorer-panel" aria-labelledby="recent-heading">
+      <h2 id="recent-heading">{{ _('Recent deliveries') }}</h2>
+      <div id="recent-balls" class="cricket-recent">
+        {% for ball in card.recent %}
+          <span class="cricket-ball {{ 'is-wicket' if ball.wicket else '' }}">
+            {{ ball.runs }}{% if ball.extras %}<small>{{ ball.extras|replace('_', ' ')|title }}</small>{% endif %}
+            {% if ball.wicket %}<strong>W</strong>{% endif %}
+          </span>
+        {% else %}
+          <p class="text-muted">{{ _('No deliveries yet.') }}</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <div class="cricket-scorecards">
+      <section class="scorer-panel" aria-labelledby="batting-heading">
+        <h2 id="batting-heading">{{ _('Batting') }}</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>{{ _('Batter') }}</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th><th>{{ _('Dismissal') }}</th></tr>
+            </thead>
+            <tbody id="batting-body">
+              {% for row in card.batting %}
+                <tr class="{{ 'is-active' if row.is_striker or row.is_non_striker else '' }}">
+                  <td>{{ row.player_name }}{% if row.is_striker %} *{% endif %}</td>
+                  <td>{{ row.runs }}</td><td>{{ row.balls }}</td>
+                  <td>{{ row.fours }}</td><td>{{ row.sixes }}</td>
+                  <td>{{ row.strike_rate }}</td><td>{{ row.dismissal }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="cricket-extras">
+          {{ _('Extras') }}: <span id="extras-total">{{ card.extras.total }}</span>
+          (w {{ card.extras.wides }}, nb {{ card.extras.no_balls }}, b {{ card.extras.byes }}, lb {{ card.extras.leg_byes }}, pen {{ card.extras.penalty }})
+        </p>
+        <p class="cricket-fow">
+          <strong>{{ _('Fall of wickets') }}:</strong>
+          <span id="fow-list">
+            {% for wicket in card.fall_of_wickets %}
+              {{ wicket.runs }}-{{ wicket.wickets }} ({{ wicket.player }}){% if not loop.last %}, {% endif %}
+            {% else %}
+              —
+            {% endfor %}
+          </span>
+        </p>
+      </section>
+
+      <section class="scorer-panel" aria-labelledby="bowling-heading">
+        <h2 id="bowling-heading">{{ _('Bowling') }}</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>{{ _('Bowler') }}</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th><th>Wd</th><th>Nb</th></tr>
+            </thead>
+            <tbody id="bowling-body">
+              {% for row in card.bowling %}
+                <tr>
+                  <td>{{ row.player_name }}</td>
+                  <td>{{ row.overs }}</td><td>{{ row.maidens }}</td>
+                  <td>{{ row.runs }}</td><td>{{ row.wickets }}</td>
+                  <td>{{ row.economy }}</td><td>{{ row.wides }}</td><td>{{ row.no_balls }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script type="application/json" id="cricket-initial-state">{{ state|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/cricket_scorer.js') }}" defer></script>
+{% endblock %}

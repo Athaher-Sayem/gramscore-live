@@ -1,0 +1,65 @@
+{% extends "scorer/base.html" %}
+{% from "admin/_form_helpers.html" import field %}
+
+{% block title %}{{ _('Cricket match setup') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ match.tournament.name if match.tournament else _('Match') }}</p>
+    <h1>{{ _('Cricket match setup') }}</h1>
+    <p>{{ match.side('A').display_name_snapshot }} {{ _('vs') }} {{ match.side('B').display_name_snapshot }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('scorer.cricket_console', match_id=match.id) }}">{{ _('Back to scorer') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+
+      <section class="lineup-section">
+        <h2>{{ match.side('A').display_name_snapshot }}</h2>
+        <div class="form-field">
+          {{ form.side_a_players.label }}
+          <div class="checkbox-grid">{{ form.side_a_players() }}</div>
+          {% for error in form.side_a_players.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+      </section>
+
+      <section class="lineup-section">
+        <h2>{{ match.side('B').display_name_snapshot }}</h2>
+        <div class="form-field">
+          {{ form.side_b_players.label }}
+          <div class="checkbox-grid">{{ form.side_b_players() }}</div>
+          {% for error in form.side_b_players.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+      </section>
+
+      <section class="lineup-section">
+        <h2>{{ _('Toss') }}</h2>
+        <div class="form-grid">
+          {{ field(form.toss_winner_side, "select") }}
+          {{ field(form.toss_decision, "select") }}
+        </div>
+      </section>
+
+      <section class="lineup-section">
+        <h2>{{ _('Opening players') }}</h2>
+        <p class="form-hint">{{ _('The opening batters must be in the batting side and the opening bowler in the fielding side.') }}</p>
+        <div class="form-grid">
+          {{ field(form.opening_striker_id, "select") }}
+          {{ field(form.opening_non_striker_id, "select") }}
+          {{ field(form.opening_bowler_id, "select") }}
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Start match') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('scorer.cricket_console', match_id=match.id) }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

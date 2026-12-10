@@ -1,0 +1,94 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ team.name }} {{ _('roster') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Team roster') }}</p>
+    <h1>{{ team.name }}</h1>
+    <p>{{ _('Add players, assign jersey numbers, and choose the captain.') }}</p>
+  </div>
+  <div class="cluster">
+    <a class="btn btn-secondary" href="{{ url_for('admin_teams.edit', team_id=team.id) }}">{{ _('Edit team') }}</a>
+    <a class="btn btn-secondary" href="{{ url_for('admin_teams.teams') }}">{{ _('Back to teams') }}</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h2>{{ _('Add a player') }}</h2></div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('admin_teams.roster_add', team_id=team.id) }}" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.player_id, "select") }}
+        {{ field(form.jersey_number) }}
+        {{ field(form.position) }}
+      </div>
+      <div class="cluster">
+        {{ checkbox(form.is_captain, _('Captain')) }}
+        {{ checkbox(form.is_vice_captain, _('Vice-captain')) }}
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Add to roster') }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h2>{{ _('Roster') }}</h2></div>
+  {% if memberships %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ _('Player') }}</th>
+            <th>{{ _('Jersey') }}</th>
+            <th>{{ _('Position') }}</th>
+            <th>{{ _('Role') }}</th>
+            <th>{{ _('Status') }}</th>
+            <th>{{ _('Actions') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for membership in memberships %}
+            <tr>
+              <td><strong>{{ membership.player.display_name }}</strong></td>
+              <td>{{ membership.jersey_number if membership.jersey_number is not none else '—' }}</td>
+              <td>{{ membership.position or '—' }}</td>
+              <td>
+                {% if membership.is_captain %}<span class="badge badge-warning">{{ _('Captain') }}</span>{% endif %}
+                {% if membership.is_vice_captain %}<span class="badge">{{ _('Vice-captain') }}</span>{% endif %}
+              </td>
+              <td>
+                {% if membership.is_active %}
+                  <span class="badge badge-scheduled">{{ _('Active') }}</span>
+                {% else %}
+                  <span class="badge badge-danger">{{ _('Inactive') }}</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="table-actions">
+                  <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_teams.roster_edit', team_id=team.id, membership_id=membership.id) }}">{{ _('Edit') }}</a>
+                  {% if membership.is_active %}
+                    <form method="post"
+                          action="{{ url_for('admin_teams.roster_remove', team_id=team.id, membership_id=membership.id) }}"
+                          data-confirm="{{ _('Remove this player from the roster?') }}">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button class="btn btn-sm btn-danger" type="submit">{{ _('Remove') }}</button>
+                    </form>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-table">{{ _('No players on the roster yet.') }}</div>
+  {% endif %}
+</div>
+{% endblock %}

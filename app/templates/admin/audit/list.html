@@ -1,0 +1,76 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ _('Audit log') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Administration') }}</p>
+    <h1>{{ _('Audit log') }}</h1>
+    <p>{{ _('Sensitive account and administration actions are recorded here.') }}</p>
+  </div>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('admin.audit_log') }}">
+  <div class="form-field">
+    <label for="action">{{ _('Action') }}</label>
+    <select class="select" id="action" name="action">
+      <option value="">{{ _('All actions') }}</option>
+      {% for action in actions %}
+        <option value="{{ action }}" {% if filters.action == action %}selected{% endif %}>
+          {{ action.replace('_', ' ')|title }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="entity_type">{{ _('Entity') }}</label>
+    <select class="select" id="entity_type" name="entity_type">
+      <option value="">{{ _('All entities') }}</option>
+      {% for entity_type in entity_types %}
+        <option value="{{ entity_type }}" {% if filters.entity_type == entity_type %}selected{% endif %}>
+          {{ entity_type.replace('_', ' ')|title }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-secondary" type="submit">{{ _('Filter') }}</button>
+  <a class="btn btn-ghost" href="{{ url_for('admin.audit_log') }}">{{ _('Reset') }}</a>
+</form>
+
+{% if pagination.items %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ _('Time') }}</th>
+          <th>{{ _('Actor') }}</th>
+          <th>{{ _('Action') }}</th>
+          <th>{{ _('Entity') }}</th>
+          <th>{{ _('IP address') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in pagination.items %}
+          <tr>
+            <td>{{ log.created_at|datetime }}</td>
+            <td>{{ log.user.username if log.user else _('System') }}</td>
+            <td>{{ log.action.replace('_', ' ')|title }}</td>
+            <td>
+              {{ log.entity_type.replace('_', ' ')|title }}
+              {% if log.entity_id %}<span class="text-muted">#{{ log.entity_id }}</span>{% endif %}
+            </td>
+            <td>{{ log.ip or '—' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "_pagination.html" %}
+{% else %}
+  <div class="empty-state">
+    <h3>{{ _('No audit events match these filters.') }}</h3>
+    <p>{{ _('Try a different action or entity.') }}</p>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,2347 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: GramScore 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-10 13:46+0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: bn\n"
+"Language-Team: bn <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: app/__init__.py:190
+msgid "Your account is inactive. Contact an administrator."
+msgstr "আপনার অ্যাকাউন্ট নিষ্ক্রিয়। একজন প্রশাসকের সাথে যোগাযোগ করুন।"
+
+#: app/blueprints/admin/locations.py:80
+msgid "Location created."
+msgstr "লোকেশন তৈরি হয়েছে।"
+
+#: app/blueprints/admin/locations.py:91 app/blueprints/admin/locations.py:131
+msgid "Location not found."
+msgstr "লোকেশন পাওয়া যায়নি।"
+
+#: app/blueprints/admin/locations.py:120
+msgid "Location updated."
+msgstr "লোকেশন হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/locations.py:149
+msgid "Location status updated."
+msgstr "লোকেশনের অবস্থা হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/matches.py:89
+msgid "Match not found."
+msgstr "ম্যাচ পাওয়া যায়নি।"
+
+#: app/blueprints/admin/matches.py:142
+msgid "Match updated."
+msgstr "ম্যাচ হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/pairs.py:83
+msgid "Pair created."
+msgstr "জোড়া তৈরি হয়েছে।"
+
+#: app/blueprints/admin/pairs.py:94 app/blueprints/admin/pairs.py:133
+msgid "Pair not found."
+msgstr "জোড়া পাওয়া যায়নি।"
+
+#: app/blueprints/admin/pairs.py:122
+msgid "Pair updated."
+msgstr "জোড়া হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/pairs.py:147
+msgid "Pair status updated."
+msgstr "জোড়ার অবস্থা হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/players.py:100
+msgid "Player created."
+msgstr "খেলোয়াড় তৈরি হয়েছে।"
+
+#: app/blueprints/admin/players.py:111 app/blueprints/admin/players.py:159
+msgid "Player not found."
+msgstr "খেলোয়াড় পাওয়া যায়নি।"
+
+#: app/blueprints/admin/players.py:148
+msgid "Player updated."
+msgstr "খেলোয়াড় হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/players.py:173
+msgid "Player status updated."
+msgstr "খেলোয়াড়ের অবস্থা হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/routes.py:180
+msgid "User created."
+msgstr "ব্যবহারকারী তৈরি হয়েছে।"
+
+#: app/blueprints/admin/routes.py:201
+msgid "You cannot deactivate your own account."
+msgstr "আপনি নিজের অ্যাকাউন্ট নিষ্ক্রিয় করতে পারবেন না।"
+
+#: app/blueprints/admin/routes.py:208 app/blueprints/admin/routes.py:259
+msgid "At least one active administrator is required."
+msgstr "কমপক্ষে একজন সক্রিয় প্রশাসক প্রয়োজন।"
+
+#: app/blueprints/admin/routes.py:237
+msgid "User updated."
+msgstr "ব্যবহারকারী হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/routes.py:249
+msgid "You cannot change your own access."
+msgstr "আপনি নিজের অ্যাক্সেস পরিবর্তন করতে পারবেন না।"
+
+#: app/blueprints/admin/routes.py:256
+msgid "At least one active super admin is required."
+msgstr "কমপক্ষে একজন সক্রিয় সুপার অ্যাডমিন প্রয়োজন।"
+
+#: app/blueprints/admin/routes.py:274
+msgid "User access updated."
+msgstr "ব্যবহারকারীর অ্যাক্সেস হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/rulesets.py:68 app/blueprints/admin/rulesets.py:112
+#, python-format
+msgid "Rules JSON is not valid: %(error)s"
+msgstr "রুলস JSON বৈধ নয়: %(error)s"
+
+#: app/blueprints/admin/rulesets.py:91
+msgid "Ruleset created."
+msgstr "রুলসেট তৈরি হয়েছে।"
+
+#: app/blueprints/admin/rulesets.py:102
+msgid "Ruleset not found."
+msgstr "রুলসেট পাওয়া যায়নি।"
+
+#: app/blueprints/admin/rulesets.py:136
+msgid "Ruleset updated."
+msgstr "রুলসেট হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/sports.py:58
+msgid "Default sports and categories seeded."
+msgstr "ডিফল্ট খেলা ও ক্যাটাগরি সিড করা হয়েছে।"
+
+#: app/blueprints/admin/sports.py:86
+msgid "Sport updated."
+msgstr "খেলা হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/sports.py:119
+msgid "Category created."
+msgstr "ক্যাটাগরি তৈরি হয়েছে।"
+
+#: app/blueprints/admin/sports.py:155
+msgid "Category updated."
+msgstr "ক্যাটাগরি হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/teams.py:116
+msgid "Team created."
+msgstr "দল তৈরি হয়েছে।"
+
+#: app/blueprints/admin/teams.py:127 app/blueprints/admin/teams.py:175
+#: app/blueprints/admin/teams.py:199 app/blueprints/admin/teams.py:217
+msgid "Team not found."
+msgstr "দল পাওয়া যায়নি।"
+
+#: app/blueprints/admin/teams.py:164
+msgid "Team updated."
+msgstr "দল হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/teams.py:189
+msgid "Team status updated."
+msgstr "দলের অবস্থা হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/teams.py:242
+msgid "Player added to the roster."
+msgstr "খেলোয়াড় দলভুক্ত হয়েছে।"
+
+#: app/blueprints/admin/teams.py:259 app/blueprints/admin/teams.py:308
+msgid "Roster member not found."
+msgstr "দলের সদস্য পাওয়া যায়নি।"
+
+#: app/blueprints/admin/teams.py:291
+msgid "Roster member updated."
+msgstr "দলের সদস্য হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/teams.py:321
+msgid "Player removed from the roster."
+msgstr "খেলোয়াড় দল থেকে সরানো হয়েছে।"
+
+#: app/blueprints/admin/tournaments.py:194
+msgid "Tournament created."
+msgstr "টুর্নামেন্ট তৈরি হয়েছে।"
+
+#: app/blueprints/admin/tournaments.py:205
+#: app/blueprints/admin/tournaments.py:256
+#: app/blueprints/admin/tournaments.py:305
+#: app/blueprints/admin/tournaments.py:338
+#: app/blueprints/admin/tournaments.py:364
+#: app/blueprints/admin/tournaments.py:461
+#: app/blueprints/admin/tournaments.py:507
+msgid "Tournament not found."
+msgstr "টুর্নামেন্ট পাওয়া যায়নি।"
+
+#: app/blueprints/admin/tournaments.py:245
+msgid "Tournament updated."
+msgstr "টুর্নামেন্ট হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/tournaments.py:328
+msgid "Tournament status updated."
+msgstr "টুর্নামেন্টের অবস্থা হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/tournaments.py:354
+msgid "Fixtures generated."
+msgstr "ম্যাচসূচি তৈরি হয়েছে।"
+
+#: app/blueprints/admin/tournaments.py:393
+msgid "Entry added."
+msgstr "এন্ট্রি যোগ হয়েছে।"
+
+#: app/blueprints/admin/tournaments.py:405
+#: app/blueprints/admin/tournaments.py:434
+msgid "Entry not found."
+msgstr "এন্ট্রি পাওয়া যায়নি।"
+
+#: app/blueprints/admin/tournaments.py:423
+msgid "Entry status updated."
+msgstr "এন্ট্রির অবস্থা হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/tournaments.py:451
+msgid "Entry withdrawn."
+msgstr "এন্ট্রি প্রত্যাহার করা হয়েছে।"
+
+#: app/blueprints/admin/tournaments.py:496
+msgid "Fixture created."
+msgstr "ম্যাচসূচি তৈরি হয়েছে।"
+
+#: app/blueprints/admin/tournaments.py:525
+msgid "Staff member assigned."
+msgstr "স্টাফ সদস্য নিয়োগ করা হয়েছে।"
+
+#: app/blueprints/admin/tournaments.py:536
+msgid "Staff member not found."
+msgstr "স্টাফ সদস্য পাওয়া যায়নি।"
+
+#: app/blueprints/admin/tournaments.py:551
+msgid "Staff member removed."
+msgstr "স্টাফ সদস্য সরানো হয়েছে।"
+
+#: app/blueprints/admin/venues.py:98
+msgid "Venue created."
+msgstr "ভেন্যু তৈরি হয়েছে।"
+
+#: app/blueprints/admin/venues.py:109 app/blueprints/admin/venues.py:163
+msgid "Venue not found."
+msgstr "ভেন্যু পাওয়া যায়নি।"
+
+#: app/blueprints/admin/venues.py:152
+msgid "Venue updated."
+msgstr "ভেন্যু হালনাগাদ হয়েছে।"
+
+#: app/blueprints/admin/venues.py:177
+msgid "Venue status updated."
+msgstr "ভেন্যুর অবস্থা হালনাগাদ হয়েছে।"
+
+#: app/blueprints/authentication/routes.py:32
+msgid "Invalid username or password."
+msgstr "ব্যবহারকারীর নাম বা পাসওয়ার্ড ভুল।"
+
+#: app/blueprints/authentication/routes.py:57
+msgid "You have been signed out."
+msgstr "আপনি সাইন আউট হয়েছেন।"
+
+#: app/blueprints/scorer/routes.py:145
+msgid "Lineups saved."
+msgstr "লাইনআপ সংরক্ষিত হয়েছে।"
+
+#: app/blueprints/scorer/routes.py:175 app/blueprints/scorer/routes.py:284
+msgid "The match setup has already been completed."
+msgstr "ম্যাচ সেটআপ ইতিমধ্যে সম্পন্ন হয়েছে।"
+
+#: app/blueprints/scorer/routes.py:207
+msgid "Cricket match started."
+msgstr "ক্রিকেট ম্যাচ শুরু হয়েছে।"
+
+#: app/blueprints/scorer/routes.py:220
+msgid "The second innings is not waiting for setup."
+msgstr "দ্বিতীয় ইনিংস সেটআপের অপেক্ষায় নেই।"
+
+#: app/blueprints/scorer/routes.py:249
+msgid "Second innings started."
+msgstr "দ্বিতীয় ইনিংস শুরু হয়েছে।"
+
+#: app/blueprints/scorer/routes.py:309
+msgid "Badminton match started."
+msgstr "ব্যাডমিন্টন ম্যাচ শুরু হয়েছে।"
+
+#: app/templates/_pagination.html:2
+msgid "Pagination"
+msgstr "পৃষ্ঠা বিভাজন"
+
+#: app/templates/_pagination.html:4
+msgid "Previous"
+msgstr "আগের"
+
+#: app/templates/_pagination.html:20
+msgid "Next"
+msgstr "পরের"
+
+#: app/templates/base.html:8 app/templates/base.html:57
+msgid "Live scores and tournament management for community sports."
+msgstr "কমিউনিটি খেলার লাইভ স্কোর ও টুর্নামেন্ট ব্যবস্থাপনা।"
+
+#: app/templates/admin/base.html:14 app/templates/base.html:14
+msgid "Skip to content"
+msgstr "মূল বিষয়বস্তুতে যান"
+
+#: app/templates/base.html:23
+msgid "Main navigation"
+msgstr "প্রধান নেভিগেশন"
+
+#: app/templates/admin/players/list.html:48
+#: app/templates/admin/teams/list.html:48 app/templates/base.html:24
+msgid "Home"
+msgstr "হোম"
+
+#: app/templates/base.html:25 app/templates/public/home.html:21
+msgid "Live now"
+msgstr "এখন লাইভ"
+
+#: app/templates/base.html:28 app/templates/scorer/base.html:23
+msgid "Admin"
+msgstr "অ্যাডমিন"
+
+#: app/templates/base.html:31
+msgid "Staff sign in"
+msgstr "স্টাফ সাইন ইন"
+
+#: app/templates/base.html:35
+msgid "Language"
+msgstr "ভাষা"
+
+#: app/templates/base.html:60
+msgid "Local-first. Bengali and English."
+msgstr "স্থানীয়ভাবে তৈরি। বাংলা ও ইংরেজি।"
+
+#: app/templates/admin/rulesets/list.html:25 app/templates/base.html:61
+msgid "Version"
+msgstr "সংস্করণ"
+
+#: app/templates/admin/audit/list.html:8 app/templates/admin/base.html:7
+#: app/templates/admin/base.html:23 app/templates/admin/base.html:60
+#: app/templates/admin/dashboard.html:8 app/templates/admin/users/list.html:8
+msgid "Administration"
+msgstr "প্রশাসন"
+
+#: app/templates/admin/base.html:8
+msgid "GramScore administration portal."
+msgstr "GramScore প্রশাসনিক পোর্টাল।"
+
+#: app/templates/admin/base.html:25 app/templates/admin/dashboard.html:3
+#: app/templates/admin/dashboard.html:9
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+#: app/templates/admin/base.html:27 app/templates/admin/dashboard.html:57
+#: app/templates/admin/matches/list.html:12
+#: app/templates/admin/tournaments/form.html:9
+#: app/templates/admin/tournaments/list.html:3
+#: app/templates/admin/tournaments/list.html:9
+msgid "Tournaments"
+msgstr "টুর্নামেন্ট"
+
+#: app/templates/admin/base.html:29 app/templates/admin/matches/list.html:3
+#: app/templates/admin/tournaments/detail.html:37
+#: app/templates/admin/tournaments/detail.html:143
+msgid "Fixtures"
+msgstr "ম্যাচসূচি"
+
+#: app/templates/admin/base.html:31 app/templates/admin/dashboard.html:50
+#: app/templates/admin/locations/form.html:9
+#: app/templates/admin/locations/list.html:4
+#: app/templates/admin/locations/list.html:10
+msgid "Locations"
+msgstr "লোকেশন"
+
+#: app/templates/admin/base.html:33 app/templates/admin/dashboard.html:46
+#: app/templates/admin/venues/form.html:9
+#: app/templates/admin/venues/list.html:3
+#: app/templates/admin/venues/list.html:9
+msgid "Venues"
+msgstr "ভেন্যু"
+
+#: app/templates/admin/base.html:35
+#: app/templates/admin/sports/category_form.html:9
+#: app/templates/admin/sports/form.html:9
+#: app/templates/admin/sports/list.html:3
+#: app/templates/admin/venues/list.html:50
+msgid "Sports"
+msgstr "খেলা"
+
+#: app/templates/admin/base.html:37 app/templates/admin/dashboard.html:38
+#: app/templates/admin/teams/form.html:9 app/templates/admin/teams/list.html:3
+#: app/templates/admin/teams/list.html:9
+msgid "Teams"
+msgstr "দল"
+
+#: app/templates/admin/base.html:39 app/templates/admin/dashboard.html:42
+#: app/templates/admin/players/form.html:9
+#: app/templates/admin/players/list.html:3
+#: app/templates/admin/players/list.html:9
+msgid "Players"
+msgstr "খেলোয়াড়"
+
+#: app/templates/admin/base.html:41 app/templates/admin/pairs/form.html:9
+#: app/templates/admin/pairs/list.html:3 app/templates/admin/pairs/list.html:9
+msgid "Pairs"
+msgstr "জোড়া"
+
+#: app/templates/admin/base.html:44 app/templates/admin/users/form.html:8
+#: app/templates/admin/users/list.html:3 app/templates/admin/users/list.html:9
+msgid "Users"
+msgstr "ব্যবহারকারী"
+
+#: app/templates/admin/audit/list.html:3 app/templates/admin/audit/list.html:9
+#: app/templates/admin/base.html:47
+msgid "Audit log"
+msgstr "অডিট লগ"
+
+#: app/templates/admin/base.html:48
+msgid "View public site"
+msgstr "পাবলিক সাইট দেখুন"
+
+#: app/templates/admin/base.html:52
+msgid "Signed in as"
+msgstr "সাইন ইন করেছেন"
+
+#: app/templates/admin/base.html:67 app/templates/scorer/base.html:27
+msgid "Sign out"
+msgstr "সাইন আউট"
+
+#: app/templates/admin/dashboard.html:10
+msgid "A live view of the platform. Numbers come from the database."
+msgstr "প্ল্যাটফর্মের লাইভ দৃশ্য। সংখ্যাগুলো ডেটাবেস থেকে আসে।"
+
+#: app/templates/admin/dashboard.html:13 app/templates/admin/users/form.html:3
+#: app/templates/admin/users/form.html:9 app/templates/admin/users/list.html:12
+msgid "Add user"
+msgstr "ব্যবহারকারী যোগ করুন"
+
+#: app/templates/admin/dashboard.html:19
+msgid "Total users"
+msgstr "মোট ব্যবহারকারী"
+
+#: app/templates/admin/dashboard.html:23
+msgid "Active users"
+msgstr "সক্রিয় ব্যবহারকারী"
+
+#: app/templates/admin/dashboard.html:27
+msgid "Administrators"
+msgstr "প্রশাসক"
+
+#: app/templates/admin/dashboard.html:31
+msgid "Audit events"
+msgstr "অডিট ইভেন্ট"
+
+#: app/templates/admin/dashboard.html:61
+msgid "Upcoming tournaments"
+msgstr "আসন্ন টুর্নামেন্ট"
+
+#: app/templates/admin/dashboard.html:65
+msgid "Live matches"
+msgstr "লাইভ ম্যাচ"
+
+#: app/templates/admin/dashboard.html:69
+msgid "Total matches"
+msgstr "মোট ম্যাচ"
+
+#: app/templates/admin/dashboard.html:76
+msgid "Recent activity"
+msgstr "সাম্প্রতিক কার্যক্রম"
+
+#: app/templates/admin/dashboard.html:77
+msgid "View all"
+msgstr "সব দেখুন"
+
+#: app/templates/admin/audit/list.html:46 app/templates/admin/dashboard.html:84
+msgid "Time"
+msgstr "সময়"
+
+#: app/templates/admin/audit/list.html:47 app/templates/admin/dashboard.html:85
+msgid "Actor"
+msgstr "কর্তা"
+
+#: app/templates/admin/audit/list.html:16
+#: app/templates/admin/audit/list.html:48 app/templates/admin/dashboard.html:86
+msgid "Action"
+msgstr "কার্যক্রম"
+
+#: app/templates/admin/audit/list.html:27
+#: app/templates/admin/audit/list.html:49 app/templates/admin/dashboard.html:87
+msgid "Entity"
+msgstr "বিষয়"
+
+#: app/templates/admin/audit/list.html:57 app/templates/admin/dashboard.html:94
+msgid "System"
+msgstr "সিস্টেম"
+
+#: app/templates/admin/dashboard.html:103
+msgid "No activity yet."
+msgstr "এখনো কোনো কার্যক্রম নেই।"
+
+#: app/templates/admin/audit/list.html:10
+msgid "Sensitive account and administration actions are recorded here."
+msgstr "সংবেদনশীল অ্যাকাউন্ট ও প্রশাসনিক কার্যক্রম এখানে রেকর্ড করা হয়।"
+
+#: app/templates/admin/audit/list.html:18
+msgid "All actions"
+msgstr "সব কার্যক্রম"
+
+#: app/templates/admin/audit/list.html:29
+msgid "All entities"
+msgstr "সব বিষয়"
+
+#: app/templates/admin/audit/list.html:37
+#: app/templates/admin/locations/list.html:30
+#: app/templates/admin/matches/list.html:47
+#: app/templates/admin/pairs/list.html:29
+#: app/templates/admin/players/list.html:37
+#: app/templates/admin/teams/list.html:37
+#: app/templates/admin/tournaments/list.html:38
+#: app/templates/admin/users/list.html:39
+#: app/templates/admin/venues/list.html:38
+msgid "Filter"
+msgstr "ফিল্টার"
+
+#: app/templates/admin/audit/list.html:38
+#: app/templates/admin/locations/list.html:31
+#: app/templates/admin/matches/list.html:48
+#: app/templates/admin/pairs/list.html:30
+#: app/templates/admin/players/list.html:38
+#: app/templates/admin/teams/list.html:38
+#: app/templates/admin/tournaments/list.html:39
+#: app/templates/admin/users/list.html:40
+#: app/templates/admin/venues/list.html:39
+msgid "Reset"
+msgstr "রিসেট"
+
+#: app/templates/admin/audit/list.html:50
+msgid "IP address"
+msgstr "আইপি ঠিকানা"
+
+#: app/templates/admin/audit/list.html:72
+msgid "No audit events match these filters."
+msgstr "এই ফিল্টারে কোনো অডিট ইভেন্ট নেই।"
+
+#: app/templates/admin/audit/list.html:73
+msgid "Try a different action or entity."
+msgstr "অন্য কার্যক্রম বা বিষয় চেষ্টা করুন।"
+
+#: app/templates/admin/locations/form.html:4
+#: app/templates/admin/locations/form.html:10
+msgid "Edit location"
+msgstr "লোকেশন সম্পাদনা"
+
+#: app/templates/admin/locations/form.html:4
+#: app/templates/admin/locations/form.html:10
+#: app/templates/admin/locations/list.html:13
+#: app/templates/admin/locations/list.html:84
+#: app/templates/admin/tournaments/form.html:24
+msgid "Add location"
+msgstr "লোকেশন যোগ করুন"
+
+#: app/templates/admin/locations/form.html:11
+msgid ""
+"A division has no parent. Villages and localities belong to a union or "
+"ward."
+msgstr ""
+"বিভাগের কোনো প্যারেন্ট থাকে না। গ্রাম ও লোকালিটি ইউনিয়ন বা ওয়ার্ডের "
+"অধীন।"
+
+#: app/templates/admin/locations/form.html:13
+msgid "Back to locations"
+msgstr "লোকেশন তালিকায় ফিরে যান"
+
+#: app/templates/admin/locations/form.html:18
+#: app/templates/admin/matches/form.html:26
+#: app/templates/admin/pairs/form.html:18
+#: app/templates/admin/players/form.html:18
+#: app/templates/admin/rulesets/form.html:18
+#: app/templates/admin/sports/category_form.html:18
+#: app/templates/admin/teams/form.html:23
+#: app/templates/admin/teams/roster_form.html:18
+#: app/templates/admin/tournaments/entry_form.html:18
+#: app/templates/admin/tournaments/fixture_form.html:18
+#: app/templates/admin/tournaments/form.html:27
+#: app/templates/admin/users/form.html:18
+#: app/templates/admin/venues/form.html:18
+#: app/templates/scorer/badminton_setup.html:18
+#: app/templates/scorer/cricket_innings_setup.html:21
+#: app/templates/scorer/cricket_setup.html:18
+#: app/templates/scorer/lineups.html:18
+msgid "Please correct the errors below."
+msgstr "নিচের ত্রুটিগুলো সংশোধন করুন।"
+
+#: app/templates/admin/locations/form.html:28
+#: app/templates/admin/locations/list.html:56
+#: app/templates/admin/pairs/form.html:27
+#: app/templates/admin/pairs/list.html:24
+#: app/templates/admin/players/form.html:44
+#: app/templates/admin/players/list.html:33
+#: app/templates/admin/players/list.html:73
+#: app/templates/admin/sports/category_form.html:29
+#: app/templates/admin/sports/form.html:25
+#: app/templates/admin/sports/list.html:33
+#: app/templates/admin/sports/list.html:61
+#: app/templates/admin/teams/form.html:48
+#: app/templates/admin/teams/list.html:33
+#: app/templates/admin/teams/list.html:73
+#: app/templates/admin/teams/roster.html:67
+#: app/templates/admin/teams/roster_form.html:29
+#: app/templates/admin/users/form.html:59
+#: app/templates/admin/users/list.html:35
+#: app/templates/admin/users/list.html:78
+#: app/templates/admin/venues/form.html:48
+#: app/templates/admin/venues/list.html:78
+msgid "Active"
+msgstr "সক্রিয়"
+
+#: app/templates/admin/locations/form.html:30
+msgid "Save location"
+msgstr "লোকেশন সংরক্ষণ করুন"
+
+#: app/templates/admin/locations/form.html:31
+#: app/templates/admin/matches/form.html:48
+#: app/templates/admin/pairs/form.html:30
+#: app/templates/admin/players/form.html:49
+#: app/templates/admin/rulesets/form.html:30
+#: app/templates/admin/sports/category_form.html:32
+#: app/templates/admin/sports/form.html:28
+#: app/templates/admin/teams/form.html:52
+#: app/templates/admin/teams/roster_form.html:33
+#: app/templates/admin/tournaments/entry_form.html:30
+#: app/templates/admin/tournaments/fixture_form.html:35
+#: app/templates/admin/tournaments/form.html:58
+#: app/templates/admin/users/form.html:83
+#: app/templates/admin/venues/form.html:52
+#: app/templates/scorer/badminton_setup.html:29
+#: app/templates/scorer/cricket_innings_setup.html:31
+#: app/templates/scorer/cricket_setup.html:60
+#: app/templates/scorer/lineups.html:60
+msgid "Cancel"
+msgstr "বাতিল করুন"
+
+#: app/templates/admin/locations/list.html:9
+#: app/templates/admin/players/list.html:8
+#: app/templates/admin/teams/list.html:8 app/templates/admin/venues/list.html:8
+msgid "Community"
+msgstr "কমিউনিটি"
+
+#: app/templates/admin/locations/list.html:11
+msgid "Build the division, district, upazila, union, and village hierarchy."
+msgstr "বিভাগ, জেলা, উপজেলা, ইউনিয়ন ও গ্রামের শ্রেণিবিন্যাস তৈরি করুন।"
+
+#: app/templates/admin/locations/list.html:18
+#: app/templates/admin/matches/list.html:17
+#: app/templates/admin/pairs/list.html:17
+#: app/templates/admin/players/list.html:17
+#: app/templates/admin/teams/list.html:17
+#: app/templates/admin/tournaments/list.html:17
+#: app/templates/admin/users/list.html:17
+#: app/templates/admin/venues/list.html:17
+msgid "Search"
+msgstr "খুঁজুন"
+
+#: app/templates/admin/locations/list.html:19
+msgid "Location name"
+msgstr "লোকেশনের নাম"
+
+#: app/templates/admin/locations/list.html:22
+#: app/templates/admin/locations/list.html:40
+#: app/templates/admin/tournaments/detail.html:90
+#: app/templates/admin/venues/list.html:48
+msgid "Type"
+msgstr "ধরন"
+
+#: app/templates/admin/locations/list.html:24
+msgid "All types"
+msgstr "সব ধরন"
+
+#: app/templates/admin/locations/list.html:39
+#: app/templates/admin/rulesets/list.html:24
+msgid "Name"
+msgstr "নাম"
+
+#: app/templates/admin/locations/list.html:41
+msgid "Parent"
+msgstr "প্যারেন্ট"
+
+#: app/templates/admin/locations/list.html:42
+#: app/templates/admin/sports/list.html:29
+msgid "Code"
+msgstr "কোড"
+
+#: app/templates/admin/locations/list.html:43
+#: app/templates/admin/matches/list.html:39
+#: app/templates/admin/matches/list.html:59
+#: app/templates/admin/pairs/list.html:21
+#: app/templates/admin/pairs/list.html:41
+#: app/templates/admin/players/list.html:30
+#: app/templates/admin/players/list.html:50
+#: app/templates/admin/sports/list.html:49
+#: app/templates/admin/teams/list.html:30
+#: app/templates/admin/teams/list.html:50
+#: app/templates/admin/teams/roster.html:51
+#: app/templates/admin/tournaments/detail.html:25
+#: app/templates/admin/tournaments/detail.html:92
+#: app/templates/admin/tournaments/detail.html:155
+#: app/templates/admin/tournaments/list.html:30
+#: app/templates/admin/tournaments/list.html:52
+#: app/templates/admin/users/list.html:32
+#: app/templates/admin/users/list.html:50
+#: app/templates/admin/venues/list.html:51
+msgid "Status"
+msgstr "অবস্থা"
+
+#: app/templates/admin/locations/list.html:44
+#: app/templates/admin/matches/list.html:62
+#: app/templates/admin/pairs/list.html:42
+#: app/templates/admin/players/list.html:51
+#: app/templates/admin/rulesets/list.html:27
+#: app/templates/admin/sports/list.html:50
+#: app/templates/admin/teams/list.html:51
+#: app/templates/admin/teams/roster.html:52
+#: app/templates/admin/tournaments/detail.html:59
+#: app/templates/admin/tournaments/detail.html:93
+#: app/templates/admin/tournaments/detail.html:157
+#: app/templates/admin/tournaments/detail.html:239
+#: app/templates/admin/tournaments/list.html:53
+#: app/templates/admin/users/list.html:52
+#: app/templates/admin/venues/list.html:52
+msgid "Actions"
+msgstr "কার্যক্রম"
+
+#: app/templates/admin/locations/list.html:58
+#: app/templates/admin/pairs/list.html:25
+#: app/templates/admin/players/list.html:34
+#: app/templates/admin/players/list.html:75
+#: app/templates/admin/sports/list.html:35
+#: app/templates/admin/sports/list.html:63
+#: app/templates/admin/teams/list.html:34
+#: app/templates/admin/teams/list.html:75
+#: app/templates/admin/teams/roster.html:69
+#: app/templates/admin/users/list.html:36
+#: app/templates/admin/users/list.html:80
+#: app/templates/admin/venues/list.html:80
+msgid "Inactive"
+msgstr "নিষ্ক্রিয়"
+
+#: app/templates/admin/locations/list.html:63
+#: app/templates/admin/matches/list.html:82
+#: app/templates/admin/pairs/list.html:56
+#: app/templates/admin/players/list.html:80
+#: app/templates/admin/rulesets/list.html:37
+#: app/templates/admin/sports/list.html:66
+#: app/templates/admin/teams/list.html:80
+#: app/templates/admin/teams/roster.html:74
+#: app/templates/admin/tournaments/detail.html:17
+#: app/templates/admin/tournaments/detail.html:169
+#: app/templates/admin/tournaments/list.html:80
+#: app/templates/admin/users/list.html:86
+#: app/templates/admin/venues/list.html:85
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+#: app/templates/admin/locations/list.html:66
+msgid "Change this location’s status?"
+msgstr "এই লোকেশনের অবস্থা পরিবর্তন করবেন?"
+
+#: app/templates/admin/locations/list.html:69
+#: app/templates/admin/players/list.html:86
+#: app/templates/admin/teams/list.html:87
+#: app/templates/admin/venues/list.html:91
+msgid "Archive"
+msgstr "আর্কাইভ করুন"
+
+#: app/templates/admin/locations/list.html:69
+#: app/templates/admin/pairs/list.html:62
+#: app/templates/admin/players/list.html:86
+#: app/templates/admin/teams/list.html:87
+#: app/templates/admin/users/list.html:93
+#: app/templates/admin/venues/list.html:91
+msgid "Activate"
+msgstr "সক্রিয় করুন"
+
+#: app/templates/admin/locations/list.html:82
+msgid "No locations yet."
+msgstr "এখনো কোনো লোকেশন নেই।"
+
+#: app/templates/admin/locations/list.html:83
+msgid "Add a division first, then build the hierarchy beneath it."
+msgstr "প্রথমে একটি বিভাগ যোগ করুন, তারপর এর নিচে শ্রেণিবিন্যাস তৈরি করুন।"
+
+#: app/templates/admin/matches/form.html:4
+#: app/templates/admin/matches/form.html:10
+msgid "Edit match"
+msgstr "ম্যাচ সম্পাদনা"
+
+#: app/templates/admin/matches/form.html:9
+#: app/templates/scorer/badminton.html:19
+#: app/templates/scorer/badminton_setup.html:9
+#: app/templates/scorer/cricket.html:19
+#: app/templates/scorer/cricket_innings_setup.html:9
+#: app/templates/scorer/cricket_setup.html:9
+#: app/templates/scorer/football.html:17 app/templates/scorer/lineups.html:9
+msgid "Match"
+msgstr "ম্যাচ"
+
+#: app/templates/admin/matches/form.html:15
+msgid "Score match"
+msgstr "ম্যাচ স্কোর করুন"
+
+#: app/templates/admin/matches/form.html:18
+#: app/templates/admin/tournaments/entry_form.html:13
+#: app/templates/admin/tournaments/fixture_form.html:13
+msgid "Back to tournament"
+msgstr "টুর্নামেন্টে ফিরে যান"
+
+#: app/templates/admin/matches/form.html:20
+msgid "Back to fixtures"
+msgstr "ম্যাচসূচিতে ফিরে যান"
+
+#: app/templates/admin/matches/form.html:45
+msgid "Side labels are used when a knockout slot is still unknown."
+msgstr "নকআউট স্লট অনিশ্চিত থাকলে সাইড লেবেল ব্যবহার করা হয়।"
+
+#: app/templates/admin/matches/form.html:47
+msgid "Save match"
+msgstr "ম্যাচ সংরক্ষণ করুন"
+
+#: app/templates/admin/matches/list.html:8
+msgid "Match operations"
+msgstr "ম্যাচ পরিচালনা"
+
+#: app/templates/admin/matches/list.html:9
+msgid "Fixtures and matches"
+msgstr "ম্যাচসূচি ও ম্যাচ"
+
+#: app/templates/admin/matches/list.html:10
+msgid "Schedules, venues, scorers, and match status across tournaments."
+msgstr "টুর্নামেন্টজুড়ে সময়সূচি, ভেন্যু, স্কোরার ও ম্যাচের অবস্থা।"
+
+#: app/templates/admin/matches/list.html:18
+msgid "Match or round"
+msgstr "ম্যাচ বা রাউন্ড"
+
+#: app/templates/admin/matches/list.html:21
+#: app/templates/admin/matches/list.html:57
+#: app/templates/admin/tournaments/list.html:47
+msgid "Tournament"
+msgstr "টুর্নামেন্ট"
+
+#: app/templates/admin/matches/list.html:23
+msgid "All tournaments"
+msgstr "সব টুর্নামেন্ট"
+
+#: app/templates/admin/matches/list.html:30
+#: app/templates/admin/players/list.html:21
+#: app/templates/admin/players/list.html:47
+#: app/templates/admin/rulesets/list.html:23
+#: app/templates/admin/teams/list.html:21
+#: app/templates/admin/teams/list.html:47
+#: app/templates/admin/tournaments/list.html:21
+#: app/templates/admin/venues/list.html:21
+msgid "Sport"
+msgstr "খেলা"
+
+#: app/templates/admin/matches/list.html:32
+#: app/templates/admin/players/list.html:23
+#: app/templates/admin/teams/list.html:23
+#: app/templates/admin/tournaments/list.html:23
+#: app/templates/admin/venues/list.html:23
+msgid "All sports"
+msgstr "সব খেলা"
+
+#: app/templates/admin/matches/list.html:41
+#: app/templates/admin/pairs/list.html:23
+#: app/templates/admin/tournaments/list.html:32
+msgid "All statuses"
+msgstr "সব অবস্থা"
+
+#: app/templates/admin/matches/list.html:56
+#: app/templates/admin/tournaments/detail.html:151
+msgid "Kick-off"
+msgstr "শুরুর সময়"
+
+#: app/templates/admin/matches/list.html:58
+msgid "Sides"
+msgstr "পক্ষ"
+
+#: app/templates/admin/matches/list.html:60
+#: app/templates/admin/venues/list.html:47
+msgid "Venue"
+msgstr "ভেন্যু"
+
+#: app/templates/admin/matches/list.html:61
+#: app/templates/admin/tournaments/detail.html:156
+#: app/templates/scorer/badminton.html:3 app/templates/scorer/base.html:8
+#: app/templates/scorer/base.html:18 app/templates/scorer/cricket.html:3
+#: app/templates/scorer/football.html:3
+msgid "Scorer"
+msgstr "স্কোরার"
+
+#: app/templates/admin/matches/list.html:72
+#: app/templates/scorer/badminton.html:3 app/templates/scorer/badminton.html:20
+#: app/templates/scorer/badminton_setup.html:11
+#: app/templates/scorer/cricket.html:3 app/templates/scorer/cricket.html:20
+#: app/templates/scorer/cricket_innings_setup.html:12
+#: app/templates/scorer/cricket_setup.html:11
+#: app/templates/scorer/football.html:3 app/templates/scorer/football.html:18
+#: app/templates/scorer/lineups.html:11
+msgid "vs"
+msgstr "বনাম"
+
+#: app/templates/admin/matches/list.html:80
+msgid "Score"
+msgstr "স্কোর"
+
+#: app/templates/admin/matches/list.html:93
+#: app/templates/admin/tournaments/detail.html:176
+msgid "No fixtures yet."
+msgstr "এখনো কোনো ম্যাচসূচি নেই।"
+
+#: app/templates/admin/matches/list.html:94
+msgid "Generate fixtures from a tournament or add one manually."
+msgstr "টুর্নামেন্ট থেকে ম্যাচসূচি তৈরি করুন বা ম্যানুয়ালি একটি যোগ করুন।"
+
+#: app/templates/admin/matches/list.html:95
+msgid "Open tournaments"
+msgstr "টুর্নামেন্ট দেখুন"
+
+#: app/templates/admin/pairs/form.html:4 app/templates/admin/pairs/form.html:10
+msgid "Edit pair"
+msgstr "জোড়া সম্পাদনা"
+
+#: app/templates/admin/pairs/form.html:4 app/templates/admin/pairs/form.html:10
+#: app/templates/admin/pairs/list.html:12
+#: app/templates/admin/pairs/list.html:77
+msgid "Add pair"
+msgstr "জোড়া যোগ করুন"
+
+#: app/templates/admin/pairs/form.html:11
+msgid "Choose two different active players. Leave the name blank to generate one."
+msgstr ""
+"দুইজন ভিন্ন সক্রিয় খেলোয়াড় বেছে নিন। নাম খালি রাখলে স্বয়ংক্রিয়ভাবে "
+"তৈরি হবে।"
+
+#: app/templates/admin/pairs/form.html:13
+msgid "Back to pairs"
+msgstr "জোড়া তালিকায় ফিরে যান"
+
+#: app/templates/admin/pairs/form.html:29
+msgid "Save pair"
+msgstr "জোড়া সংরক্ষণ করুন"
+
+#: app/templates/admin/pairs/list.html:8 app/templates/public/home.html:83
+msgid "Badminton"
+msgstr "ব্যাডমিন্টন"
+
+#: app/templates/admin/pairs/list.html:10
+msgid "Reusable doubles pairs. Tournament entries are added in the next phase."
+msgstr "পুনঃব্যবহারযোগ্য ডাবলস জোড়া। টুর্নামেন্ট এন্ট্রি পরের ধাপে যোগ হবে।"
+
+#: app/templates/admin/pairs/list.html:18
+msgid "Pair name"
+msgstr "জোড়ার নাম"
+
+#: app/templates/admin/pairs/list.html:26
+msgid "Withdrawn"
+msgstr "প্রত্যাহৃত"
+
+#: app/templates/admin/pairs/list.html:38
+msgid "Pair"
+msgstr "জোড়া"
+
+#: app/templates/admin/pairs/list.html:39
+msgid "Player A"
+msgstr "খেলোয়াড় এ"
+
+#: app/templates/admin/pairs/list.html:40
+msgid "Player B"
+msgstr "খেলোয়াড় বি"
+
+#: app/templates/admin/pairs/list.html:59
+msgid "Change this pair’s status?"
+msgstr "এই জোড়ার অবস্থা পরিবর্তন করবেন?"
+
+#: app/templates/admin/pairs/list.html:62
+#: app/templates/admin/users/list.html:93
+msgid "Deactivate"
+msgstr "নিষ্ক্রিয় করুন"
+
+#: app/templates/admin/pairs/list.html:75
+msgid "No pairs yet."
+msgstr "এখনো কোনো জোড়া নেই।"
+
+#: app/templates/admin/pairs/list.html:76
+msgid "Create a doubles pair from two player profiles."
+msgstr "দুইজন খেলোয়াড়ের প্রোফাইল থেকে একটি ডাবলস জোড়া তৈরি করুন।"
+
+#: app/templates/admin/players/form.html:4
+#: app/templates/admin/players/form.html:10
+msgid "Edit player"
+msgstr "খেলোয়াড় সম্পাদনা"
+
+#: app/templates/admin/players/form.html:4
+#: app/templates/admin/players/form.html:10
+#: app/templates/admin/players/list.html:12
+#: app/templates/admin/players/list.html:101
+msgid "Add player"
+msgstr "খেলোয়াড় যোগ করুন"
+
+#: app/templates/admin/players/form.html:11
+msgid "Contact details are private and never shown on the public profile."
+msgstr "যোগাযোগের তথ্য ব্যক্তিগত এবং পাবলিক প্রোফাইলে কখনো দেখানো হয় না।"
+
+#: app/templates/admin/players/form.html:13
+msgid "Back to players"
+msgstr "খেলোয়াড় তালিকায় ফিরে যান"
+
+#: app/templates/admin/players/form.html:37
+msgid "Current photo"
+msgstr "বর্তমান ছবি"
+
+#: app/templates/admin/players/form.html:43
+msgid "Public profile"
+msgstr "পাবলিক প্রোফাইল"
+
+#: app/templates/admin/players/form.html:48
+msgid "Save player"
+msgstr "খেলোয়াড় সংরক্ষণ করুন"
+
+#: app/templates/admin/players/list.html:10
+msgid "Reusable player profiles for teams, singles, and doubles."
+msgstr "দল, একক ও দ্বৈতের জন্য পুনঃব্যবহারযোগ্য খেলোয়াড় প্রোফাইল।"
+
+#: app/templates/admin/players/list.html:18
+msgid "Name or nickname"
+msgstr "নাম বা ডাকনাম"
+
+#: app/templates/admin/players/list.html:32
+#: app/templates/admin/teams/list.html:32
+#: app/templates/admin/users/list.html:34
+msgid "All"
+msgstr "সব"
+
+#: app/templates/admin/players/list.html:46
+#: app/templates/admin/teams/roster.html:47
+#: app/templates/scorer/football.html:160
+msgid "Player"
+msgstr "খেলোয়াড়"
+
+#: app/templates/admin/players/list.html:49
+msgid "Public"
+msgstr "পাবলিক"
+
+#: app/templates/admin/players/list.html:70
+msgid "Yes"
+msgstr "হ্যাঁ"
+
+#: app/templates/admin/players/list.html:70
+msgid "No"
+msgstr "না"
+
+#: app/templates/admin/players/list.html:83
+msgid "Change this player’s status?"
+msgstr "এই খেলোয়াড়ের অবস্থা পরিবর্তন করবেন?"
+
+#: app/templates/admin/players/list.html:99
+msgid "No players yet."
+msgstr "এখনো কোনো খেলোয়াড় নেই।"
+
+#: app/templates/admin/players/list.html:100
+msgid "Add a player profile once, then reuse it across teams and competitions."
+msgstr ""
+"একবার খেলোয়াড় প্রোফাইল যোগ করুন, তারপর দল ও প্রতিযোগিতায় পুনঃব্যবহার "
+"করুন।"
+
+#: app/templates/admin/rulesets/form.html:4
+#: app/templates/admin/rulesets/form.html:10
+msgid "Edit ruleset"
+msgstr "রুলসেট সম্পাদনা"
+
+#: app/templates/admin/rulesets/form.html:4
+#: app/templates/admin/rulesets/form.html:10
+#: app/templates/admin/rulesets/list.html:13
+#: app/templates/admin/rulesets/list.html:47
+msgid "Add ruleset"
+msgstr "রুলসেট যোগ করুন"
+
+#: app/templates/admin/rulesets/form.html:9
+#: app/templates/admin/rulesets/list.html:3
+#: app/templates/admin/rulesets/list.html:9
+#: app/templates/admin/sports/list.html:13
+msgid "Rulesets"
+msgstr "রুলসেট"
+
+#: app/templates/admin/rulesets/form.html:11
+msgid "The JSON is validated against the selected sport’s scoring schema."
+msgstr "নির্বাচিত খেলার স্কোরিং স্কিমা অনুযায়ী JSON যাচাই করা হয়।"
+
+#: app/templates/admin/rulesets/form.html:13
+msgid "Back to rulesets"
+msgstr "রুলসেট তালিকায় ফিরে যান"
+
+#: app/templates/admin/rulesets/form.html:27
+msgid "Default ruleset for this sport"
+msgstr "এই খেলার ডিফল্ট রুলসেট"
+
+#: app/templates/admin/rulesets/form.html:29
+msgid "Save ruleset"
+msgstr "রুলসেট সংরক্ষণ করুন"
+
+#: app/templates/admin/rulesets/list.html:8
+#: app/templates/admin/sports/list.html:8
+msgid "Competition setup"
+msgstr "প্রতিযোগিতা সেটআপ"
+
+#: app/templates/admin/rulesets/list.html:10
+msgid ""
+"Versioned rules are validated, selected by tournaments, and snapshotted "
+"onto matches."
+msgstr ""
+"সংস্করণযুক্ত রুলস যাচাই করা হয়, টুর্নামেন্ট দ্বারা নির্বাচিত হয় এবং "
+"ম্যাচে স্ন্যাপশট হিসেবে সংরক্ষিত হয়।"
+
+#: app/templates/admin/rulesets/list.html:14
+#: app/templates/admin/sports/category_form.html:13
+#: app/templates/admin/sports/form.html:13
+msgid "Back to sports"
+msgstr "খেলা তালিকায় ফিরে যান"
+
+#: app/templates/admin/rulesets/list.html:26
+#: app/templates/admin/rulesets/list.html:36
+msgid "Default"
+msgstr "ডিফল্ট"
+
+#: app/templates/admin/rulesets/list.html:45
+msgid "No rulesets yet."
+msgstr "এখনো কোনো রুলসেট নেই।"
+
+#: app/templates/admin/rulesets/list.html:46
+msgid "Run flask seed-sports to create the default rulesets, or add one manually."
+msgstr ""
+"ডিফল্ট রুলসেট তৈরি করতে flask seed-sports চালান, অথবা ম্যানুয়ালি একটি "
+"যোগ করুন।"
+
+#: app/templates/admin/sports/category_form.html:4
+#: app/templates/admin/sports/category_form.html:10
+msgid "Edit category"
+msgstr "ক্যাটাগরি সম্পাদনা"
+
+#: app/templates/admin/sports/category_form.html:4
+#: app/templates/admin/sports/category_form.html:10
+#: app/templates/admin/sports/list.html:18
+msgid "Add category"
+msgstr "ক্যাটাগরি যোগ করুন"
+
+#: app/templates/admin/sports/category_form.html:11
+msgid "Categories define the participant type and default players per side."
+msgstr "ক্যাটাগরি অংশগ্রহণকারীর ধরন ও প্রতি পক্ষে ডিফল্ট খেলোয়াড় নির্ধারণ করে।"
+
+#: app/templates/admin/sports/category_form.html:31
+msgid "Save category"
+msgstr "ক্যাটাগরি সংরক্ষণ করুন"
+
+#: app/templates/admin/sports/form.html:4
+#: app/templates/admin/sports/form.html:10
+#: app/templates/admin/sports/list.html:37
+msgid "Edit sport"
+msgstr "খেলা সম্পাদনা"
+
+#: app/templates/admin/sports/form.html:11
+msgid "Sport codes are fixed because each one maps to a scoring engine."
+msgstr "খেলার কোড নির্দিষ্ট, কারণ প্রতিটি একটি স্কোরিং ইঞ্জিনের সাথে যুক্ত।"
+
+#: app/templates/admin/sports/form.html:27
+msgid "Save sport"
+msgstr "খেলা সংরক্ষণ করুন"
+
+#: app/templates/admin/sports/list.html:9
+msgid "Sports and categories"
+msgstr "খেলা ও ক্যাটাগরি"
+
+#: app/templates/admin/sports/list.html:10
+msgid ""
+"The three scoring engines are football, cricket, and badminton. "
+"Categories are configurable."
+msgstr ""
+"তিনটি স্কোরিং ইঞ্জিন হলো ফুটবল, ক্রিকেট ও ব্যাডমিন্টন। ক্যাটাগরি "
+"কনফিগারযোগ্য।"
+
+#: app/templates/admin/sports/list.html:16
+#: app/templates/admin/sports/list.html:84
+msgid "Seed defaults"
+msgstr "ডিফল্ট সিড করুন"
+
+#: app/templates/admin/sports/list.html:46
+msgid "Category"
+msgstr "ক্যাটাগরি"
+
+#: app/templates/admin/sports/list.html:47
+msgid "Participant"
+msgstr "অংশগ্রহণকারী"
+
+#: app/templates/admin/sports/list.html:48
+msgid "Players per side"
+msgstr "প্রতি পক্ষে খেলোয়াড়"
+
+#: app/templates/admin/sports/list.html:73
+msgid "No categories yet for this sport."
+msgstr "এই খেলার জন্য এখনো কোনো ক্যাটাগরি নেই।"
+
+#: app/templates/admin/sports/list.html:80
+msgid "No sports configured."
+msgstr "কোনো খেলা কনফিগার করা নেই।"
+
+#: app/templates/admin/sports/list.html:81
+msgid "Seed the default football, cricket, and badminton categories to begin."
+msgstr "শুরু করতে ডিফল্ট ফুটবল, ক্রিকেট ও ব্যাডমিন্টন ক্যাটাগরি সিড করুন।"
+
+#: app/templates/admin/teams/form.html:4 app/templates/admin/teams/form.html:10
+#: app/templates/admin/teams/roster.html:14
+msgid "Edit team"
+msgstr "দল সম্পাদনা"
+
+#: app/templates/admin/teams/form.html:4 app/templates/admin/teams/form.html:10
+#: app/templates/admin/teams/list.html:12
+#: app/templates/admin/teams/list.html:102
+msgid "Add team"
+msgstr "দল যোগ করুন"
+
+#: app/templates/admin/teams/form.html:11
+msgid "Contact details stay private. The roster is managed separately."
+msgstr "যোগাযোগের তথ্য ব্যক্তিগত থাকে। দলের সদস্য তালিকা আলাদাভাবে পরিচালিত হয়।"
+
+#: app/templates/admin/teams/form.html:15
+msgid "Manage roster"
+msgstr "সদস্য তালিকা পরিচালনা করুন"
+
+#: app/templates/admin/teams/form.html:17
+#: app/templates/admin/teams/roster.html:15
+msgid "Back to teams"
+msgstr "দল তালিকায় ফিরে যান"
+
+#: app/templates/admin/teams/form.html:43
+msgid "Current logo"
+msgstr "বর্তমান লোগো"
+
+#: app/templates/admin/teams/form.html:51
+msgid "Save team"
+msgstr "দল সংরক্ষণ করুন"
+
+#: app/templates/admin/teams/list.html:10
+msgid "Team profiles, colors, managers, and rosters."
+msgstr "দলের প্রোফাইল, রং, ম্যানেজার ও সদস্য তালিকা।"
+
+#: app/templates/admin/teams/list.html:18
+msgid "Team name or short name"
+msgstr "দলের নাম বা সংক্ষিপ্ত নাম"
+
+#: app/templates/admin/teams/list.html:46
+msgid "Team"
+msgstr "দল"
+
+#: app/templates/admin/teams/list.html:49
+msgid "Manager"
+msgstr "ম্যানেজার"
+
+#: app/templates/admin/teams/list.html:81
+#: app/templates/admin/teams/roster.html:41
+msgid "Roster"
+msgstr "সদস্য তালিকা"
+
+#: app/templates/admin/teams/list.html:84
+msgid "Change this team’s status?"
+msgstr "এই দলের অবস্থা পরিবর্তন করবেন?"
+
+#: app/templates/admin/teams/list.html:100
+msgid "No teams yet."
+msgstr "এখনো কোনো দল নেই।"
+
+#: app/templates/admin/teams/list.html:101
+msgid "Create a team, then add its players from the roster page."
+msgstr "একটি দল তৈরি করুন, তারপর সদস্য তালিকা পৃষ্ঠা থেকে খেলোয়াড় যোগ করুন।"
+
+#: app/templates/admin/teams/roster.html:4
+msgid "roster"
+msgstr "সদস্য তালিকা"
+
+#: app/templates/admin/teams/roster.html:9
+#: app/templates/admin/teams/roster_form.html:9
+msgid "Team roster"
+msgstr "দলের সদস্য তালিকা"
+
+#: app/templates/admin/teams/roster.html:11
+msgid "Add players, assign jersey numbers, and choose the captain."
+msgstr "খেলোয়াড় যোগ করুন, জার্সি নম্বর দিন এবং অধিনায়ক নির্বাচন করুন।"
+
+#: app/templates/admin/teams/roster.html:20
+msgid "Add a player"
+msgstr "খেলোয়াড় যোগ করুন"
+
+#: app/templates/admin/teams/roster.html:30
+#: app/templates/admin/teams/roster.html:62
+#: app/templates/admin/teams/roster_form.html:27
+msgid "Captain"
+msgstr "অধিনায়ক"
+
+#: app/templates/admin/teams/roster.html:31
+#: app/templates/admin/teams/roster.html:63
+#: app/templates/admin/teams/roster_form.html:28
+msgid "Vice-captain"
+msgstr "সহ-অধিনায়ক"
+
+#: app/templates/admin/teams/roster.html:34
+msgid "Add to roster"
+msgstr "সদস্য তালিকায় যোগ করুন"
+
+#: app/templates/admin/teams/roster.html:48
+msgid "Jersey"
+msgstr "জার্সি"
+
+#: app/templates/admin/teams/roster.html:49
+msgid "Position"
+msgstr "পজিশন"
+
+#: app/templates/admin/teams/roster.html:50
+#: app/templates/admin/tournaments/detail.html:239
+#: app/templates/admin/users/list.html:21
+msgid "Role"
+msgstr "ভূমিকা"
+
+#: app/templates/admin/teams/roster.html:78
+msgid "Remove this player from the roster?"
+msgstr "এই খেলোয়াড়কে সদস্য তালিকা থেকে সরাবেন?"
+
+#: app/templates/admin/teams/roster.html:80
+#: app/templates/admin/tournaments/detail.html:249
+msgid "Remove"
+msgstr "সরান"
+
+#: app/templates/admin/teams/roster.html:91
+msgid "No players on the roster yet."
+msgstr "সদস্য তালিকায় এখনো কোনো খেলোয়াড় নেই।"
+
+#: app/templates/admin/teams/roster_form.html:4
+msgid "Edit roster member"
+msgstr "সদস্য সম্পাদনা"
+
+#: app/templates/admin/teams/roster_form.html:13
+msgid "Back to roster"
+msgstr "সদস্য তালিকায় ফিরে যান"
+
+#: app/templates/admin/teams/roster_form.html:32
+msgid "Save roster member"
+msgstr "সদস্য সংরক্ষণ করুন"
+
+#: app/templates/admin/tournaments/detail.html:18
+#: app/templates/admin/tournaments/detail.html:82
+#: app/templates/admin/tournaments/entry_form.html:4
+#: app/templates/admin/tournaments/entry_form.html:10
+#: app/templates/admin/tournaments/entry_form.html:29
+msgid "Add entry"
+msgstr "এন্ট্রি যোগ করুন"
+
+#: app/templates/admin/tournaments/detail.html:19
+#: app/templates/admin/tournaments/detail.html:144
+#: app/templates/admin/tournaments/fixture_form.html:4
+#: app/templates/admin/tournaments/fixture_form.html:10
+msgid "Add fixture"
+msgstr "ম্যাচসূচি যোগ করুন"
+
+#: app/templates/admin/tournaments/detail.html:29
+#: app/templates/admin/tournaments/list.html:51
+msgid "Format"
+msgstr "ফরম্যাট"
+
+#: app/templates/admin/tournaments/detail.html:33
+#: app/templates/admin/tournaments/detail.html:81
+msgid "Entries"
+msgstr "এন্ট্রি"
+
+#: app/templates/admin/tournaments/detail.html:44
+msgid "Tournament details"
+msgstr "টুর্নামেন্টের বিবরণ"
+
+#: app/templates/admin/tournaments/detail.html:47
+msgid "Organizer"
+msgstr "আয়োজক"
+
+#: app/templates/admin/tournaments/detail.html:48
+msgid "Ruleset"
+msgstr "রুলসেট"
+
+#: app/templates/admin/tournaments/detail.html:49
+msgid "Registration deadline"
+msgstr "নিবন্ধনের শেষ তারিখ"
+
+#: app/templates/admin/tournaments/detail.html:51
+msgid "Entry fee"
+msgstr "এন্ট্রি ফি"
+
+#: app/templates/admin/tournaments/detail.html:52
+msgid "Prize"
+msgstr "পুরস্কার"
+
+#: app/templates/admin/tournaments/detail.html:53
+msgid "Maximum entries"
+msgstr "সর্বোচ্চ এন্ট্রি"
+
+#: app/templates/admin/tournaments/detail.html:65
+msgid "Change status"
+msgstr "অবস্থা পরিবর্তন করুন"
+
+#: app/templates/admin/tournaments/detail.html:70
+msgid "Generate fixtures from the approved entries?"
+msgstr "অনুমোদিত এন্ট্রি থেকে ম্যাচসূচি তৈরি করবেন?"
+
+#: app/templates/admin/tournaments/detail.html:72
+msgid "Generate fixtures"
+msgstr "ম্যাচসূচি তৈরি করুন"
+
+#: app/templates/admin/tournaments/detail.html:74
+msgid "Fixtures are generated once. Edit individual fixtures afterwards."
+msgstr "ম্যাচসূচি একবার তৈরি হয়। পরে আলাদা ম্যাচ সম্পাদনা করুন।"
+
+#: app/templates/admin/tournaments/detail.html:89
+#: app/templates/admin/tournaments/detail.html:188
+msgid "Entry"
+msgstr "এন্ট্রি"
+
+#: app/templates/admin/tournaments/detail.html:91
+msgid "Seed"
+msgstr "সিড"
+
+#: app/templates/admin/tournaments/detail.html:113
+msgid "Approve"
+msgstr "অনুমোদন করুন"
+
+#: app/templates/admin/tournaments/detail.html:120
+msgid "Reject"
+msgstr "প্রত্যাখ্যান করুন"
+
+#: app/templates/admin/tournaments/detail.html:124
+msgid "Withdraw this entry?"
+msgstr "এই এন্ট্রি প্রত্যাহার করবেন?"
+
+#: app/templates/admin/tournaments/detail.html:126
+msgid "Withdraw"
+msgstr "প্রত্যাহার করুন"
+
+#: app/templates/admin/tournaments/detail.html:137
+msgid "No entries yet."
+msgstr "এখনো কোনো এন্ট্রি নেই।"
+
+#: app/templates/admin/tournaments/detail.html:152
+msgid "Round / group"
+msgstr "রাউন্ড / গ্রুপ"
+
+#: app/templates/admin/tournaments/detail.html:153
+msgid "Side A"
+msgstr "পক্ষ এ"
+
+#: app/templates/admin/tournaments/detail.html:154
+msgid "Side B"
+msgstr "পক্ষ বি"
+
+#: app/templates/admin/tournaments/detail.html:182
+msgid "Standings"
+msgstr "পয়েন্ট তালিকা"
+
+#: app/templates/admin/tournaments/detail.html:189
+msgid "Group"
+msgstr "গ্রুপ"
+
+#: app/templates/admin/tournaments/detail.html:195
+msgid "Win rate"
+msgstr "জয়ের হার"
+
+#: app/templates/admin/tournaments/detail.html:227
+msgid "Staff"
+msgstr "স্টাফ"
+
+#: app/templates/admin/tournaments/detail.html:233
+msgid "Assign staff"
+msgstr "স্টাফ নিয়োগ করুন"
+
+#: app/templates/admin/tournaments/detail.html:239
+#: app/templates/admin/users/list.html:48
+msgid "User"
+msgstr "ব্যবহারকারী"
+
+#: app/templates/admin/tournaments/detail.html:247
+msgid "Remove this staff member?"
+msgstr "এই স্টাফ সদস্যকে সরাবেন?"
+
+#: app/templates/admin/tournaments/detail.html:252
+msgid "Owner"
+msgstr "মালিক"
+
+#: app/templates/admin/tournaments/entry_form.html:11
+msgid "Participant type"
+msgstr "অংশগ্রহণকারীর ধরন"
+
+#: app/templates/admin/tournaments/fixture_form.html:11
+msgid ""
+"Choose two approved entries. Use the tournament page to resolve TBD "
+"knockout slots."
+msgstr ""
+"দুটি অনুমোদিত এন্ট্রি বেছে নিন। নকআউটে অনিশ্চিত স্লট সমাধান করতে "
+"টুর্নামেন্ট পৃষ্ঠা ব্যবহার করুন।"
+
+#: app/templates/admin/tournaments/fixture_form.html:34
+msgid "Create fixture"
+msgstr "ম্যাচসূচি তৈরি করুন"
+
+#: app/templates/admin/tournaments/form.html:4
+#: app/templates/admin/tournaments/form.html:10
+msgid "Edit tournament"
+msgstr "টুর্নামেন্ট সম্পাদনা"
+
+#: app/templates/admin/tournaments/form.html:4
+#: app/templates/admin/tournaments/form.html:10
+#: app/templates/admin/tournaments/list.html:12
+#: app/templates/admin/tournaments/list.html:93
+msgid "Add tournament"
+msgstr "টুর্নামেন্ট যোগ করুন"
+
+#: app/templates/admin/tournaments/form.html:11
+msgid "The category and ruleset must belong to the selected sport."
+msgstr "ক্যাটাগরি ও রুলসেট নির্বাচিত খেলার অন্তর্গত হতে হবে।"
+
+#: app/templates/admin/tournaments/form.html:14
+msgid "Manage rulesets"
+msgstr "রুলসেট পরিচালনা করুন"
+
+#: app/templates/admin/tournaments/form.html:15
+msgid "Back to tournaments"
+msgstr "টুর্নামেন্ট তালিকায় ফিরে যান"
+
+#: app/templates/admin/tournaments/form.html:23
+msgid "Create a location before adding a tournament."
+msgstr "টুর্নামেন্ট যোগ করার আগে একটি লোকেশন তৈরি করুন।"
+
+#: app/templates/admin/tournaments/form.html:50
+msgid "Current image"
+msgstr "বর্তমান ছবি"
+
+#: app/templates/admin/tournaments/form.html:57
+msgid "Save tournament"
+msgstr "টুর্নামেন্ট সংরক্ষণ করুন"
+
+#: app/templates/admin/tournaments/list.html:8
+msgid "Competition"
+msgstr "প্রতিযোগিতা"
+
+#: app/templates/admin/tournaments/list.html:10
+msgid "Create competitions, register entries, and generate fixtures."
+msgstr "প্রতিযোগিতা তৈরি করুন, এন্ট্রি নিবন্ধন করুন এবং ম্যাচসূচি তৈরি করুন।"
+
+#: app/templates/admin/tournaments/list.html:18
+msgid "Tournament name"
+msgstr "টুর্নামেন্টের নাম"
+
+#: app/templates/admin/tournaments/list.html:48
+msgid "Sport / category"
+msgstr "খেলা / ক্যাটাগরি"
+
+#: app/templates/admin/tournaments/list.html:49
+msgid "Dates"
+msgstr "তারিখ"
+
+#: app/templates/admin/tournaments/list.html:50
+#: app/templates/admin/venues/list.html:30
+#: app/templates/admin/venues/list.html:49
+msgid "Location"
+msgstr "অবস্থান"
+
+#: app/templates/admin/tournaments/list.html:61
+msgid "to"
+msgstr "থেকে"
+
+#: app/templates/admin/tournaments/list.html:79
+msgid "View"
+msgstr "দেখুন"
+
+#: app/templates/admin/tournaments/list.html:91
+msgid "No tournaments yet."
+msgstr "এখনো কোনো টুর্নামেন্ট নেই।"
+
+#: app/templates/admin/tournaments/list.html:92
+msgid "Create a competition, add entries, then generate the fixtures."
+msgstr "একটি প্রতিযোগিতা তৈরি করুন, এন্ট্রি যোগ করুন, তারপর ম্যাচসূচি তৈরি করুন।"
+
+#: app/templates/admin/users/form.html:3 app/templates/admin/users/form.html:9
+msgid "Edit user"
+msgstr "ব্যবহারকারী সম্পাদনা"
+
+#: app/templates/admin/users/form.html:10
+msgid "Assign a role and keep contact details private."
+msgstr "ভূমিকা নির্ধারণ করুন এবং যোগাযোগের তথ্য ব্যক্তিগত রাখুন।"
+
+#: app/templates/admin/users/form.html:12
+msgid "Back to users"
+msgstr "ব্যবহারকারী তালিকায় ফিরে যান"
+
+#: app/templates/admin/users/form.html:61
+#: app/templates/admin/users/list.html:67
+msgid "Super admin"
+msgstr "সুপার অ্যাডমিন"
+
+#: app/templates/admin/users/form.html:70
+msgid "Leave blank to keep the current password."
+msgstr "বর্তমান পাসওয়ার্ড রাখতে খালি রাখুন।"
+
+#: app/templates/admin/users/form.html:70
+msgid "At least 8 characters."
+msgstr "কমপক্ষে ৮টি অক্ষর।"
+
+#: app/templates/admin/users/form.html:82
+msgid "Save user"
+msgstr "ব্যবহারকারী সংরক্ষণ করুন"
+
+#: app/templates/admin/users/list.html:10
+msgid "Manage staff accounts and their roles."
+msgstr "স্টাফ অ্যাকাউন্ট ও তাদের ভূমিকা পরিচালনা করুন।"
+
+#: app/templates/admin/users/list.html:18
+msgid "Name, username, or email"
+msgstr "নাম, ব্যবহারকারীর নাম বা ইমেইল"
+
+#: app/templates/admin/users/list.html:23
+msgid "All roles"
+msgstr "সব ভূমিকা"
+
+#: app/templates/admin/users/list.html:49
+msgid "Roles"
+msgstr "ভূমিকা"
+
+#: app/templates/admin/users/list.html:51
+msgid "Last sign-in"
+msgstr "সর্বশেষ সাইন ইন"
+
+#: app/templates/admin/users/list.html:83
+msgid "Never"
+msgstr "কখনো নয়"
+
+#: app/templates/admin/users/list.html:90
+msgid "Change this user’s access?"
+msgstr "এই ব্যবহারকারীর অ্যাক্সেস পরিবর্তন করবেন?"
+
+#: app/templates/admin/users/list.html:107
+msgid "No users match these filters."
+msgstr "এই ফিল্টারে কোনো ব্যবহারকারী নেই।"
+
+#: app/templates/admin/users/list.html:108
+msgid "Try a different search or clear the filters."
+msgstr "অন্য কিছু খুঁজুন বা ফিল্টার মুছে ফেলুন।"
+
+#: app/templates/admin/venues/form.html:4
+#: app/templates/admin/venues/form.html:10
+msgid "Edit venue"
+msgstr "ভেন্যু সম্পাদনা"
+
+#: app/templates/admin/venues/form.html:4
+#: app/templates/admin/venues/form.html:10
+#: app/templates/admin/venues/list.html:12
+#: app/templates/admin/venues/list.html:106
+msgid "Add venue"
+msgstr "ভেন্যু যোগ করুন"
+
+#: app/templates/admin/venues/form.html:11
+msgid "A venue may host more than one sport."
+msgstr "একটি ভেন্যু একাধিক খেলা আয়োজন করতে পারে।"
+
+#: app/templates/admin/venues/form.html:13
+msgid "Back to venues"
+msgstr "ভেন্যু তালিকায় ফিরে যান"
+
+#: app/templates/admin/venues/form.html:43
+msgid "Current photograph"
+msgstr "বর্তমান ছবি"
+
+#: app/templates/admin/venues/form.html:51
+msgid "Save venue"
+msgstr "ভেন্যু সংরক্ষণ করুন"
+
+#: app/templates/admin/venues/list.html:10
+msgid "Fields, grounds, courts, and halls that host local matches."
+msgstr "স্থানীয় ম্যাচ আয়োজনকারী মাঠ, গ্রাউন্ড, কোর্ট ও হল।"
+
+#: app/templates/admin/venues/list.html:18
+msgid "Venue or address"
+msgstr "ভেন্যু বা ঠিকানা"
+
+#: app/templates/admin/venues/list.html:32
+msgid "All locations"
+msgstr "সব অবস্থান"
+
+#: app/templates/admin/venues/list.html:88
+msgid "Change this venue’s status?"
+msgstr "এই ভেন্যুর অবস্থা পরিবর্তন করবেন?"
+
+#: app/templates/admin/venues/list.html:104
+msgid "No venues yet."
+msgstr "এখনো কোনো ভেন্যু নেই।"
+
+#: app/templates/admin/venues/list.html:105
+msgid "Add a field or court and connect it to a location."
+msgstr "একটি মাঠ বা কোর্ট যোগ করুন এবং অবস্থানের সাথে সংযুক্ত করুন।"
+
+#: app/templates/authentication/login.html:3
+#: app/templates/authentication/login.html:10
+#: app/templates/authentication/login.html:36
+msgid "Sign in"
+msgstr "সাইন ইন"
+
+#: app/templates/authentication/login.html:9
+msgid "Staff access"
+msgstr "স্টাফ অ্যাক্সেস"
+
+#: app/templates/authentication/login.html:11
+msgid "Manage tournaments, teams, and live matches."
+msgstr "টুর্নামেন্ট, দল ও লাইভ ম্যাচ পরিচালনা করুন।"
+
+#: app/templates/authentication/login.html:17
+msgid "Username or email"
+msgstr "ব্যবহারকারীর নাম বা ইমেইল"
+
+#: app/templates/authentication/login.html:25
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+#: app/templates/authentication/login.html:33
+msgid "Remember me"
+msgstr "আমাকে মনে রাখুন"
+
+#: app/templates/authentication/login.html:40 app/templates/errors/400.html:11
+#: app/templates/errors/403.html:11 app/templates/errors/404.html:11
+#: app/templates/errors/500.html:11
+msgid "Back to home"
+msgstr "হোমে ফিরে যান"
+
+#: app/templates/errors/400.html:3 app/templates/errors/400.html:9
+msgid "Bad request"
+msgstr "ভুল অনুরোধ"
+
+#: app/templates/errors/400.html:10
+msgid "The request could not be processed."
+msgstr "অনুরোধটি প্রক্রিয়া করা যায়নি।"
+
+#: app/templates/errors/403.html:3 app/templates/errors/403.html:9
+msgid "Forbidden"
+msgstr "প্রবেশ নিষিদ্ধ"
+
+#: app/templates/errors/403.html:10
+msgid "You do not have permission to view this page."
+msgstr "এই পৃষ্ঠাটি দেখার অনুমতি আপনার নেই।"
+
+#: app/templates/errors/404.html:3 app/templates/errors/404.html:9
+msgid "Page not found"
+msgstr "পৃষ্ঠা পাওয়া যায়নি"
+
+#: app/templates/errors/404.html:10
+msgid "The page you are looking for does not exist."
+msgstr "আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি নেই।"
+
+#: app/templates/errors/500.html:3 app/templates/errors/500.html:9
+msgid "Something went wrong"
+msgstr "কিছু একটা সমস্যা হয়েছে"
+
+#: app/templates/errors/500.html:10
+msgid "Please try again."
+msgstr "আবার চেষ্টা করুন।"
+
+#: app/templates/public/home.html:3 app/templates/public/home.html:10
+msgid "Local Sports. Live Everywhere."
+msgstr "স্থানীয় খেলা। সবখানে লাইভ।"
+
+#: app/templates/public/home.html:4 app/templates/public/home.html:11
+msgid ""
+"Follow football, cricket and badminton matches happening in your "
+"community."
+msgstr "আপনার এলাকায় হওয়া ফুটবল, ক্রিকেট ও ব্যাডমিন্টন ম্যাচ লাইভ দেখুন।"
+
+#: app/templates/public/home.html:9
+msgid "Community sports, live"
+msgstr "কমিউনিটি খেলা, লাইভ"
+
+#: app/templates/public/home.html:12
+msgid "See live matches"
+msgstr "লাইভ ম্যাচ দেখুন"
+
+#: app/templates/public/home.html:20
+msgid "Match centre"
+msgstr "ম্যাচ সেন্টার"
+
+#: app/templates/public/home.html:23
+msgid "Updates automatically"
+msgstr "স্বয়ংক্রিয়ভাবে হালনাগাদ হয়"
+
+#: app/templates/public/home.html:34
+msgid "No matches are live right now."
+msgstr "এই মুহূর্তে কোনো ম্যাচ লাইভ নেই।"
+
+#: app/templates/public/home.html:35
+msgid "Once a scorer starts a match, the score will appear here."
+msgstr "স্কোরার ম্যাচ শুরু করলে স্কোর এখানে দেখা যাবে।"
+
+#: app/templates/public/home.html:44
+msgid "Three sports, one platform"
+msgstr "তিনটি খেলা, একটি প্ল্যাটফর্ম"
+
+#: app/templates/public/home.html:45
+msgid "Built for the field, not the office."
+msgstr "মাঠের জন্য তৈরি, অফিসের জন্য নয়।"
+
+#: app/templates/public/home.html:48
+msgid ""
+"GramScore helps local organizers run tournaments and lets anyone follow "
+"the score."
+msgstr ""
+"GramScore স্থানীয় আয়োজকদের টুর্নামেন্ট পরিচালনায় সাহায্য করে এবং "
+"সবাইকে স্কোর লাইভ দেখার সুযোগ দেয়।"
+
+#: app/templates/public/home.html:59
+msgid "Football"
+msgstr "ফুটবল"
+
+#: app/templates/public/home.html:60
+msgid "Goals, cards, lineups, and a match clock built for local formats."
+msgstr "গোল, কার্ড, লাইনআপ এবং স্থানীয় ফরম্যাটের জন্য তৈরি ম্যাচ ঘড়ি।"
+
+#: app/templates/public/home.html:71
+msgid "Cricket"
+msgstr "ক্রিকেট"
+
+#: app/templates/public/home.html:72
+msgid "Ball-by-ball scoring with extras, wickets, and full scorecards."
+msgstr "এক্সট্রা, উইকেট ও পূর্ণ স্কোরকার্ডসহ বল-বল স্কোরিং।"
+
+#: app/templates/public/home.html:84
+msgid "Singles and doubles with 21-point, 15-point, and custom rules."
+msgstr "২১ পয়েন্ট, ১৫ পয়েন্ট ও কাস্টম নিয়মে সিঙ্গেলস ও ডাবলস।"
+
+#: app/templates/scorer/badminton.html:24 app/templates/scorer/cricket.html:24
+#: app/templates/scorer/football.html:22
+msgid "Not synced yet"
+msgstr "এখনো সিঙ্ক হয়নি"
+
+#: app/templates/scorer/badminton.html:26
+#: app/templates/scorer/badminton.html:59 app/templates/scorer/cricket.html:26
+#: app/templates/scorer/cricket.html:46 app/templates/scorer/football.html:37
+msgid "Scoreboard"
+msgstr "স্কোরবোর্ড"
+
+#: app/templates/scorer/badminton.html:29 app/templates/scorer/cricket.html:29
+msgid "Match setup"
+msgstr "ম্যাচ সেটআপ"
+
+#: app/templates/scorer/badminton.html:36
+msgid "Choose the first server and receiver before scoring."
+msgstr "স্কোরিং শুরুর আগে প্রথম সার্ভার ও রিসিভার নির্বাচন করুন।"
+
+#: app/templates/scorer/badminton.html:37 app/templates/scorer/cricket.html:37
+msgid "Open match setup"
+msgstr "ম্যাচ সেটআপ খুলুন"
+
+#: app/templates/scorer/badminton.html:42 app/templates/scorer/cricket.html:81
+msgid "Result"
+msgstr "ফলাফল"
+
+#: app/templates/scorer/badminton.html:43 app/templates/scorer/cricket.html:82
+msgid "Match completed."
+msgstr "ম্যাচ সম্পন্ন হয়েছে।"
+
+#: app/templates/scorer/badminton.html:47
+#: app/templates/scorer/badminton.html:73
+#: app/templates/scorer/badminton.html:107
+msgid "Game"
+msgstr "গেম"
+
+#: app/templates/scorer/badminton.html:47
+msgid "complete."
+msgstr "সম্পন্ন।"
+
+#: app/templates/scorer/badminton.html:48
+msgid "Start the next game when the players are ready."
+msgstr "খেলোয়াড়রা প্রস্তুত হলে পরবর্তী গেম শুরু করুন।"
+
+#: app/templates/scorer/badminton.html:49
+msgid "Start next game"
+msgstr "পরবর্তী গেম শুরু করুন"
+
+#: app/templates/scorer/badminton.html:53
+msgid "Mid-game interval."
+msgstr "গেমের মাঝে বিরতি।"
+
+#: app/templates/scorer/badminton.html:56
+msgid "Change ends in the deciding game."
+msgstr "নির্ধারক গেমে পক্ষ পরিবর্তন করুন।"
+
+#: app/templates/scorer/badminton.html:67
+msgid "Serving"
+msgstr "সার্ভিং"
+
+#: app/templates/scorer/badminton.html:75
+msgid "Server"
+msgstr "সার্ভার"
+
+#: app/templates/scorer/badminton.html:76
+msgid "Receiver"
+msgstr "রিসিভার"
+
+#: app/templates/scorer/badminton.html:85
+msgid "Record a rally"
+msgstr "র‍্যালি রেকর্ড করুন"
+
+#: app/templates/scorer/badminton.html:97
+msgid "Undo last rally"
+msgstr "শেষ র‍্যালি আনডু করুন"
+
+#: app/templates/scorer/badminton.html:103
+msgid "Games"
+msgstr "গেম"
+
+#: app/templates/scorer/badminton.html:107
+msgid "Winner"
+msgstr "বিজয়ী"
+
+#: app/templates/scorer/badminton.html:118
+msgid "No games yet."
+msgstr "এখনো কোনো গেম নেই।"
+
+#: app/templates/scorer/badminton.html:126
+msgid "Recent rallies"
+msgstr "সাম্প্রতিক র‍্যালি"
+
+#: app/templates/scorer/badminton.html:135
+msgid "No rallies yet."
+msgstr "এখনো কোনো র‍্যালি নেই।"
+
+#: app/templates/scorer/badminton_setup.html:4
+#: app/templates/scorer/badminton_setup.html:10
+msgid "Badminton match setup"
+msgstr "ব্যাডমিন্টন ম্যাচ সেটআপ"
+
+#: app/templates/scorer/badminton_setup.html:13
+#: app/templates/scorer/cricket_innings_setup.html:16
+#: app/templates/scorer/cricket_setup.html:13
+#: app/templates/scorer/lineups.html:13
+msgid "Back to scorer"
+msgstr "স্কোরারে ফিরে যান"
+
+#: app/templates/scorer/badminton_setup.html:19
+msgid ""
+"Choose who serves first and who receives first. The first server must be "
+"on the serving side; the first receiver must be on the other side."
+msgstr ""
+"কে প্রথম সার্ভ করবে এবং কে প্রথম রিসিভ করবে তা নির্বাচন করুন। প্রথম "
+"সার্ভার সার্ভিং দলে এবং প্রথম রিসিভার অন্য দলে থাকতে হবে।"
+
+#: app/templates/scorer/badminton_setup.html:28
+#: app/templates/scorer/cricket_setup.html:59
+msgid "Start match"
+msgstr "ম্যাচ শুরু করুন"
+
+#: app/templates/scorer/base.html:21
+msgid "Online"
+msgstr "অনলাইন"
+
+#: app/templates/scorer/cricket.html:36
+msgid "Set the lineups, toss, and opening players before scoring."
+msgstr "স্কোরিং শুরুর আগে লাইনআপ, টস ও উদ্বোধনী খেলোয়াড় নির্ধারণ করুন।"
+
+#: app/templates/scorer/cricket.html:41
+msgid ""
+"The first innings is complete. Set the opening players for the second "
+"innings."
+msgstr "প্রথম ইনিংস সম্পন্ন। দ্বিতীয় ইনিংসের উদ্বোধনী খেলোয়াড় নির্ধারণ করুন।"
+
+#: app/templates/scorer/cricket.html:42
+msgid "Open second innings setup"
+msgstr "দ্বিতীয় ইনিংস সেটআপ খুলুন"
+
+#: app/templates/scorer/cricket.html:59
+#: app/templates/scorer/cricket_innings_setup.html:13
+msgid "Target"
+msgstr "লক্ষ্য"
+
+#: app/templates/scorer/cricket.html:61
+msgid "Need"
+msgstr "প্রয়োজন"
+
+#: app/templates/scorer/cricket.html:62
+msgid "from"
+msgstr "থেকে"
+
+#: app/templates/scorer/cricket.html:62
+msgid "balls"
+msgstr "বল"
+
+#: app/templates/scorer/cricket.html:68
+msgid "CRR"
+msgstr "সিআরআর"
+
+#: app/templates/scorer/cricket.html:70
+msgid "RRR"
+msgstr "আরআরআর"
+
+#: app/templates/scorer/cricket.html:88
+msgid "At the crease"
+msgstr "ক্রিজে"
+
+#: app/templates/scorer/cricket.html:91 app/templates/scorer/cricket.html:163
+msgid "Striker"
+msgstr "স্ট্রাইকার"
+
+#: app/templates/scorer/cricket.html:98 app/templates/scorer/cricket.html:164
+msgid "Non-striker"
+msgstr "নন-স্ট্রাইকার"
+
+#: app/templates/scorer/cricket.html:105 app/templates/scorer/cricket.html:261
+msgid "Bowler"
+msgstr "বোলার"
+
+#: app/templates/scorer/cricket.html:116
+msgid "Record a delivery"
+msgstr "ডেলিভারি রেকর্ড করুন"
+
+#: app/templates/scorer/cricket.html:117
+msgid "Runs off the bat"
+msgstr "ব্যাটে রান"
+
+#: app/templates/scorer/cricket.html:125
+msgid "Extra"
+msgstr "অতিরিক্ত"
+
+#: app/templates/scorer/cricket.html:127
+msgid "None"
+msgstr "কোনোটিই না"
+
+#: app/templates/scorer/cricket.html:128
+msgid "Wide"
+msgstr "ওয়াইড"
+
+#: app/templates/scorer/cricket.html:129
+msgid "No-ball"
+msgstr "নো-বল"
+
+#: app/templates/scorer/cricket.html:130
+msgid "Bye"
+msgstr "বাই"
+
+#: app/templates/scorer/cricket.html:131
+msgid "Leg bye"
+msgstr "লেগ বাই"
+
+#: app/templates/scorer/cricket.html:132
+msgid "Penalty runs"
+msgstr "পেনাল্টি রান"
+
+#: app/templates/scorer/cricket.html:136
+msgid "Extra runs"
+msgstr "অতিরিক্ত রান"
+
+#: app/templates/scorer/cricket.html:140
+msgid "Wicket"
+msgstr "উইকেট"
+
+#: app/templates/scorer/cricket.html:147
+msgid "Wicket type"
+msgstr "উইকেটের ধরন"
+
+#: app/templates/scorer/cricket.html:149
+msgid "Bowled"
+msgstr "বোল্ড"
+
+#: app/templates/scorer/cricket.html:150
+msgid "Caught"
+msgstr "ক্যাচ"
+
+#: app/templates/scorer/cricket.html:151
+msgid "LBW"
+msgstr "এলবিডব্লিউ"
+
+#: app/templates/scorer/cricket.html:152
+msgid "Run out"
+msgstr "রান আউট"
+
+#: app/templates/scorer/cricket.html:153
+msgid "Stumped"
+msgstr "স্টাম্পড"
+
+#: app/templates/scorer/cricket.html:154
+msgid "Hit wicket"
+msgstr "হিট উইকেট"
+
+#: app/templates/scorer/cricket.html:155
+msgid "Retired hurt"
+msgstr "রিটায়ার্ড হার্ট"
+
+#: app/templates/scorer/cricket.html:156
+msgid "Retired out"
+msgstr "রিটায়ার্ড আউট"
+
+#: app/templates/scorer/cricket.html:157
+msgid "Other"
+msgstr "অন্যান্য"
+
+#: app/templates/scorer/cricket.html:161
+msgid "Dismissed batter"
+msgstr "আউট হওয়া ব্যাটার"
+
+#: app/templates/scorer/cricket.html:168
+msgid "Fielder"
+msgstr "ফিল্ডার"
+
+#: app/templates/scorer/cricket.html:170 app/templates/scorer/cricket.html:191
+msgid "— Select —"
+msgstr "— নির্বাচন করুন —"
+
+#: app/templates/scorer/cricket.html:177
+msgid "Incoming batter"
+msgstr "নতুন ব্যাটার"
+
+#: app/templates/scorer/cricket.html:179
+msgid "— None (innings ends) —"
+msgstr "— কোনোটিই না (ইনিংস শেষ) —"
+
+#: app/templates/scorer/cricket.html:189
+msgid "Bowler for the next over"
+msgstr "পরবর্তী ওভারের বোলার"
+
+#: app/templates/scorer/cricket.html:198
+msgid "Record ball"
+msgstr "বল রেকর্ড করুন"
+
+#: app/templates/scorer/cricket.html:199
+msgid "Undo last ball"
+msgstr "শেষ বল আনডু করুন"
+
+#: app/templates/scorer/cricket.html:202
+msgid ""
+"A wide or no-ball does not count as a legal ball. Select the next bowler "
+"after the sixth legal ball."
+msgstr ""
+"ওয়াইড বা নো-বল বৈধ বল হিসেবে গণনা হয় না। ষষ্ঠ বৈধ বলের পর পরবর্তী বোলার"
+" নির্বাচন করুন।"
+
+#: app/templates/scorer/cricket.html:207
+msgid "Recent deliveries"
+msgstr "সাম্প্রতিক ডেলিভারি"
+
+#: app/templates/scorer/cricket.html:215
+msgid "No deliveries yet."
+msgstr "এখনো কোনো ডেলিভারি নেই।"
+
+#: app/templates/scorer/cricket.html:222
+msgid "Batting"
+msgstr "ব্যাটিং"
+
+#: app/templates/scorer/cricket.html:226
+msgid "Batter"
+msgstr "ব্যাটার"
+
+#: app/templates/scorer/cricket.html:226
+msgid "Dismissal"
+msgstr "আউটের ধরন"
+
+#: app/templates/scorer/cricket.html:241
+msgid "Extras"
+msgstr "অতিরিক্ত"
+
+#: app/templates/scorer/cricket.html:245
+msgid "Fall of wickets"
+msgstr "উইকেট পতন"
+
+#: app/templates/scorer/cricket.html:257
+msgid "Bowling"
+msgstr "বোলিং"
+
+#: app/templates/scorer/cricket_innings_setup.html:4
+#: app/templates/scorer/cricket_innings_setup.html:10
+msgid "Second innings setup"
+msgstr "দ্বিতীয় ইনিংস সেটআপ"
+
+#: app/templates/scorer/cricket_innings_setup.html:30
+msgid "Start second innings"
+msgstr "দ্বিতীয় ইনিংস শুরু করুন"
+
+#: app/templates/scorer/cricket_setup.html:4
+#: app/templates/scorer/cricket_setup.html:10
+msgid "Cricket match setup"
+msgstr "ক্রিকেট ম্যাচ সেটআপ"
+
+#: app/templates/scorer/cricket_setup.html:41
+msgid "Toss"
+msgstr "টস"
+
+#: app/templates/scorer/cricket_setup.html:49
+msgid "Opening players"
+msgstr "উদ্বোধনী খেলোয়াড়"
+
+#: app/templates/scorer/cricket_setup.html:50
+msgid ""
+"The opening batters must be in the batting side and the opening bowler in"
+" the fielding side."
+msgstr "উদ্বোধনী ব্যাটাররা ব্যাটিং দলে এবং উদ্বোধনী বোলার ফিল্ডিং দলে থাকতে হবে।"
+
+#: app/templates/scorer/football.html:24
+msgid "pending"
+msgstr "অপেক্ষমাণ"
+
+#: app/templates/scorer/football.html:26 app/templates/scorer/lineups.html:4
+msgid "Lineups"
+msgstr "লাইনআপ"
+
+#: app/templates/scorer/football.html:32
+msgid "Set both lineups before scoring."
+msgstr "স্কোরিং শুরুর আগে দুই দলের লাইনআপ সেট করুন।"
+
+#: app/templates/scorer/football.html:33
+msgid "Open lineup setup"
+msgstr "লাইনআপ সেটআপ খুলুন"
+
+#: app/templates/scorer/football.html:61
+msgid "Match clock"
+msgstr "ম্যাচ ঘড়ি"
+
+#: app/templates/scorer/football.html:63
+msgid "Start"
+msgstr "শুরু"
+
+#: app/templates/scorer/football.html:64
+msgid "Pause"
+msgstr "বিরতি"
+
+#: app/templates/scorer/football.html:65
+msgid "Resume"
+msgstr "চালু করুন"
+
+#: app/templates/scorer/football.html:66
+msgid "End period"
+msgstr "পর্ব শেষ"
+
+#: app/templates/scorer/football.html:67
+msgid "Next period"
+msgstr "পরবর্তী পর্ব"
+
+#: app/templates/scorer/football.html:68
+msgid "Extra time"
+msgstr "অতিরিক্ত সময়"
+
+#: app/templates/scorer/football.html:69
+msgid "+ Stoppage"
+msgstr "+ স্টপেজ"
+
+#: app/templates/scorer/football.html:70
+msgid "Full time"
+msgstr "পূর্ণ সময়"
+
+#: app/templates/scorer/football.html:74
+msgid "No player selected"
+msgstr "কোনো খেলোয়াড় নির্বাচন করা হয়নি"
+
+#: app/templates/scorer/football.html:98
+msgid "Record an event"
+msgstr "ইভেন্ট রেকর্ড করুন"
+
+#: app/templates/scorer/football.html:100
+msgid "Goal"
+msgstr "গোল"
+
+#: app/templates/scorer/football.html:101
+msgid "Own goal"
+msgstr "আত্মঘাতী গোল"
+
+#: app/templates/scorer/football.html:102
+msgid "Penalty"
+msgstr "পেনাল্টি"
+
+#: app/templates/scorer/football.html:103
+msgid "Missed pen"
+msgstr "মিস পেনাল্টি"
+
+#: app/templates/scorer/football.html:104
+#: app/templates/scorer/football.html:160
+msgid "Yellow"
+msgstr "হলুদ"
+
+#: app/templates/scorer/football.html:105
+#: app/templates/scorer/football.html:160
+msgid "Red"
+msgstr "লাল"
+
+#: app/templates/scorer/football.html:106
+msgid "Injury"
+msgstr "আঘাত"
+
+#: app/templates/scorer/football.html:107
+msgid "Shootout goal"
+msgstr "শুটআউট গোল"
+
+#: app/templates/scorer/football.html:108
+msgid "Shootout miss"
+msgstr "শুটআউট মিস"
+
+#: app/templates/scorer/football.html:112
+msgid "Assist (optional)"
+msgstr "অ্যাসিস্ট (ঐচ্ছিক)"
+
+#: app/templates/scorer/football.html:121
+msgid "Substitute in"
+msgstr "বিকল্প খেলোয়াড়"
+
+#: app/templates/scorer/football.html:129
+msgid "Substitution"
+msgstr "বদল"
+
+#: app/templates/scorer/football.html:134
+msgid "Events"
+msgstr "ইভেন্ট"
+
+#: app/templates/scorer/football.html:146
+msgid "Undo"
+msgstr "আনডু"
+
+#: app/templates/scorer/football.html:150
+msgid "No events yet."
+msgstr "এখনো কোনো ইভেন্ট নেই।"
+
+#: app/templates/scorer/football.html:156
+msgid "Player stats"
+msgstr "খেলোয়াড় পরিসংখ্যান"
+
+#: app/templates/scorer/football.html:160
+msgid "Side"
+msgstr "পক্ষ"
+
+#: app/templates/scorer/football.html:160
+msgid "Goals"
+msgstr "গোল"
+
+#: app/templates/scorer/football.html:160
+msgid "Assists"
+msgstr "অ্যাসিস্ট"
+
+#: app/templates/scorer/lineups.html:10
+msgid "Confirm lineups"
+msgstr "লাইনআপ নিশ্চিত করুন"
+
+#: app/templates/scorer/lineups.html:59
+msgid "Save lineups"
+msgstr "লাইনআপ সংরক্ষণ করুন"
+

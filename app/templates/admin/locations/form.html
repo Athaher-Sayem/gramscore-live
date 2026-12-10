@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form_helpers.html" import field, checkbox %}
+
+{% block title %}{{ _('Edit location') if location else _('Add location') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ _('Locations') }}</p>
+    <h1>{{ _('Edit location') if location else _('Add location') }}</h1>
+    <p>{{ _('A division has no parent. Villages and localities belong to a union or ward.') }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('admin_locations.locations') }}">{{ _('Back to locations') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.name) }}
+        {{ field(form.name_bn) }}
+        {{ field(form.location_type, "select") }}
+        {{ field(form.parent_id, "select") }}
+        {{ field(form.code) }}
+      </div>
+      {{ checkbox(form.is_active, _('Active')) }}
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save location') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_locations.locations') }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

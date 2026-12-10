@@ -1,0 +1,262 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ tournament.name }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ tournament.sport.name }} · {{ tournament.category.name }}</p>
+    <h1>{{ tournament.name }}</h1>
+    <p>
+      {{ tournament.start_date.strftime('%d %b %Y') }} – {{ tournament.end_date.strftime('%d %b %Y') }}
+      · {{ tournament.location.name }}
+      {% if tournament.venue %}· {{ tournament.venue.name }}{% endif %}
+    </p>
+  </div>
+  <div class="cluster">
+    <a class="btn btn-secondary" href="{{ url_for('admin_tournaments.edit', tournament_id=tournament.id) }}">{{ _('Edit') }}</a>
+    <a class="btn btn-primary" href="{{ url_for('admin_tournaments.entry_new', tournament_id=tournament.id) }}">{{ _('Add entry') }}</a>
+    <a class="btn btn-primary" href="{{ url_for('admin_tournaments.fixture_new', tournament_id=tournament.id) }}">{{ _('Add fixture') }}</a>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <span>{{ _('Status') }}</span>
+    <strong class="text-small">{{ tournament.status.replace('_', ' ')|title }}</strong>
+  </div>
+  <div class="stat-card">
+    <span>{{ _('Format') }}</span>
+    <strong class="text-small">{{ tournament.format.replace('_', ' ')|title }}</strong>
+  </div>
+  <div class="stat-card">
+    <span>{{ _('Entries') }}</span>
+    <strong>{{ entries|length }}</strong>
+  </div>
+  <div class="stat-card">
+    <span>{{ _('Fixtures') }}</span>
+    <strong>{{ matches|length }}</strong>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><h2>{{ _('Tournament details') }}</h2></div>
+    <div class="card-body">
+      <dl class="detail-list">
+        <dt>{{ _('Organizer') }}</dt><dd>{{ tournament.organizer.full_name }}</dd>
+        <dt>{{ _('Ruleset') }}</dt><dd>{{ tournament.ruleset.name }} v{{ tournament.ruleset.version }}</dd>
+        <dt>{{ _('Registration deadline') }}</dt>
+        <dd>{{ tournament.registration_deadline.strftime('%d %b %Y') if tournament.registration_deadline else '—' }}</dd>
+        <dt>{{ _('Entry fee') }}</dt><dd>{{ tournament.registration_fee if tournament.registration_fee is not none else '—' }}</dd>
+        <dt>{{ _('Prize') }}</dt><dd>{{ tournament.prize_info or '—' }}</dd>
+        <dt>{{ _('Maximum entries') }}</dt><dd>{{ tournament.max_entries or '—' }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h2>{{ _('Actions') }}</h2></div>
+    <div class="card-body">
+      {% if allowed_statuses %}
+        <form method="post" action="{{ url_for('admin_tournaments.status', tournament_id=tournament.id) }}" class="cluster">
+          {{ status_form.hidden_tag() }}
+          {{ status_form.status(class="select") }}
+          <button class="btn btn-secondary" type="submit">{{ _('Change status') }}</button>
+        </form>
+      {% endif %}
+      <form method="post"
+            action="{{ url_for('admin_tournaments.generate', tournament_id=tournament.id) }}"
+            data-confirm="{{ _('Generate fixtures from the approved entries?') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-primary" type="submit">{{ _('Generate fixtures') }}</button>
+      </form>
+      <p class="form-hint">{{ _('Fixtures are generated once. Edit individual fixtures afterwards.') }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2>{{ _('Entries') }}</h2>
+    <a class="btn btn-sm btn-primary" href="{{ url_for('admin_tournaments.entry_new', tournament_id=tournament.id) }}">{{ _('Add entry') }}</a>
+  </div>
+  {% if entries %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ _('Entry') }}</th>
+            <th>{{ _('Type') }}</th>
+            <th>{{ _('Seed') }}</th>
+            <th>{{ _('Status') }}</th>
+            <th>{{ _('Actions') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entry in entries %}
+            <tr>
+              <td><strong>{{ entry.display_name }}</strong></td>
+              <td>{{ entry.entry_type.title() }}</td>
+              <td>{{ entry.seed or '—' }}</td>
+              <td>
+                <span class="badge {{ 'badge-scheduled' if entry.status == 'approved' else ('badge-danger' if entry.status in ['rejected','withdrawn'] else 'badge') }}">
+                  {{ entry.status.title() }}
+                </span>
+              </td>
+              <td>
+                <div class="table-actions">
+                  {% if entry.status != 'approved' %}
+                    <form method="post" action="{{ url_for('admin_tournaments.entry_status', tournament_id=tournament.id, entry_id=entry.id) }}">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="status" value="approved">
+                      <button class="btn btn-sm btn-secondary" type="submit">{{ _('Approve') }}</button>
+                    </form>
+                  {% endif %}
+                  {% if entry.status == 'pending' %}
+                    <form method="post" action="{{ url_for('admin_tournaments.entry_status', tournament_id=tournament.id, entry_id=entry.id) }}">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="status" value="rejected">
+                      <button class="btn btn-sm btn-danger" type="submit">{{ _('Reject') }}</button>
+                    </form>
+                  {% endif %}
+                  {% if entry.status == 'approved' %}
+                    <form method="post" action="{{ url_for('admin_tournaments.entry_remove', tournament_id=tournament.id, entry_id=entry.id) }}" data-confirm="{{ _('Withdraw this entry?') }}">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button class="btn btn-sm btn-danger" type="submit">{{ _('Withdraw') }}</button>
+                    </form>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-table">{{ _('No entries yet.') }}</div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2>{{ _('Fixtures') }}</h2>
+    <a class="btn btn-sm btn-primary" href="{{ url_for('admin_tournaments.fixture_new', tournament_id=tournament.id) }}">{{ _('Add fixture') }}</a>
+  </div>
+  {% if matches %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ _('Kick-off') }}</th>
+            <th>{{ _('Round / group') }}</th>
+            <th>{{ _('Side A') }}</th>
+            <th>{{ _('Side B') }}</th>
+            <th>{{ _('Status') }}</th>
+            <th>{{ _('Scorer') }}</th>
+            <th>{{ _('Actions') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for match in matches %}
+            <tr>
+              <td>{{ match.scheduled_at|datetime }}</td>
+              <td>{{ match.round_name or '—' }}{% if match.group_name %}<div class="text-muted text-small">{{ match.group_name }}</div>{% endif %}</td>
+              <td>{{ match.side('A').display_name_snapshot if match.side('A') else 'TBD' }}</td>
+              <td>{{ match.side('B').display_name_snapshot if match.side('B') else 'TBD' }}</td>
+              <td><span class="badge">{{ match.status.replace('_', ' ')|title }}</span></td>
+              <td>{{ match.scorer.full_name if match.scorer else '—' }}</td>
+              <td><a class="btn btn-sm btn-secondary" href="{{ url_for('admin_matches.edit', match_id=match.id) }}">{{ _('Edit') }}</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-table">{{ _('No fixtures yet.') }}</div>
+  {% endif %}
+</div>
+
+{% if standings %}
+  <div class="card">
+    <div class="card-header"><h2>{{ _('Standings') }}</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>{{ _('Entry') }}</th>
+            {% if tournament.format == 'group_knockout' %}<th>{{ _('Group') }}</th>{% endif %}
+            <th>P</th>
+            <th>W</th>
+            {% if tournament.sport.code == 'football' %}<th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th>{% endif %}
+            {% if tournament.sport.code == 'cricket' %}<th>L</th><th>T</th><th>NRR</th>{% endif %}
+            {% if tournament.sport.code == 'badminton' %}<th>L</th><th>Games +/-</th><th>Points +/-</th>{% endif %}
+            <th>{% if tournament.sport.code == 'badminton' %}{{ _('Win rate') }}{% else %}Pts{% endif %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in standings %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td><strong>{{ row.entry.display_name }}</strong></td>
+              {% if tournament.format == 'group_knockout' %}<td>{{ row.group or '—' }}</td>{% endif %}
+              <td>{{ row.played }}</td>
+              <td>{{ row.wins }}</td>
+              {% if tournament.sport.code == 'football' %}
+                <td>{{ row.draws }}</td><td>{{ row.losses }}</td>
+                <td>{{ row.goals_for }}</td><td>{{ row.goals_against }}</td><td>{{ row.goal_difference }}</td>
+              {% endif %}
+              {% if tournament.sport.code == 'cricket' %}
+                <td>{{ row.losses }}</td><td>{{ row.ties }}</td>
+                <td>{{ row.net_run_rate if row.net_run_rate is not none else '—' }}</td>
+              {% endif %}
+              {% if tournament.sport.code == 'badminton' %}
+                <td>{{ row.losses }}</td><td>{{ row.games_difference }}</td><td>{{ row.points_difference }}</td>
+              {% endif %}
+              <td>{% if tournament.sport.code == 'badminton' %}{{ row.wins }} / {{ row.played }}{% else %}{{ row.points }}{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+
+<div class="card">
+  <div class="card-header"><h2>{{ _('Staff') }}</h2></div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('admin_tournaments.staff_add', tournament_id=tournament.id) }}" class="cluster">
+      {{ staff_form.hidden_tag() }}
+      {{ staff_form.user_id(class="select") }}
+      {{ staff_form.role(class="select") }}
+      <button class="btn btn-secondary" type="submit">{{ _('Assign staff') }}</button>
+    </form>
+  </div>
+  {% if tournament.staff %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ _('User') }}</th><th>{{ _('Role') }}</th><th>{{ _('Actions') }}</th></tr></thead>
+        <tbody>
+          {% for staff in tournament.staff %}
+            <tr>
+              <td>{{ staff.user.full_name }}</td>
+              <td>{{ staff.role.title() }}</td>
+              <td>
+                {% if staff.role != 'organizer' %}
+                  <form method="post" action="{{ url_for('admin_tournaments.staff_remove', tournament_id=tournament.id, staff_id=staff.id) }}" data-confirm="{{ _('Remove this staff member?') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm btn-danger" type="submit">{{ _('Remove') }}</button>
+                  </form>
+                {% else %}
+                  <span class="text-muted text-small">{{ _('Owner') }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

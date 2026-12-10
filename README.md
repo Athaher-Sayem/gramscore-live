@@ -45,6 +45,8 @@ flask run
 
 Open http://127.0.0.1:5000.
 
+PostgreSQL is exposed on host port **5433** by default so it does not clash with a local PostgreSQL installation on 5432.
+
 ## Environment configuration
 
 Copy `.env.example` to `.env` and change values for your machine. Never commit `.env`.
@@ -67,7 +69,59 @@ flask db migrate -m "describe change"
 flask db upgrade
 ```
 
-Tests use a separate `gramscore_test` database. The test fixture creates it if it does not exist.
+Tests use a separate `gramscore_test` database. The test fixture creates it if it does not exist, using the credentials in `TEST_DATABASE_URL`.
+
+## First administrator
+
+Create the built-in roles and the first super administrator:
+
+```powershell
+flask seed-roles
+flask seed-sports
+flask create-admin
+```
+
+`create-admin` prompts for a username, email, full name, and password. Sign in at `/auth/login`; the administration portal is at `/admin/`.
+
+The community directory includes locations, venues, sports and categories, teams, player profiles, rosters, and badminton pairs. Run `flask seed-sports` once to create the three scoring sports, their default categories, and rulesets.
+
+## Tournament workflow
+
+1. Create a tournament and choose its sport, category, ruleset, location, dates, and format.
+2. Add approved entries: teams, individual players, or badminton pairs.
+3. Generate fixtures for round robin/league, knockout, or group stage plus knockout, or add a fixture manually.
+4. Edit kick-off times, venues, scorers, officials, and knockout placeholders.
+5. Standings are derived from completed matches; no standings are hardcoded.
+
+## Scoring a football match
+
+1. Open the match from the admin Fixtures page and choose **Score**, or go to `/scorer/matches/<match_id>`.
+2. Confirm both lineups first, including starters, substitutes, captain, and goalkeeper.
+3. Start the clock, record goals, own goals, penalties, cards, substitutions, injuries, shootout kicks, and stoppage time.
+4. Undo an accidental goal, card, or substitution from the event history. Clock events require an administrative correction.
+5. Finish with **Full time**. The result, player statistics, and tournament standings update from the event log.
+
+Every scoring action is stored with a sequence, client UUID, actor, and match version. Replayed requests are idempotent, and stale versions return a conflict instead of overwriting the server.
+
+Only a super administrator can create or edit staff accounts. Administrators can view the dashboard and audit log.
+
+## Scoring a cricket match
+
+1. Open the match from the admin Fixtures page and choose **Score**, or go to `/scorer/cricket/matches/<match_id>`.
+2. Confirm both XIs, the toss, and the opening batters and bowler.
+3. Record each delivery with the 0–6 run buttons, extras, and wicket fields. The console prompts for a new bowler after every over.
+4. Undo the last delivery with a reason if the score is wrong.
+5. The first innings ends on all out, overs complete, or target reached. Set the second-innings openers and continue to the result.
+
+Wides, no-balls, and penalty runs do not count as legal balls; byes and leg byes do. The scorecard, extras, fall of wickets, run rates, and result are derived from the delivery log.
+
+## Scoring a badminton match
+
+1. Open the match from the admin Fixtures page and choose **Score**, or go to `/scorer/badminton/matches/<match_id>`.
+2. Confirm the first serving side, first server, and first receiver.
+3. Tap the side that wins each rally. The console tracks points, service, server, receiver, and service courts.
+4. At a game break, start the next game. The previous game's winner serves first.
+5. The match ends when a side wins the majority of the configured games.
 
 ## Development server
 
@@ -99,9 +153,17 @@ CI runs linting, the test suite, and a fresh database migration on every push an
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - [`docs/DATABASE_DESIGN.md`](docs/DATABASE_DESIGN.md)
 - [`docs/SCORING_RULES.md`](docs/SCORING_RULES.md)
+- [`docs/FOOTBALL_SCORING.md`](docs/FOOTBALL_SCORING.md)
+- [`docs/CRICKET_SCORING.md`](docs/CRICKET_SCORING.md)
+- [`docs/BADMINTON_SCORING.md`](docs/BADMINTON_SCORING.md)
+- [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md)
 - [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md)
 
-Additional sport, API, offline, security, and performance documents are added as their phases land.
+Additional sport, offline, security, and performance documents are added as their phases land.
+
+## Fonts
+
+The interface uses **Hind Siliguri**, bundled locally under the SIL Open Font License. The license text is at [`app/static/fonts/hind-siliguri/OFL.txt`](app/static/fonts/hind-siliguri/OFL.txt). Bundling the font avoids a network request and keeps Bengali typography consistent offline.
 
 ## Known limitations
 

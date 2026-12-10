@@ -1,0 +1,65 @@
+{% extends "scorer/base.html" %}
+{% from "admin/_form_helpers.html" import field %}
+
+{% block title %}{{ _('Lineups') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ match.tournament.name if match.tournament else _('Match') }}</p>
+    <h1>{{ _('Confirm lineups') }}</h1>
+    <p>{{ match.side('A').display_name_snapshot }} {{ _('vs') }} {{ match.side('B').display_name_snapshot }}</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('scorer.console', match_id=match.id) }}">{{ _('Back to scorer') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+
+      <section class="lineup-section">
+        <h2>{{ match.side('A').display_name_snapshot }}</h2>
+        <div class="form-field">
+          {{ form.side_a_starters.label }}
+          <div class="checkbox-grid">{{ form.side_a_starters() }}</div>
+          {% for error in form.side_a_starters.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.side_a_substitutes.label }}
+          <div class="checkbox-grid">{{ form.side_a_substitutes() }}</div>
+          {% for error in form.side_a_substitutes.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-grid">
+          {{ field(form.side_a_captain, "select") }}
+          {{ field(form.side_a_goalkeeper, "select") }}
+        </div>
+      </section>
+
+      <section class="lineup-section">
+        <h2>{{ match.side('B').display_name_snapshot }}</h2>
+        <div class="form-field">
+          {{ form.side_b_starters.label }}
+          <div class="checkbox-grid">{{ form.side_b_starters() }}</div>
+          {% for error in form.side_b_starters.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.side_b_substitutes.label }}
+          <div class="checkbox-grid">{{ form.side_b_substitutes() }}</div>
+          {% for error in form.side_b_substitutes.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-grid">
+          {{ field(form.side_b_captain, "select") }}
+          {{ field(form.side_b_goalkeeper, "select") }}
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Save lineups') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('scorer.console', match_id=match.id) }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
