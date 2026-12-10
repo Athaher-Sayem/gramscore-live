@@ -18,6 +18,11 @@ from app.extensions import db
 from app.models.base import JSONType, TimestampMixin
 
 if TYPE_CHECKING:
+    from app.models.cricket import (
+        CricketInnings,
+        CricketLineup,
+        CricketMatchState,
+    )
     from app.models.football import FootballEvent, FootballLineup, FootballMatchState
     from app.models.match_event import MatchEvent
     from app.models.sport import Sport, SportCategory
@@ -106,6 +111,17 @@ class Match(TimestampMixin, db.Model):
         back_populates="match", cascade="all, delete-orphan"
     )
     football_events: Mapped[list[FootballEvent]] = relationship(
+        back_populates="match", cascade="all, delete-orphan"
+    )
+    cricket_state: Mapped[CricketMatchState | None] = relationship(
+        back_populates="match", cascade="all, delete-orphan", uselist=False
+    )
+    cricket_innings: Mapped[list[CricketInnings]] = relationship(
+        back_populates="match",
+        cascade="all, delete-orphan",
+        order_by="CricketInnings.innings_number",
+    )
+    cricket_lineups: Mapped[list[CricketLineup]] = relationship(
         back_populates="match", cascade="all, delete-orphan"
     )
 

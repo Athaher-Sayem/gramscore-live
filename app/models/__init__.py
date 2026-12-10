@@ -1,5 +1,12 @@
 from app.models.audit import AuditLog
 from app.models.base import ApplicationSetting, JSONType, TimestampMixin, utcnow
+from app.models.cricket import (
+    CricketDelivery,
+    CricketInnings,
+    CricketLineup,
+    CricketMatchState,
+    CricketWicket,
+)
 from app.models.football import FootballEvent, FootballLineup, FootballMatchState
 from app.models.location import Location
 from app.models.match import Match, MatchOfficial, MatchSide
@@ -17,6 +24,11 @@ from app.models.venue import Venue, VenueSport
 __all__ = [
     "ApplicationSetting",
     "AuditLog",
+    "CricketDelivery",
+    "CricketInnings",
+    "CricketLineup",
+    "CricketMatchState",
+    "CricketWicket",
     "FootballEvent",
     "FootballLineup",
     "FootballMatchState",

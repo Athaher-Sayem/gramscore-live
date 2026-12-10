@@ -10,7 +10,6 @@ from app.models import (
     Match,
     MatchEvent,
     TeamMembership,
-    TournamentStaff,
 )
 from app.services.scoring import football as engine
 from sqlalchemy import func, select
@@ -21,26 +20,6 @@ class VersionConflict(Exception):
     def __init__(self, current_version: int):
         self.current_version = current_version
         super().__init__("The match has changed since this action was prepared.")
-
-
-def can_score_match(user, match: Match) -> bool:
-    if user is None or not getattr(user, "is_authenticated", False):
-        return False
-    if user.is_superadmin or user.is_admin:
-        return True
-    if match.scorer_id == user.id:
-        return True
-    if match.tournament_id:
-        staff = db.session.scalar(
-            select(TournamentStaff.id).where(
-                TournamentStaff.tournament_id == match.tournament_id,
-                TournamentStaff.user_id == user.id,
-                TournamentStaff.role == "scorer",
-            )
-        )
-        if staff is not None:
-            return True
-    return False
 
 
 def get_or_create_state(match: Match) -> FootballMatchState:

@@ -7,12 +7,12 @@ from app.extensions import db
 from app.models import Match
 from app.services.football_scoring import (
     VersionConflict,
-    can_score_match,
     match_player_stats,
     record_event,
     state_payload,
     undo_event,
 )
+from app.services.scoring.access import can_score_match
 
 football_api_bp = Blueprint("football_api", __name__, url_prefix="/api/v1")
 

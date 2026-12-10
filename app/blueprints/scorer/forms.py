@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from flask_wtf import FlaskForm
 from wtforms import SelectChoice, SelectField, SelectMultipleField, SubmitField, widgets
-from wtforms.validators import Optional
+from wtforms.validators import InputRequired, Optional
 
 from app.blueprints.admin.community_forms import optional_int, select_choices
 
@@ -42,3 +42,50 @@ def lineup_choices(players):
 
 def optional_choices(players):
     return [SelectChoice("", "— Select —")] + select_choices(players)
+
+
+class CricketSetupForm(FlaskForm):
+    side_a_players = _multiple()
+    side_b_players = _multiple()
+    toss_winner_side = SelectField(
+        "Toss winner",
+        choices=[SelectChoice("A", "Side A"), SelectChoice("B", "Side B")],
+        validators=[InputRequired()],
+    )
+    toss_decision = SelectField(
+        "Toss decision",
+        choices=[
+            SelectChoice("bat", "Bat first"),
+            SelectChoice("bowl", "Bowl first"),
+        ],
+        validators=[InputRequired()],
+    )
+    opening_striker_id = SelectField(
+        "Opening striker", coerce=optional_int, choices=[], validators=[InputRequired()]
+    )
+    opening_non_striker_id = SelectField(
+        "Opening non-striker",
+        coerce=optional_int,
+        choices=[],
+        validators=[InputRequired()],
+    )
+    opening_bowler_id = SelectField(
+        "Opening bowler", coerce=optional_int, choices=[], validators=[InputRequired()]
+    )
+    submit = SubmitField("Start match")
+
+
+class CricketSecondInningsForm(FlaskForm):
+    opening_striker_id = SelectField(
+        "Opening striker", coerce=optional_int, choices=[], validators=[InputRequired()]
+    )
+    opening_non_striker_id = SelectField(
+        "Opening non-striker",
+        coerce=optional_int,
+        choices=[],
+        validators=[InputRequired()],
+    )
+    opening_bowler_id = SelectField(
+        "Opening bowler", coerce=optional_int, choices=[], validators=[InputRequired()]
+    )
+    submit = SubmitField("Start second innings")
