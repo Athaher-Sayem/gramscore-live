@@ -1,0 +1,36 @@
+{% extends "scorer/base.html" %}
+{% from "admin/_form_helpers.html" import field %}
+
+{% block title %}{{ _('Second innings setup') }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+  <div>
+    <p class="eyebrow">{{ match.tournament.name if match.tournament else _('Match') }}</p>
+    <h1>{{ _('Second innings setup') }}</h1>
+    <p>
+      {{ match.side('A').display_name_snapshot }} {{ _('vs') }} {{ match.side('B').display_name_snapshot }}
+      · {{ _('Target') }} {{ innings.target }}
+    </p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('scorer.cricket_console', match_id=match.id) }}">{{ _('Back to scorer') }}</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if form.errors %}<div class="alert alert-danger">{{ _('Please correct the errors below.') }}</div>{% endif %}
+    <form method="post" action="" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        {{ field(form.opening_striker_id, "select") }}
+        {{ field(form.opening_non_striker_id, "select") }}
+        {{ field(form.opening_bowler_id, "select") }}
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ _('Start second innings') }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('scorer.cricket_console', match_id=match.id) }}">{{ _('Cancel') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GramScore 0.1.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 05:27+0600\n"
+"POT-Creation-Date: 2026-12-10 05:54+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app/__init__.py:186
+#: app/__init__.py:188
 msgid "Your account is inactive. Contact an administrator."
 msgstr "আপনার অ্যাকাউন্ট নিষ্ক্রিয়। একজন প্রশাসকের সাথে যোগাযোগ করুন।"
 
@@ -251,9 +251,25 @@ msgstr "ব্যবহারকারীর নাম বা পাসওয়
 msgid "You have been signed out."
 msgstr "আপনি সাইন আউট হয়েছেন।"
 
-#: app/blueprints/scorer/routes.py:115
+#: app/blueprints/scorer/routes.py:133
 msgid "Lineups saved."
 msgstr "লাইনআপ সংরক্ষিত হয়েছে।"
+
+#: app/blueprints/scorer/routes.py:163
+msgid "The match setup has already been completed."
+msgstr "ম্যাচ সেটআপ ইতিমধ্যে সম্পন্ন হয়েছে।"
+
+#: app/blueprints/scorer/routes.py:195
+msgid "Cricket match started."
+msgstr "ক্রিকেট ম্যাচ শুরু হয়েছে।"
+
+#: app/blueprints/scorer/routes.py:208
+msgid "The second innings is not waiting for setup."
+msgstr "দ্বিতীয় ইনিংস সেটআপের অপেক্ষায় নেই।"
+
+#: app/blueprints/scorer/routes.py:237
+msgid "Second innings started."
+msgstr "দ্বিতীয় ইনিংস শুরু হয়েছে।"
 
 #: app/templates/_pagination.html:2
 msgid "Pagination"
@@ -554,7 +570,10 @@ msgstr "লোকেশন তালিকায় ফিরে যান"
 #: app/templates/admin/tournaments/fixture_form.html:18
 #: app/templates/admin/tournaments/form.html:21
 #: app/templates/admin/users/form.html:18
-#: app/templates/admin/venues/form.html:18 app/templates/scorer/lineups.html:18
+#: app/templates/admin/venues/form.html:18
+#: app/templates/scorer/cricket_innings_setup.html:21
+#: app/templates/scorer/cricket_setup.html:18
+#: app/templates/scorer/lineups.html:18
 msgid "Please correct the errors below."
 msgstr "নিচের ত্রুটিগুলো সংশোধন করুন।"
 
@@ -599,7 +618,10 @@ msgstr "লোকেশন সংরক্ষণ করুন"
 #: app/templates/admin/tournaments/fixture_form.html:35
 #: app/templates/admin/tournaments/form.html:52
 #: app/templates/admin/users/form.html:83
-#: app/templates/admin/venues/form.html:52 app/templates/scorer/lineups.html:60
+#: app/templates/admin/venues/form.html:52
+#: app/templates/scorer/cricket_innings_setup.html:31
+#: app/templates/scorer/cricket_setup.html:60
+#: app/templates/scorer/lineups.html:60
 msgid "Cancel"
 msgstr "বাতিল করুন"
 
@@ -757,7 +779,9 @@ msgstr "প্রথমে একটি বিভাগ যোগ করুন, 
 msgid "Edit match"
 msgstr "ম্যাচ সম্পাদনা"
 
-#: app/templates/admin/matches/form.html:9
+#: app/templates/admin/matches/form.html:9 app/templates/scorer/cricket.html:19
+#: app/templates/scorer/cricket_innings_setup.html:9
+#: app/templates/scorer/cricket_setup.html:9
 #: app/templates/scorer/football.html:17 app/templates/scorer/lineups.html:9
 msgid "Match"
 msgstr "ম্যাচ"
@@ -852,11 +876,14 @@ msgstr "ভেন্যু"
 #: app/templates/admin/matches/list.html:61
 #: app/templates/admin/tournaments/detail.html:156
 #: app/templates/scorer/base.html:8 app/templates/scorer/base.html:18
-#: app/templates/scorer/football.html:3
+#: app/templates/scorer/cricket.html:3 app/templates/scorer/football.html:3
 msgid "Scorer"
 msgstr "স্কোরার"
 
-#: app/templates/admin/matches/list.html:72
+#: app/templates/admin/matches/list.html:72 app/templates/scorer/cricket.html:3
+#: app/templates/scorer/cricket.html:20
+#: app/templates/scorer/cricket_innings_setup.html:12
+#: app/templates/scorer/cricket_setup.html:11
 #: app/templates/scorer/football.html:3 app/templates/scorer/football.html:18
 #: app/templates/scorer/lineups.html:11
 msgid "vs"
@@ -996,7 +1023,7 @@ msgstr "সব"
 
 #: app/templates/admin/players/list.html:46
 #: app/templates/admin/teams/roster.html:47
-#: app/templates/scorer/football.html:157
+#: app/templates/scorer/football.html:160
 msgid "Player"
 msgstr "খেলোয়াড়"
 
@@ -1794,9 +1821,279 @@ msgstr "২১ পয়েন্ট, ১৫ পয়েন্ট ও কাস
 msgid "Online"
 msgstr "অনলাইন"
 
-#: app/templates/scorer/football.html:22
+#: app/templates/scorer/cricket.html:24 app/templates/scorer/football.html:22
 msgid "Not synced yet"
 msgstr "এখনো সিঙ্ক হয়নি"
+
+#: app/templates/scorer/cricket.html:26 app/templates/scorer/cricket.html:46
+#: app/templates/scorer/football.html:37
+msgid "Scoreboard"
+msgstr "স্কোরবোর্ড"
+
+#: app/templates/scorer/cricket.html:29
+msgid "Match setup"
+msgstr "ম্যাচ সেটআপ"
+
+#: app/templates/scorer/cricket.html:36
+msgid "Set the lineups, toss, and opening players before scoring."
+msgstr "স্কোরিং শুরুর আগে লাইনআপ, টস ও উদ্বোধনী খেলোয়াড় নির্ধারণ করুন।"
+
+#: app/templates/scorer/cricket.html:37
+msgid "Open match setup"
+msgstr "ম্যাচ সেটআপ খুলুন"
+
+#: app/templates/scorer/cricket.html:41
+msgid ""
+"The first innings is complete. Set the opening players for the second "
+"innings."
+msgstr "প্রথম ইনিংস সম্পন্ন। দ্বিতীয় ইনিংসের উদ্বোধনী খেলোয়াড় নির্ধারণ করুন।"
+
+#: app/templates/scorer/cricket.html:42
+msgid "Open second innings setup"
+msgstr "দ্বিতীয় ইনিংস সেটআপ খুলুন"
+
+#: app/templates/scorer/cricket.html:59
+#: app/templates/scorer/cricket_innings_setup.html:13
+msgid "Target"
+msgstr "লক্ষ্য"
+
+#: app/templates/scorer/cricket.html:61
+msgid "Need"
+msgstr "প্রয়োজন"
+
+#: app/templates/scorer/cricket.html:62
+msgid "from"
+msgstr "থেকে"
+
+#: app/templates/scorer/cricket.html:62
+msgid "balls"
+msgstr "বল"
+
+#: app/templates/scorer/cricket.html:68
+msgid "CRR"
+msgstr "সিআরআর"
+
+#: app/templates/scorer/cricket.html:70
+msgid "RRR"
+msgstr "আরআরআর"
+
+#: app/templates/scorer/cricket.html:81
+msgid "Result"
+msgstr "ফলাফল"
+
+#: app/templates/scorer/cricket.html:82
+msgid "Match completed."
+msgstr "ম্যাচ সম্পন্ন হয়েছে।"
+
+#: app/templates/scorer/cricket.html:88
+msgid "At the crease"
+msgstr "ক্রিজে"
+
+#: app/templates/scorer/cricket.html:91 app/templates/scorer/cricket.html:163
+msgid "Striker"
+msgstr "স্ট্রাইকার"
+
+#: app/templates/scorer/cricket.html:98 app/templates/scorer/cricket.html:164
+msgid "Non-striker"
+msgstr "নন-স্ট্রাইকার"
+
+#: app/templates/scorer/cricket.html:105 app/templates/scorer/cricket.html:261
+msgid "Bowler"
+msgstr "বোলার"
+
+#: app/templates/scorer/cricket.html:116
+msgid "Record a delivery"
+msgstr "ডেলিভারি রেকর্ড করুন"
+
+#: app/templates/scorer/cricket.html:117
+msgid "Runs off the bat"
+msgstr "ব্যাটে রান"
+
+#: app/templates/scorer/cricket.html:125
+msgid "Extra"
+msgstr "অতিরিক্ত"
+
+#: app/templates/scorer/cricket.html:127
+msgid "None"
+msgstr "কোনোটিই না"
+
+#: app/templates/scorer/cricket.html:128
+msgid "Wide"
+msgstr "ওয়াইড"
+
+#: app/templates/scorer/cricket.html:129
+msgid "No-ball"
+msgstr "নো-বল"
+
+#: app/templates/scorer/cricket.html:130
+msgid "Bye"
+msgstr "বাই"
+
+#: app/templates/scorer/cricket.html:131
+msgid "Leg bye"
+msgstr "লেগ বাই"
+
+#: app/templates/scorer/cricket.html:132
+msgid "Penalty runs"
+msgstr "পেনাল্টি রান"
+
+#: app/templates/scorer/cricket.html:136
+msgid "Extra runs"
+msgstr "অতিরিক্ত রান"
+
+#: app/templates/scorer/cricket.html:140
+msgid "Wicket"
+msgstr "উইকেট"
+
+#: app/templates/scorer/cricket.html:147
+msgid "Wicket type"
+msgstr "উইকেটের ধরন"
+
+#: app/templates/scorer/cricket.html:149
+msgid "Bowled"
+msgstr "বোল্ড"
+
+#: app/templates/scorer/cricket.html:150
+msgid "Caught"
+msgstr "ক্যাচ"
+
+#: app/templates/scorer/cricket.html:151
+msgid "LBW"
+msgstr "এলবিডব্লিউ"
+
+#: app/templates/scorer/cricket.html:152
+msgid "Run out"
+msgstr "রান আউট"
+
+#: app/templates/scorer/cricket.html:153
+msgid "Stumped"
+msgstr "স্টাম্পড"
+
+#: app/templates/scorer/cricket.html:154
+msgid "Hit wicket"
+msgstr "হিট উইকেট"
+
+#: app/templates/scorer/cricket.html:155
+msgid "Retired hurt"
+msgstr "রিটায়ার্ড হার্ট"
+
+#: app/templates/scorer/cricket.html:156
+msgid "Retired out"
+msgstr "রিটায়ার্ড আউট"
+
+#: app/templates/scorer/cricket.html:157
+msgid "Other"
+msgstr "অন্যান্য"
+
+#: app/templates/scorer/cricket.html:161
+msgid "Dismissed batter"
+msgstr "আউট হওয়া ব্যাটার"
+
+#: app/templates/scorer/cricket.html:168
+msgid "Fielder"
+msgstr "ফিল্ডার"
+
+#: app/templates/scorer/cricket.html:170 app/templates/scorer/cricket.html:191
+msgid "— Select —"
+msgstr "— নির্বাচন করুন —"
+
+#: app/templates/scorer/cricket.html:177
+msgid "Incoming batter"
+msgstr "নতুন ব্যাটার"
+
+#: app/templates/scorer/cricket.html:179
+msgid "— None (innings ends) —"
+msgstr "— কোনোটিই না (ইনিংস শেষ) —"
+
+#: app/templates/scorer/cricket.html:189
+msgid "Bowler for the next over"
+msgstr "পরবর্তী ওভারের বোলার"
+
+#: app/templates/scorer/cricket.html:198
+msgid "Record ball"
+msgstr "বল রেকর্ড করুন"
+
+#: app/templates/scorer/cricket.html:199
+msgid "Undo last ball"
+msgstr "শেষ বল আনডু করুন"
+
+#: app/templates/scorer/cricket.html:202
+msgid ""
+"A wide or no-ball does not count as a legal ball. Select the next bowler "
+"after the sixth legal ball."
+msgstr ""
+"ওয়াইড বা নো-বল বৈধ বল হিসেবে গণনা হয় না। ষষ্ঠ বৈধ বলের পর পরবর্তী বোলার"
+" নির্বাচন করুন।"
+
+#: app/templates/scorer/cricket.html:207
+msgid "Recent deliveries"
+msgstr "সাম্প্রতিক ডেলিভারি"
+
+#: app/templates/scorer/cricket.html:215
+msgid "No deliveries yet."
+msgstr "এখনো কোনো ডেলিভারি নেই।"
+
+#: app/templates/scorer/cricket.html:222
+msgid "Batting"
+msgstr "ব্যাটিং"
+
+#: app/templates/scorer/cricket.html:226
+msgid "Batter"
+msgstr "ব্যাটার"
+
+#: app/templates/scorer/cricket.html:226
+msgid "Dismissal"
+msgstr "আউটের ধরন"
+
+#: app/templates/scorer/cricket.html:241
+msgid "Extras"
+msgstr "অতিরিক্ত"
+
+#: app/templates/scorer/cricket.html:245
+msgid "Fall of wickets"
+msgstr "উইকেট পতন"
+
+#: app/templates/scorer/cricket.html:257
+msgid "Bowling"
+msgstr "বোলিং"
+
+#: app/templates/scorer/cricket_innings_setup.html:4
+#: app/templates/scorer/cricket_innings_setup.html:10
+msgid "Second innings setup"
+msgstr "দ্বিতীয় ইনিংস সেটআপ"
+
+#: app/templates/scorer/cricket_innings_setup.html:16
+#: app/templates/scorer/cricket_setup.html:13
+#: app/templates/scorer/lineups.html:13
+msgid "Back to scorer"
+msgstr "স্কোরারে ফিরে যান"
+
+#: app/templates/scorer/cricket_innings_setup.html:30
+msgid "Start second innings"
+msgstr "দ্বিতীয় ইনিংস শুরু করুন"
+
+#: app/templates/scorer/cricket_setup.html:4
+#: app/templates/scorer/cricket_setup.html:10
+msgid "Cricket match setup"
+msgstr "ক্রিকেট ম্যাচ সেটআপ"
+
+#: app/templates/scorer/cricket_setup.html:41
+msgid "Toss"
+msgstr "টস"
+
+#: app/templates/scorer/cricket_setup.html:49
+msgid "Opening players"
+msgstr "উদ্বোধনী খেলোয়াড়"
+
+#: app/templates/scorer/cricket_setup.html:50
+msgid ""
+"The opening batters must be in the batting side and the opening bowler in"
+" the fielding side."
+msgstr "উদ্বোধনী ব্যাটাররা ব্যাটিং দলে এবং উদ্বোধনী বোলার ফিল্ডিং দলে থাকতে হবে।"
+
+#: app/templates/scorer/cricket_setup.html:59
+msgid "Start match"
+msgstr "ম্যাচ শুরু করুন"
 
 #: app/templates/scorer/football.html:24
 msgid "pending"
@@ -1814,131 +2111,131 @@ msgstr "স্কোরিং শুরুর আগে দুই দলের �
 msgid "Open lineup setup"
 msgstr "লাইনআপ সেটআপ খুলুন"
 
-#: app/templates/scorer/football.html:37
-msgid "Scoreboard"
-msgstr "স্কোরবোর্ড"
-
-#: app/templates/scorer/football.html:60
+#: app/templates/scorer/football.html:61
 msgid "Match clock"
 msgstr "ম্যাচ ঘড়ি"
 
-#: app/templates/scorer/football.html:62
+#: app/templates/scorer/football.html:63
 msgid "Start"
 msgstr "শুরু"
 
-#: app/templates/scorer/football.html:63
+#: app/templates/scorer/football.html:64
 msgid "Pause"
 msgstr "বিরতি"
 
-#: app/templates/scorer/football.html:64
+#: app/templates/scorer/football.html:65
 msgid "Resume"
 msgstr "চালু করুন"
 
-#: app/templates/scorer/football.html:65
+#: app/templates/scorer/football.html:66
 msgid "End period"
 msgstr "পর্ব শেষ"
 
-#: app/templates/scorer/football.html:66
+#: app/templates/scorer/football.html:67
 msgid "Next period"
 msgstr "পরবর্তী পর্ব"
 
-#: app/templates/scorer/football.html:67
+#: app/templates/scorer/football.html:68
 msgid "Extra time"
 msgstr "অতিরিক্ত সময়"
 
-#: app/templates/scorer/football.html:68
+#: app/templates/scorer/football.html:69
 msgid "+ Stoppage"
 msgstr "+ স্টপেজ"
 
-#: app/templates/scorer/football.html:69
+#: app/templates/scorer/football.html:70
 msgid "Full time"
 msgstr "পূর্ণ সময়"
 
-#: app/templates/scorer/football.html:73
+#: app/templates/scorer/football.html:74
 msgid "No player selected"
 msgstr "কোনো খেলোয়াড় নির্বাচন করা হয়নি"
 
-#: app/templates/scorer/football.html:97
+#: app/templates/scorer/football.html:98
 msgid "Record an event"
 msgstr "ইভেন্ট রেকর্ড করুন"
 
-#: app/templates/scorer/football.html:99
+#: app/templates/scorer/football.html:100
 msgid "Goal"
 msgstr "গোল"
 
-#: app/templates/scorer/football.html:100
+#: app/templates/scorer/football.html:101
 msgid "Own goal"
 msgstr "আত্মঘাতী গোল"
 
-#: app/templates/scorer/football.html:101
+#: app/templates/scorer/football.html:102
 msgid "Penalty"
 msgstr "পেনাল্টি"
 
-#: app/templates/scorer/football.html:102
+#: app/templates/scorer/football.html:103
 msgid "Missed pen"
 msgstr "মিস পেনাল্টি"
 
-#: app/templates/scorer/football.html:103
-#: app/templates/scorer/football.html:157
+#: app/templates/scorer/football.html:104
+#: app/templates/scorer/football.html:160
 msgid "Yellow"
 msgstr "হলুদ"
 
-#: app/templates/scorer/football.html:104
-#: app/templates/scorer/football.html:157
+#: app/templates/scorer/football.html:105
+#: app/templates/scorer/football.html:160
 msgid "Red"
 msgstr "লাল"
 
-#: app/templates/scorer/football.html:105
+#: app/templates/scorer/football.html:106
 msgid "Injury"
 msgstr "আঘাত"
 
-#: app/templates/scorer/football.html:109
+#: app/templates/scorer/football.html:107
+msgid "Shootout goal"
+msgstr "শুটআউট গোল"
+
+#: app/templates/scorer/football.html:108
+msgid "Shootout miss"
+msgstr "শুটআউট মিস"
+
+#: app/templates/scorer/football.html:112
 msgid "Assist (optional)"
 msgstr "অ্যাসিস্ট (ঐচ্ছিক)"
 
-#: app/templates/scorer/football.html:118
+#: app/templates/scorer/football.html:121
 msgid "Substitute in"
 msgstr "বিকল্প খেলোয়াড়"
 
-#: app/templates/scorer/football.html:126
+#: app/templates/scorer/football.html:129
 msgid "Substitution"
 msgstr "বদল"
 
-#: app/templates/scorer/football.html:131
+#: app/templates/scorer/football.html:134
 msgid "Events"
 msgstr "ইভেন্ট"
 
-#: app/templates/scorer/football.html:143
+#: app/templates/scorer/football.html:146
 msgid "Undo"
 msgstr "আনডু"
 
-#: app/templates/scorer/football.html:147
+#: app/templates/scorer/football.html:150
 msgid "No events yet."
 msgstr "এখনো কোনো ইভেন্ট নেই।"
 
-#: app/templates/scorer/football.html:153
+#: app/templates/scorer/football.html:156
 msgid "Player stats"
 msgstr "খেলোয়াড় পরিসংখ্যান"
 
-#: app/templates/scorer/football.html:157
+#: app/templates/scorer/football.html:160
 msgid "Side"
 msgstr "পক্ষ"
 
-#: app/templates/scorer/football.html:157
+#: app/templates/scorer/football.html:160
 msgid "Goals"
 msgstr "গোল"
 
-#: app/templates/scorer/football.html:157
+#: app/templates/scorer/football.html:160
 msgid "Assists"
 msgstr "অ্যাসিস্ট"
 
 #: app/templates/scorer/lineups.html:10
 msgid "Confirm lineups"
 msgstr "লাইনআপ নিশ্চিত করুন"
-
-#: app/templates/scorer/lineups.html:13
-msgid "Back to scorer"
-msgstr "স্কোরারে ফিরে যান"
 
 #: app/templates/scorer/lineups.html:59
 msgid "Save lineups"

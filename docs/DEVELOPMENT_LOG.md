@@ -1,6 +1,6 @@
 # Development Log
 
-## 2026-12-10 — Phase 1: Project foundation
+## 2026-12-10 â€” Phase 1: Project foundation
 
 ### Environment verified
 
@@ -22,7 +22,7 @@
 - IFAB Laws of the Game 2026/27, effective 1 July 2026.
 - MCC Laws of Cricket 2017 Code, 4th Edition 2026, effective 1 October 2026.
 - ICC Men's T20I Playing Conditions, effective October 2026.
-- BWF Laws of Badminton and the approved 3×15 system, effective 4 January 2027, with 3×21 retained as an alternate.
+- BWF Laws of Badminton and the approved 3Ã—15 system, effective 4 January 2027, with 3Ã—21 retained as an alternate.
 
 Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 
@@ -54,7 +54,7 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - The homepage live section intentionally shows an empty state; no fake statistics are used.
 - Production deployment is out of scope by project decision.
 
-## 2026-12-10 — Phase 2: Authentication and administration
+## 2026-12-10 â€” Phase 2: Authentication and administration
 
 ### Branch
 
@@ -93,7 +93,7 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - Organizer and scorer portals are not built yet; global roles are in place for later scoped permissions.
 - Audit coverage currently focuses on account administration.
 
-## 2026-12-10 — Phase 3: Community directory
+## 2026-12-10 â€” Phase 3: Community directory
 
 ### Branch
 
@@ -130,7 +130,7 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - Location reference data is not seeded; administrators add their own hierarchy.
 - Multi-sport player eligibility is represented by the primary sport and roster membership; a dedicated `player_sport` table is deferred.
 
-## 2026-12-10 — Phase 4: Tournaments, rulesets, and fixtures
+## 2026-12-10 â€” Phase 4: Tournaments, rulesets, and fixtures
 
 ### Branch
 
@@ -138,7 +138,7 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 
 ### Implemented
 
-- Ruleset model with integer versioning, Pydantic-validated JSON config, one default per sport, and seeded presets for 11/7/5-a-side football, T10/T12/T20/custom cricket, and 3×21/3×15 badminton.
+- Ruleset model with integer versioning, Pydantic-validated JSON config, one default per sport, and seeded presets for 11/7/5-a-side football, T10/T12/T20/custom cricket, and 3Ã—21/3Ã—15 badminton.
 - Tournament model with sport, category, organizer, location, venue, ruleset, dates, registration settings, format, status, entry limit, and configurable tiebreak keys.
 - Tournament staff assignments and approved-entry management with team, player, and pair entries, seeds, statuses, and duplicate prevention.
 - Match, MatchSide, and MatchOfficial models with a ruleset snapshot, version field, score summary, winner, status, venue, scorer, and official assignment.
@@ -162,11 +162,11 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - `league` currently generates a single round robin, not home-and-away fixtures.
 - Group-plus-knockout semifinal slots are placeholders until the organizer resolves them from the match edit form.
 - Tournament squad eligibility is represented by the team roster; a dedicated `tournament_squad_member` table is deferred.
-- Scoped scorer permissions are assigned now but enforced when the scoring consoles land in Phases 5–7.
+- Scoped scorer permissions are assigned now but enforced when the scoring consoles land in Phases 5â€“7.
 - Standings depend on the `score_summary` convention and are empty until matches are completed by a scorer.
 - No public tournament, fixture, or match pages yet; those arrive in Phase 8.
 
-## 2026-12-10 — Phase 5: Football scoring
+## 2026-12-10 â€” Phase 5: Football scoring
 
 ### Branch
 
@@ -203,3 +203,45 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - No public football match page yet; the public state API is ready for Phase 8.
 - No VAR or goal-line technology.
 - `MatchCorrection` is represented by the compensating event, correction link, and reason rather than a separate table.
+
+## 2026-12-10 — Phase 6: Cricket scoring
+
+### Branch
+
+- `feature/06-cricket-scoring`.
+
+### Implemented
+
+- Typed cricket projections: `cricket_match_state`, `cricket_innings`, `cricket_lineup`, `cricket_delivery`, and `cricket_wicket` linked to the canonical `match_event` log.
+- Pure, deterministic ball-by-ball engine with toss-driven innings setup, batting order, opening batters and bowler, and ruleset-driven over and wicket limits.
+- Legal-ball accounting: wides, no-balls, and penalty runs do not advance the over; byes and leg byes do.
+- Extras handling for wides, no-balls, byes, leg byes, and penalty runs, including batter runs on a no-ball and correct strike rotation.
+- Wicket handling for bowled, caught, lbw, run out, stumped, hit wicket, retired hurt, retired out, and other, with fielder validation and explicit bowler credit.
+- All-out, overs-completed, and target-reached innings completion; automatic second-innings creation with the target; run, wicket, and tie results.
+- Bowler restrictions: no consecutive overs and a ruleset-driven maximum overs per bowler.
+- Innings replay from non-voided deliveries, optimistic concurrency with `expected_version`, client UUID idempotency, and append-only audit events.
+- Undo as a compensating event, including reversal of the first-innings interval and the second-innings result.
+- Batting and bowling scorecards, extras, fall of wickets, recent deliveries, current and required run rates, and available batters and bowlers.
+- Public cricket state and scorecard APIs with ETag/`If-None-Match`; scorer delivery and undo APIs.
+- Dark, mobile-first cricket scorer console with large run buttons, extras and wicket entry, bowler selection, live scorecards, recent deliveries, undo, and network status.
+- Separate match setup and second-innings setup pages.
+- Bengali translations for the cricket scorer interface.
+- Unit tests for the pure engine and integration tests for setup, scoring, extras, wickets, overs, innings transitions, undo, API flow, permissions, and console rendering.
+
+### Verified results
+
+- `pytest -q`: 177 passed.
+- `pytest --cov=app`: 83% total coverage.
+- `ruff check .` and `ruff format --check .`: clean.
+- Migration `afa4365816a9` applied to the development database; `flask db check` reports no pending operations.
+- The test database is created from the SQLAlchemy metadata, so the new cricket tables are exercised by the full suite.
+
+### Known gaps
+
+- No free-hit tracking after a no-ball.
+- No DRS, Hawk-Eye, or ball tracking.
+- No declarations, follow-ons, multi-day matches, rain interruptions, Duckworth-Lewis-Stern, or super overs.
+- A retired-hurt batter cannot return later in the innings; the replacement is permanent.
+- No offline delivery queue or multi-device conflict reconciliation yet; these belong to Phase 9.
+- The cricket console JavaScript is not browser-tested with Playwright yet; that is part of Phase 10.
+- No public cricket match page yet; the public state API is ready for Phase 8.

@@ -114,6 +114,99 @@ Public endpoint returning:
 {"stats": [{"player_id": 12, "player_name": "Rahim", "side": "A", "starter": true, "goals": 1, "assists": 0, "yellow_cards": 0, "red_cards": 0}]}
 ```
 
+## Cricket match state
+
+### `GET /api/v1/cricket/matches/<match_id>/state`
+
+Public read endpoint for a cricket match. The response includes:
+
+```json
+{
+  "match": {"id": 9, "slug": "final", "status": "live", "version": 14, "tournament": "Gram Cup", "round": "Final"},
+  "state": {"status": "live", "innings_number": 1, "target": null, "toss_winner_side": "A", "toss_decision": "bat"},
+  "sides": {"A": {"display_name": "South Para XI", "entry_id": 3}, "B": {"display_name": "North Para XI", "entry_id": 4}},
+  "score": {"a": {"runs": 87, "wickets": 3, "overs": "12.4", "balls_per_over": 6}, "b": {"runs": 0, "wickets": 0, "overs": "0.0", "balls_per_over": 6}},
+  "scorecard": {
+    "innings": {"number": 1, "batting_side": "A", "bowling_side": "B", "runs": 87, "wickets": 3, "overs": "12.4", "target": null, "status": "in_progress"},
+    "batting": [],
+    "bowling": [],
+    "extras": {"wides": 2, "no_balls": 1, "byes": 0, "leg_byes": 1, "penalty": 0, "total": 4},
+    "fall_of_wickets": [],
+    "recent": [],
+    "current": {"striker_id": 31, "non_striker_id": 32, "bowler_id": 45, "striker": "Rahim", "non_striker": "Karim", "bowler": "Sajid", "required_runs": null, "required_balls": 44, "current_run_rate": 6.86, "required_run_rate": null, "last_bowler_id": 44},
+    "available_batters": [[33, "Nasir"]]
+  },
+  "lineups": [],
+  "available_bowlers": [[45, "Sajid"]],
+  "server_time": "2026-12-10T12:00:00+00:00",
+  "etag": "W/\"cricket-9-v14\""
+}
+```
+
+The response includes an `ETag` header. Send `If-None-Match` with the previous value; an unchanged match returns `304 Not Modified`. The state response is not cached by browsers (`Cache-Control: no-cache`).
+
+### `GET /api/v1/cricket/matches/<match_id>/scorecard`
+
+Returns `{"scorecard": {...}}` with the same scorecard object. It does not require authentication.
+
+## Cricket deliveries
+
+### `POST /api/v1/cricket/matches/<match_id>/deliveries`
+
+Requires a signed-in scorer, tournament scorer, or administrator.
+
+Request:
+
+```json
+{
+  "client_uuid": "8c4b3e6e-6b7a-4f1e-9b0a-2f7c5d3e1a90",
+  "expected_version": 13,
+  "payload": {
+    "runs_batter": 2,
+    "extras_type": "no_ball",
+    "extras_runs": 1,
+    "is_wicket": false,
+    "new_bowler_id": 46
+  }
+}
+```
+
+Payload fields:
+
+- `runs_batter` — 0 to 6; must be 0 for wides, byes, leg byes, and penalty runs.
+- `extras_type` — `wide`, `no_ball`, `bye`, `leg_bye`, `penalty`, or `null`.
+- `extras_runs` — extra runs; at least one for every extra type.
+- `is_wicket`, `wicket_type`, `dismissed_player_id`, `fielder_id`, `new_batter_id` — wicket details.
+- `new_bowler_id` — required when the previous over is complete; the same bowler cannot bowl consecutive overs.
+
+Rules:
+
+- `client_uuid` must be unique per match. Replaying it returns the current state without applying the delivery twice.
+- `expected_version` must match the current `match.version`. A stale value returns `409` with `state`.
+- A wide, no-ball, or penalty delivery does not count as a legal ball.
+- A new batter is required after a wicket unless the wicket ends the innings.
+- Only a run out or stumping is allowed on a wide or no-ball.
+
+Responses match the football event endpoint.
+
+## Cricket undo
+
+### `POST /api/v1/cricket/matches/<match_id>/undo`
+
+Request:
+
+```json
+{
+  "client_uuid": "a2f4b1c3-7d8e-4a90-9f2b-1c3d5e7f9a01",
+  "expected_version": 14,
+  "reason": "Wrong runs recorded"
+}
+```
+
+The last non-voided delivery is voided, a compensating `undo` event is created, and the innings is replayed. Undoing the final ball of the first innings removes the pending second innings; undoing the final ball of the second innings clears the match result.
+
+Responses match the delivery endpoint.
+
 ## Authentication errors
 
 The scorer API returns JSON rather than HTML redirects:
@@ -123,4 +216,4 @@ The scorer API returns JSON rather than HTML redirects:
 
 ## Not yet implemented
 
-Cricket and badminton scoring APIs, public tournament APIs, and the offline synchronization endpoints are added in their respective phases. The public football state endpoint is already suitable for the Phase 8 live match page.
+Badminton scoring APIs, public tournament APIs, and the offline synchronization endpoints are added in their respective phases. The public football and cricket state endpoints are already suitable for the Phase 8 live match pages.

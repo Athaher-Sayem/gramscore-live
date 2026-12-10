@@ -13,6 +13,7 @@ from flask_wtf.csrf import CSRFError
 from app.blueprints import (
     admin_blueprints,
     api_bp,
+    cricket_api_bp,
     football_api_bp,
     scorer_bp,
 )
@@ -82,6 +83,7 @@ def create_app(config_name: str | None = None) -> Flask:
         app.register_blueprint(blueprint)
     app.register_blueprint(api_bp)
     app.register_blueprint(football_api_bp)
+    app.register_blueprint(cricket_api_bp)
     app.register_blueprint(scorer_bp)
     app.add_url_rule("/healthz", "healthz", healthz)
 

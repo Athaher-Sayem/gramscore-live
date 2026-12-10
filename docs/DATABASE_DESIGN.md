@@ -325,7 +325,7 @@ Unique `(match_id, side)`, unique `(match_id, entry_id)` (nulls allowed). Knocko
 
 Unique `(match_id, client_uuid)`, unique `(match_id, seq)`. Index `(match_id, created_at)`, `(match_id, event_type)`.
 
-`match_event` is the canonical audit and synchronization record. The typed `football_event` projection is derived from it. Undo creates a new event with `correction_of_id`, marks the target `voided_at`, and sets the football projection's `is_void` flag; nothing is deleted.
+`match_event` is the canonical audit and synchronization record. The typed football and cricket projections are derived from it. Undo creates a new event with `correction_of_id`, marks the target `voided_at`, and sets the projection's `is_void` flag; nothing is deleted.
 
 ### `match_correction`
 
@@ -360,12 +360,17 @@ One row per match.
 
 ### `cricket_match_state`
 
-- match_id PK/FK, current_innings_id nullable, target nullable, status, last_event_seq, updated_at.
+- match_id PK/FK, current_innings_id nullable FK, innings_number, target nullable, toss_winner_side, toss_decision, status, last_event_seq, updated_at.
 
 ### `cricket_innings`
 
-- id, match_id, innings_number, batting_side, bowling_side, runs, wickets, legal_balls, wides, no_balls, byes, leg_byes, penalty_runs, target, status, started_at, ended_at.
+- id, match_id, innings_number, batting_side, bowling_side, opening_striker_id, opening_non_striker_id, opening_bowler_id, target nullable, status, max_overs, max_wickets, balls_per_over, runs, wickets, legal_balls, wides, no_balls, byes, leg_byes, penalty_runs, started_at, ended_at.
 - Unique `(match_id, innings_number)`.
+
+### `cricket_lineup`
+
+- id, match_id, side, player_id, batting_order, is_captain, is_wicketkeeper.
+- Unique `(match_id, player_id)`.
 
 ### `cricket_delivery`
 
@@ -377,24 +382,24 @@ One row per match.
 | event_id | FK match_event | unique |
 | over_number | integer | 1-based |
 | ball_in_over | integer | next legal ball number, 1..balls_per_over |
-| batter_id, non_striker_id, bowler_id | FK player | required |
+| batter_id, non_striker_id, bowler_id | FK player | nullable on player deletion |
+| new_batter_id | FK player | nullable, incoming batter after a wicket |
 | runs_batter | integer | default 0 |
 | extras_type | varchar(16) | wide, no_ball, bye, leg_bye, penalty, null |
 | extras_runs | integer | default 0 |
-| is_legal_ball | boolean | false for wide/no-ball |
+| is_legal_ball | boolean | false for wide/no-ball/penalty |
 | is_wicket | boolean | default false |
-| wicket_id | FK cricket_wicket | nullable |
 | is_void | boolean | default false |
 | created_at | timestamptz | |
 
-Indexes: `(innings_id, over_number, ball_in_over)`, `(match_id, created_at)`, `(bowler_id)`, `(batter_id)`.
+Indexes: `(match_id)`, `(innings_id)`.
 
 ### `cricket_wicket`
 
-- id, match_id, innings_id, delivery_id nullable, dismissed_player_id, wicket_type, bowler_id nullable, fielder_id nullable, batter_runs_at_dismissal, team_runs_at_dismissal, is_void, created_at.
+- id, match_id, innings_id, delivery_id nullable unique, dismissed_player_id nullable, wicket_type, bowler_id nullable, fielder_id nullable, batter_runs_at_dismissal, team_runs_at_dismissal, is_void, created_at.
 - Bowler credit is stored explicitly because run outs and retired dismissals are not credited to the bowler.
 
-Batting and bowling scorecards are derived from non-voided deliveries and wickets. Per-match totals are computed in the service layer and cached through ETags; career aggregates use indexed queries. If measurements show a need, per-match materialized stat tables can be added without changing the event source.
+Batting and bowling scorecards are derived from non-voided deliveries and wickets. Per-match totals are computed by replaying the deliveries in the service layer and cached through ETags; career aggregates use indexed queries. If measurements show a need, per-match materialized stat tables can be added without changing the event source.
 
 ## 8. Badminton
 

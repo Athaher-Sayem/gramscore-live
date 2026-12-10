@@ -30,6 +30,27 @@ def _float_value(value, preferred: str) -> float | None:
         return None
 
 
+def _overs_value(value) -> float | None:
+    """Convert an overs display such as ``12.4`` into 12 + 4/6 overs."""
+    balls_per_over = 6
+    if isinstance(value, dict):
+        balls_per_over = int(value.get("balls_per_over") or 6)
+        value = value.get("overs")
+    if value is None:
+        return None
+    text = str(value)
+    if "." in text:
+        whole, balls = text.split(".", 1)
+        try:
+            return int(whole) + int(balls) / balls_per_over
+        except (TypeError, ValueError):
+            return None
+    try:
+        return float(text)
+    except (TypeError, ValueError):
+        return None
+
+
 def _new_row(entry) -> dict:
     return {
         "entry": entry,
@@ -124,8 +145,8 @@ def compute_standings(tournament: Tournament) -> list[dict]:
         elif sport == "cricket":
             runs_a = _int_value(summary.get("a"), "runs")
             runs_b = _int_value(summary.get("b"), "runs")
-            overs_a = _float_value(summary.get("a"), "overs")
-            overs_b = _float_value(summary.get("b"), "overs")
+            overs_a = _overs_value(summary.get("a"))
+            overs_b = _overs_value(summary.get("b"))
             if runs_a is not None:
                 row_a["runs_for"] += runs_a
                 row_b["runs_against"] += runs_a

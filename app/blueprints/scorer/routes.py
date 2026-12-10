@@ -11,20 +11,24 @@ from flask import (
 from flask_babel import gettext as _
 from flask_login import current_user, login_required
 
+from app.blueprints.admin.community_forms import select_choices
 from app.blueprints.scorer.forms import (
+    CricketSecondInningsForm,
+    CricketSetupForm,
     FootballLineupForm,
     lineup_choices,
     optional_choices,
 )
 from app.extensions import db
 from app.models import Match
+from app.services import cricket_scoring
 from app.services.football_scoring import (
-    can_score_match,
     lineups_for_match,
     player_choices_for_side,
     save_lineups,
     state_payload,
 )
+from app.services.scoring.access import can_score_match
 
 scorer_bp = Blueprint("scorer", __name__, url_prefix="/scorer")
 
@@ -32,6 +36,15 @@ scorer_bp = Blueprint("scorer", __name__, url_prefix="/scorer")
 def _football_match(match_id: int) -> Match:
     match = db.session.get(Match, match_id)
     if match is None or match.sport.code != "football":
+        abort(404)
+    if not can_score_match(current_user, match):
+        abort(403)
+    return match
+
+
+def _cricket_match(match_id: int) -> Match:
+    match = db.session.get(Match, match_id)
+    if match is None or match.sport.code != "cricket":
         abort(404)
     if not can_score_match(current_user, match):
         abort(403)
@@ -51,6 +64,11 @@ def _set_lineup_choices(form: FootballLineupForm, match: Match) -> None:
 @scorer_bp.get("/matches/<int:match_id>")
 @login_required
 def console(match_id: int):
+    match = db.session.get(Match, match_id)
+    if match is None:
+        abort(404)
+    if match.sport.code == "cricket":
+        return redirect(url_for("scorer.cricket_console", match_id=match.id))
     match = _football_match(match_id)
     state = state_payload(match)
     db.session.commit()
@@ -116,3 +134,112 @@ def lineups(match_id: int):
             return redirect(url_for("scorer.console", match_id=match.id))
 
     return render_template("scorer/lineups.html", match=match, form=form)
+
+
+@scorer_bp.get("/cricket/matches/<int:match_id>")
+@login_required
+def cricket_console(match_id: int):
+    match = _cricket_match(match_id)
+    state = cricket_scoring.state_payload(match)
+    db.session.commit()
+    return render_template(
+        "scorer/cricket.html",
+        match=match,
+        state=state,
+        state_url=url_for("cricket_api.state", match_id=match.id),
+        deliveries_url=url_for("cricket_api.deliveries", match_id=match.id),
+        undo_url=url_for("cricket_api.undo", match_id=match.id),
+        setup_url=url_for("scorer.cricket_setup", match_id=match.id),
+        innings_setup_url=url_for("scorer.cricket_innings_setup", match_id=match.id),
+    )
+
+
+@scorer_bp.route("/cricket/matches/<int:match_id>/setup", methods=["GET", "POST"])
+@login_required
+def cricket_setup(match_id: int):
+    match = _cricket_match(match_id)
+    current_state = cricket_scoring.get_or_create_state(match)
+    if current_state.status != "setup":
+        flash(_("The match setup has already been completed."), "danger")
+        return redirect(url_for("scorer.cricket_console", match_id=match.id))
+
+    form = CricketSetupForm()
+    players_a = cricket_scoring.player_choices_for_side(match, "A")
+    players_b = cricket_scoring.player_choices_for_side(match, "B")
+    form.side_a_players.choices = select_choices(players_a)
+    form.side_b_players.choices = select_choices(players_b)
+    opening_choices = [(player_id, f"A — {name}") for player_id, name in players_a] + [
+        (player_id, f"B — {name}") for player_id, name in players_b
+    ]
+    form.opening_striker_id.choices = select_choices(opening_choices)
+    form.opening_non_striker_id.choices = select_choices(opening_choices)
+    form.opening_bowler_id.choices = select_choices(opening_choices)
+
+    if form.validate_on_submit():
+        try:
+            cricket_scoring.setup_match(
+                match,
+                side_a_players=form.side_a_players.data,
+                side_b_players=form.side_b_players.data,
+                toss_winner_side=form.toss_winner_side.data,
+                toss_decision=form.toss_decision.data,
+                opening_striker_id=form.opening_striker_id.data,
+                opening_non_striker_id=form.opening_non_striker_id.data,
+                opening_bowler_id=form.opening_bowler_id.data,
+            )
+        except ValueError as error:
+            db.session.rollback()
+            flash(str(error), "danger")
+        else:
+            db.session.commit()
+            flash(_("Cricket match started."), "success")
+            return redirect(url_for("scorer.cricket_console", match_id=match.id))
+
+    return render_template("scorer/cricket_setup.html", match=match, form=form)
+
+
+@scorer_bp.route("/cricket/matches/<int:match_id>/innings/setup", methods=["GET", "POST"])
+@login_required
+def cricket_innings_setup(match_id: int):
+    match = _cricket_match(match_id)
+    state = cricket_scoring.get_or_create_state(match)
+    innings = state.current_innings
+    if innings is None or innings.status != "pending_setup":
+        flash(_("The second innings is not waiting for setup."), "danger")
+        return redirect(url_for("scorer.cricket_console", match_id=match.id))
+
+    form = CricketSecondInningsForm()
+    batting = [
+        (row.player_id, row.player.display_name)
+        for row in cricket_scoring.lineups_for_match(match, innings.batting_side)
+    ]
+    bowling = [
+        (row.player_id, row.player.display_name)
+        for row in cricket_scoring.lineups_for_match(match, innings.bowling_side)
+    ]
+    form.opening_striker_id.choices = select_choices(batting)
+    form.opening_non_striker_id.choices = select_choices(batting)
+    form.opening_bowler_id.choices = select_choices(bowling)
+
+    if form.validate_on_submit():
+        try:
+            cricket_scoring.setup_second_innings(
+                match,
+                opening_striker_id=form.opening_striker_id.data,
+                opening_non_striker_id=form.opening_non_striker_id.data,
+                opening_bowler_id=form.opening_bowler_id.data,
+            )
+        except ValueError as error:
+            db.session.rollback()
+            flash(str(error), "danger")
+        else:
+            db.session.commit()
+            flash(_("Second innings started."), "success")
+            return redirect(url_for("scorer.cricket_console", match_id=match.id))
+
+    return render_template(
+        "scorer/cricket_innings_setup.html",
+        match=match,
+        innings=innings,
+        form=form,
+    )

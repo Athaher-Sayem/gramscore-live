@@ -1854,6 +1854,227 @@ tr:last-child td {
   color: var(--amber);
 }
 
+/* Cricket scorer console */
+
+.cricket-scoreboard {
+  grid-template-columns: 1fr 1fr;
+}
+
+.cricket-team-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--charcoal-800);
+}
+
+.cricket-team-score.is-batting {
+  border: 1px solid var(--amber);
+}
+
+.cricket-runs {
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.cricket-overs {
+  color: #9fb2a6;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.cricket-match-line {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: #d7e6dc;
+  font-size: 0.85rem;
+}
+
+.cricket-rates {
+  color: #9fb2a6;
+  font-family: var(--font-mono);
+}
+
+.cricket-crease-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cricket-crease-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--charcoal-700);
+  border-radius: 10px;
+  background: var(--charcoal-800);
+}
+
+.cricket-crease-label {
+  color: #9fb2a6;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cricket-crease-card strong {
+  color: var(--paper);
+  font-size: 1.05rem;
+}
+
+.cricket-crease-meta {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.cricket-runs-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cricket-run-btn {
+  min-height: 56px;
+  border: 1px solid var(--charcoal-700);
+  border-radius: 12px;
+  background: var(--charcoal-800);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cricket-run-btn:hover:not(:disabled) {
+  border-color: var(--amber);
+}
+
+.cricket-run-btn.is-active {
+  border-color: var(--amber);
+  background: #2a2a1c;
+  color: var(--amber);
+}
+
+.cricket-run-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cricket-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cricket-form-grid:last-child {
+  margin-bottom: 0;
+}
+
+.cricket-wicket-toggle {
+  justify-content: flex-end;
+}
+
+.cricket-wicket-toggle input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--amber);
+}
+
+.cricket-delivery-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cricket-recent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cricket-ball {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--charcoal-700);
+  border-radius: 999px;
+  background: var(--charcoal-800);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 900;
+  justify-content: center;
+}
+
+.cricket-ball small {
+  color: #9fb2a6;
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cricket-ball strong {
+  color: var(--live-dark);
+}
+
+.cricket-ball.is-wicket {
+  border-color: var(--live-dark);
+  background: #3a1d1b;
+}
+
+.cricket-scorecards {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 14px;
+}
+
+.cricket-extras,
+.cricket-fow {
+  margin: 10px 0 0;
+  color: #9fb2a6;
+  font-size: 0.82rem;
+}
+
+.cricket-fow strong {
+  color: #d7e6dc;
+}
+
+@media (max-width: 760px) {
+  .cricket-scorecards,
+  .cricket-crease-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cricket-runs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cricket-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .lineup-section {
   padding: 18px 0;
   border-bottom: 1px solid var(--line);
