@@ -18,6 +18,7 @@ from app.models import (
     Venue,
 )
 from app.models.match import MATCH_STATUSES
+from app.services.progression import update_later_rounds
 from app.utils.text import unique_slug
 from flask import current_app
 from sqlalchemy import or_, select
@@ -453,6 +454,7 @@ def update_match(
             )
         )
     db.session.flush()
+    update_later_rounds(match)
     return match
 
 

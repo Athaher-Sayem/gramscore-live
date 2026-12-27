@@ -24,7 +24,7 @@ from app.blueprints.public import public_bp
 from app.config import CONFIG_MAP, validate_production_config
 from app.extensions import babel, csrf, db, limiter, login_manager, migrate
 from app.utils.http import page_url
-from app.utils.i18n import format_datetime, get_locale, get_timezone
+from app.utils.i18n import format_datetime, format_day, get_locale, get_timezone
 
 __version__ = "0.1.0"
 
@@ -168,6 +168,7 @@ def _register_template_context(app: Flask) -> None:
         }
 
     app.jinja_env.filters["datetime"] = format_datetime
+    app.jinja_env.filters["day"] = format_day
 
 
 def _register_active_user_guard(app: Flask) -> None:
@@ -222,6 +223,21 @@ def _register_cli(app: Flask) -> None:
         seed_rulesets()
         db.session.commit()
         click.echo("Sports, categories, and rulesets seeded.")
+
+    @app.cli.command("seed-demo")
+    @click.option(
+        "--password", help="Also let the demo scorer sign in as demo_scorer with this password."
+    )
+    def seed_demo_command(password):
+        """Add three demo tournaments with finished, live and coming matches."""
+        from app.services.demo import seed_demo
+
+        try:
+            seed_demo(password=password)
+        except ValueError as error:
+            db.session.rollback()
+            raise click.ClickException(str(error)) from error
+        click.echo("Demo tournaments created.")
 
     @app.cli.command("create-admin")
     @click.option("--username", prompt=True)

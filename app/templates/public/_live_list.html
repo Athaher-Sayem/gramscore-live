@@ -1,0 +1,15 @@
+{% if live %}
+<div class="score-grid">{% for match in live %}{% include "public/_match_card.html" %}{% endfor %}</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-icon" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" focusable="false">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+    </svg>
+  </div>
+  <h3>{{ _('No matches are live right now.') }}</h3>
+  <p>{{ _('Once a scorer starts a match, the score will appear here.') }}</p>
+</div>
+{% endif %}

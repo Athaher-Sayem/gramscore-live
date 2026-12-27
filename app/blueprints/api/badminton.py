@@ -12,7 +12,7 @@ from app.services.badminton_scoring import (
     state_payload,
     undo_last_event,
 )
-from app.services.scoring.access import can_score_match
+from app.services.scoring.access import can_score_match, can_view_match
 
 badminton_api_bp = Blueprint("badminton_api", __name__, url_prefix="/api/v1")
 
@@ -34,7 +34,7 @@ def _error(code: str, message: str, status: int, state=None):
 @badminton_api_bp.get("/badminton/matches/<int:match_id>/state")
 def state(match_id: int):
     match = _badminton_match(match_id)
-    if match is None:
+    if match is None or not can_view_match(current_user, match):
         return _error("not_found", "Badminton match not found.", 404)
     payload = state_payload(match)
     db.session.commit()

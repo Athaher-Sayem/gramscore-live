@@ -19,6 +19,7 @@
       </a>
       <div class="scorer-header-meta">
         <span id="network-status" class="network-pill">{{ _('Online') }}</span>
+        <a class="scorer-link" href="{{ url_for('scorer.my_matches') }}">{{ _('My matches') }}</a>
         {% if current_user.is_admin %}
           <a class="scorer-link" href="{{ url_for('admin_matches.matches') }}">{{ _('Admin') }}</a>
         {% endif %}

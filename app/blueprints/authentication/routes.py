@@ -19,11 +19,18 @@ from app.utils.http import is_safe_next
 auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
 
 
+def _start_page() -> str:
+    """Administrators start at the dashboard, everyone else at the matches they score."""
+    if current_user.is_superadmin or current_user.is_admin:
+        return url_for("admin.dashboard")
+    return url_for("scorer.my_matches")
+
+
 @auth_bp.route("/login", methods=["GET", "POST"])
 @limiter.limit("10 per minute", methods=["POST"])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for("admin.dashboard"))
+        return redirect(_start_page())
 
     form = LoginForm()
     if form.validate_on_submit():
@@ -42,7 +49,7 @@ def login():
 
             next_url = request.args.get("next")
             if not is_safe_next(next_url):
-                next_url = url_for("admin.dashboard")
+                next_url = _start_page()
             return redirect(next_url)
 
     return render_template("authentication/login.html", form=form)

@@ -11,7 +11,7 @@ from app.services.cricket_scoring import (
     state_payload,
     undo_last_delivery,
 )
-from app.services.scoring.access import can_score_match
+from app.services.scoring.access import can_score_match, can_view_match
 
 cricket_api_bp = Blueprint("cricket_api", __name__, url_prefix="/api/v1")
 
@@ -33,7 +33,7 @@ def _error(code: str, message: str, status: int, state=None):
 @cricket_api_bp.get("/cricket/matches/<int:match_id>/state")
 def state(match_id: int):
     match = _cricket_match(match_id)
-    if match is None:
+    if match is None or not can_view_match(current_user, match):
         return _error("not_found", "Cricket match not found.", 404)
     payload = state_payload(match)
     db.session.commit()
@@ -49,7 +49,7 @@ def state(match_id: int):
 @cricket_api_bp.get("/cricket/matches/<int:match_id>/scorecard")
 def scorecard(match_id: int):
     match = _cricket_match(match_id)
-    if match is None:
+    if match is None or not can_view_match(current_user, match):
         return _error("not_found", "Cricket match not found.", 404)
     payload = state_payload(match)
     db.session.commit()

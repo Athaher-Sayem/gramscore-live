@@ -1,0 +1,17 @@
+{% if detail.games %}
+  <h2 class="section-gap">{{ _('Games') }}</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="{{ _('Games') }}">
+    <table class="scorecard">
+      <thead><tr><th>{{ _('Side') }}</th>{% for game in detail.games %}<th>{{ game.game_number }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for side in match.sides %}
+          <tr><td><strong>{{ side.display_name_snapshot }}</strong></td>{% for game in detail.games %}{% set points = game.points_a if side.side == 'A' else game.points_b %}<td>{% if game.winner_side == side.side %}<strong>{{ points }}</strong>{% else %}{{ points }}{% endif %}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% if match.status in live_statuses and detail.recent %}
+  <h2 class="section-gap">{{ _('Last rallies') }}</h2>
+  <ol class="balls">{% for rally in detail.recent %}<li class="ball ball-wide">{{ rally.points_a }}–{{ rally.points_b }}</li>{% endfor %}</ol>
+{% endif %}

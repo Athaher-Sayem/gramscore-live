@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Tournaments') }} — {{ app_name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="page-title">{{ _('Tournaments') }}</h1>
+    {% if tournaments %}
+      <div class="score-grid">
+        {% for item in tournaments %}
+          <a class="score-card" href="{{ url_for('public.tournament', slug=item.slug) }}">
+            <span class="score-card-top">
+              <span>{{ item.sport.name_bn if current_locale == 'bn' and item.sport.name_bn else item.sport.name }}</span>
+              <span class="badge {% if item.status == 'ongoing' %}badge-live{% elif item.status == 'completed' %}badge-completed{% else %}badge-scheduled{% endif %}">{{ tournament_status_labels.get(item.status, item.status) }}</span>
+            </span>
+            <strong class="card-title">{{ item.name }}</strong>
+            <span class="score-meta">{{ item.start_date|day }} – {{ item.end_date|day }}<span class="score-meta-line">{{ item.location.name_bn if current_locale == 'bn' and item.location.name_bn else item.location.name }}</span></span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><h3>{{ _('No tournaments yet.') }}</h3><p>{{ _('Tournaments appear here when an organizer opens them.') }}</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -49,3 +49,14 @@ def test_save_image_returns_none_without_a_file(app, tmp_path, monkeypatch):
 
     with app.app_context():
         assert save_image(None, "teams") is None
+
+
+def test_save_image_rejects_another_format_with_an_allowed_name(app, tmp_path, monkeypatch):
+    monkeypatch.setitem(app.config, "UPLOAD_FOLDER", str(tmp_path))
+    buffer = BytesIO()
+    Image.new("RGB", (20, 20), "green").save(buffer, format="TIFF")
+    buffer.seek(0)
+    file = FileStorage(stream=buffer, filename="photo.png", content_type="image/png")
+
+    with app.app_context(), pytest.raises(ImageValidationError):
+        save_image(file, "teams")

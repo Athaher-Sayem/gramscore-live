@@ -1,0 +1,40 @@
+{% set is_live = match.status in live_statuses %}
+{% set sport = match.sport.code %}
+{% set side_a = match.side('A') %}
+{% set side_b = match.side('B') %}
+<div data-poll-next="{{ poll }}">
+  <div class="scoreboard" data-score-text="{% for side in match.sides %}{% set s = side_score(match, side.side) %}{{ side.display_name_snapshot }} {{ s.main }} {{ s.detail }}{% if not loop.last %}, {% endif %}{% endfor %}">
+    <p class="scoreboard-status">
+      <span class="badge {% if is_live %}badge-live{% elif match.status == 'completed' %}badge-completed{% else %}badge-scheduled{% endif %}">{{ status_labels[match.status] }}</span>
+      {% if sport == 'football' and is_live and detail.clock %}
+        <span>{{ detail.period_label }}</span>
+        {% if match.status != 'interval' and detail.clock.period < 5 %}
+          <span class="scoreboard-clock" data-clock="{{ detail.clock.period_elapsed_seconds }}" data-running="{{ '1' if detail.clock.is_running else '0' }}">{{ detail.clock.clock }}</span>
+        {% endif %}
+      {% endif %}
+    </p>
+    {% for side in match.sides %}
+      {% set score = side_score(match, side.side) %}
+      <div class="scoreboard-side{% if match.winner_side == side.side %} is-winner{% endif %}">
+        <span class="scoreboard-team">{{ side.display_name_snapshot }}
+          {% if sport == 'badminton' and is_live and detail.state.serving_side == side.side %}<small>{{ _('Serving') }}</small>{% endif %}
+          {% if sport == 'cricket' and detail.current and detail.current.innings.batting_side == side.side %}<small>{{ _('Batting') }}</small>{% endif %}
+        </span>
+        <span class="scoreboard-score">
+          {% if sport == 'badminton' and is_live %}{{ score.detail }}<small>{{ _('%(count)s games', count=score.main) }}</small>
+          {% else %}{{ score.main }}{% if score.detail %}<small>{{ score.detail }}</small>{% endif %}{% endif %}
+        </span>
+      </div>
+    {% endfor %}
+    {% if sport == 'football' and detail.shootout and (detail.shootout[0] or detail.shootout[1]) %}
+      <p class="scoreboard-note">{{ _('Shootout') }}: {{ detail.shootout[0] }}–{{ detail.shootout[1] }}</p>
+    {% endif %}
+    {% if result_text(match) %}<p class="scoreboard-note"><strong>{{ result_text(match) }}</strong></p>{% endif %}
+    {% if sport == 'cricket' and detail.current and detail.current.innings.target %}
+      <p class="scoreboard-note">{{ _('%(runs)s runs needed from %(balls)s balls', runs=detail.current.current.required_runs, balls=detail.current.current.required_balls) }}</p>
+    {% elif sport == 'cricket' and detail.break_target %}
+      <p class="scoreboard-note">{{ _('Target: %(runs)s runs', runs=detail.break_target) }}</p>
+    {% endif %}
+  </div>
+  {% include "public/_" ~ sport ~ ".html" ignore missing %}
+</div>

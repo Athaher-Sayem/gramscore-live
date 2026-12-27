@@ -1,0 +1,30 @@
+{% if detail.events %}
+  <h2 class="section-gap">{{ _('What happened') }}</h2>
+  <ol class="timeline">
+    {% for event in detail.events %}
+      <li class="timeline-item side-{{ event.side|lower }}">
+        <span class="timeline-minute">{{ event.minute }}′</span>
+        <span>
+          <strong>{{ event.label }}</strong>{% if event.player %} · {{ event.player }}{% endif %}
+          {% if event.related %}<span class="muted-text">({% if event.type == 'substitution' %}{{ _('on: %(name)s', name=event.related) }}{% else %}{{ _('assist: %(name)s', name=event.related) }}{% endif %})</span>{% endif %}
+          <span class="timeline-team">{{ match.side(event.side).display_name_snapshot if event.side and match.side(event.side) }}</span>
+        </span>
+      </li>
+    {% endfor %}
+  </ol>
+{% endif %}
+{% if detail.lineups.A or detail.lineups.B %}
+  <h2 class="section-gap">{{ _('Lineups') }}</h2>
+  <div class="two-columns">
+    {% for side in match.sides %}
+      <div>
+        <h3>{{ side.display_name_snapshot }}</h3>
+        <ul class="lineup">
+          {% for row in detail.lineups[side.side] %}
+            <li{% if not row.is_starter %} class="muted-text"{% endif %}><span class="shirt">{{ row.jersey_number or '' }}</span>{{ row.player.display_name }}{% if row.is_captain %} ({{ _('Captain') }}){% endif %}{% if row.is_goalkeeper %} ({{ _('Goalkeeper') }}){% endif %}{% if not row.is_starter %} · {{ _('Substitute') }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

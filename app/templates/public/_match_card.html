@@ -1,0 +1,19 @@
+{% set is_live = match.status in live_statuses %}
+<a class="score-card" href="{{ url_for('scorer.console', match_id=match.id) if to_console else url_for('public.match', slug=match.slug) }}">
+  <span class="score-card-top">
+    <span>{{ match.sport.name_bn if current_locale == 'bn' and match.sport.name_bn else match.sport.name }}</span>
+    <span class="badge {% if is_live %}badge-live{% elif match.status == 'completed' %}badge-completed{% else %}badge-scheduled{% endif %}">{{ status_labels[match.status] }}</span>
+  </span>
+  {% for side in match.sides %}
+    {% set score = side_score(match, side.side) %}
+    <span class="score-line{% if match.winner_side == side.side %} is-winner{% endif %}">
+      <span class="score-team">{{ side.display_name_snapshot }}</span>
+      <span class="score-value">{{ score.main }}{% if score.detail %} <small>{{ score.detail }}</small>{% endif %}</span>
+    </span>
+  {% endfor %}
+  <span class="score-meta">
+    {% if match.status == 'completed' %}{{ result_text(match) }}
+    {% elif not is_live %}{{ match.scheduled_at|datetime('d MMM, h:mm a') }}{% endif %}
+    {% if match.tournament %}<span class="score-meta-line">{{ match.tournament.name }}{% if match.round_name %} · {{ match.round_name }}{% endif %}</span>{% endif %}
+  </span>
+</a>
