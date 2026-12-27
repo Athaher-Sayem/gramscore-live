@@ -8,6 +8,8 @@ from PIL import Image, UnidentifiedImageError
 from werkzeug.datastructures import FileStorage
 
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
+# Checked against the content, because a file name can claim anything.
+ALLOWED_FORMATS = ("JPEG", "PNG", "WEBP")
 MAX_DIMENSIONS = (1200, 1200)
 JPEG_QUALITY = 82
 
@@ -31,10 +33,10 @@ def save_image(file: FileStorage | None, subdir: str) -> str | None:
 
     try:
         file.stream.seek(0)
-        probe = Image.open(file.stream)
+        probe = Image.open(file.stream, formats=ALLOWED_FORMATS)
         probe.verify()
         file.stream.seek(0)
-        image = Image.open(file.stream).convert("RGB")
+        image = Image.open(file.stream, formats=ALLOWED_FORMATS).convert("RGB")
     except (UnidentifiedImageError, OSError) as error:
         raise ImageValidationError("The uploaded file is not a valid image.") from error
 

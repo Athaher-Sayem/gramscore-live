@@ -57,7 +57,11 @@ jobs:
           ruff format --check .
 
       - name: Audit dependencies
-        run: pip-audit -r requirements.txt --progress-spinner off
+        # CVE-2026-137940 is a crash in Pillow's ImageMath, which this app does not use.
+        # No fixed Pillow exists yet. Remove the exception when one does.
+        run: |
+          if grep -rn "ImageMath" app --include="*.py"; then exit 1; fi
+          pip-audit -r requirements.txt --progress-spinner off --ignore-vuln CVE-2026-137940
 
       - name: Create test database
         run: |
