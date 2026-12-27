@@ -11,6 +11,7 @@ from app.models import (
     MatchEvent,
     Player,
 )
+from app.services.progression import update_later_rounds
 from app.services.scoring import badminton as engine
 from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload
@@ -461,6 +462,8 @@ def record_rally(
         match.result_summary = _result_summary(match, new_state)
     else:
         match.status = "live"
+    if match.status == "completed":
+        update_later_rounds(match)
     db.session.commit()
     return state_payload(match)
 
@@ -651,5 +654,6 @@ def undo_last_event(
     match.result_summary = _result_summary(match, new_state) if new_state["completed"] else None
     match.ended_at = datetime.now(UTC) if new_state["completed"] else None
     match.score_summary = engine.score_summary(new_state)
+    update_later_rounds(match)
     db.session.commit()
     return state_payload(match)

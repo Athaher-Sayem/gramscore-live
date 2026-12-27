@@ -22,6 +22,7 @@ from app.services.cricket_common import (
 )
 from app.services.cricket_scorecard import score_summary, scorecard
 from app.services.cricket_setup import setup_match, setup_second_innings
+from app.services.progression import update_later_rounds
 from app.services.scoring import cricket as engine
 from sqlalchemy import func, select
 
@@ -338,6 +339,8 @@ def record_delivery(
         match.status = "live"
 
     match.score_summary = score_summary(match, innings, new_state)
+    if match.status == "completed":
+        update_later_rounds(match)
     db.session.commit()
     return state_payload(match)
 
@@ -467,5 +470,6 @@ def undo_last_delivery(
     state.last_event_seq = seq
     match.version += 1
     match.score_summary = score_summary(match, innings, new_state)
+    update_later_rounds(match)
     db.session.commit()
     return state_payload(match)

@@ -12,7 +12,7 @@ from app.services.football_scoring import (
     state_payload,
     undo_event,
 )
-from app.services.scoring.access import can_score_match
+from app.services.scoring.access import can_score_match, can_view_match
 
 football_api_bp = Blueprint("football_api", __name__, url_prefix="/api/v1")
 
@@ -46,7 +46,7 @@ def _state_response(match: Match):
 @football_api_bp.get("/matches/<int:match_id>/state")
 def state(match_id: int):
     match = _football_match(match_id)
-    if match is None:
+    if match is None or not can_view_match(current_user, match):
         return _error("not_found", "Football match not found.", 404)
     return _state_response(match)
 
@@ -54,7 +54,7 @@ def state(match_id: int):
 @football_api_bp.get("/football/matches/<int:match_id>/stats")
 def stats(match_id: int):
     match = _football_match(match_id)
-    if match is None:
+    if match is None or not can_view_match(current_user, match):
         return _error("not_found", "Football match not found.", 404)
     return jsonify({"stats": match_player_stats(match)})
 

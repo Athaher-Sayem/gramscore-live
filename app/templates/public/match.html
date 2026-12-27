@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set name_a = match.side('A').display_name_snapshot if match.side('A') else 'TBD' %}
+{% set name_b = match.side('B').display_name_snapshot if match.side('B') else 'TBD' %}
+{% block title %}{{ name_a }} – {{ name_b }} — {{ app_name }}{% endblock %}
+{% block description %}{{ _('Live score of %(a)s against %(b)s.', a=name_a, b=name_b) }}{% endblock %}
+{% block head %}
+  <meta property="og:title" content="{{ name_a }} – {{ name_b }}">
+  <meta property="og:site_name" content="{{ app_name }}">
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container match-page">
+    {% if match.tournament %}
+      <p class="eyebrow"><a href="{{ url_for('public.tournament', slug=match.tournament.slug) }}">{{ match.tournament.name }}</a>{% if match.round_name %} · {{ match.round_name }}{% endif %}</p>
+    {% endif %}
+    <h1 class="visually-hidden">{{ name_a }} – {{ name_b }}</h1>
+    <div data-live-url="{{ url_for('public.match_live', slug=match.slug) }}" data-poll="{{ poll }}">
+      {% include "public/_match_live.html" %}
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-live-announce></p>
+    <p class="live-problem" data-live-problem hidden>{{ _('Connection lost. Trying again.') }}</p>
+    <p class="page-facts">{{ match.scheduled_at|datetime('d MMMM y, h:mm a') }}{% if match.venue %} · {{ match.venue.name }}{% endif %}</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/live.js') }}" defer></script>{% endblock %}

@@ -11,6 +11,7 @@ from app.models import (
     MatchEvent,
     TeamMembership,
 )
+from app.services.progression import update_later_rounds
 from app.services.scoring import football as engine
 from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload
@@ -69,6 +70,14 @@ def _write_state(state: FootballMatchState, values: dict) -> None:
     state.shootout_a = values["shootout_a"]
     state.shootout_b = values["shootout_b"]
     state.status = values["status"]
+
+
+def _result_summary(match: Match, values: dict) -> str:
+    return (
+        f"{match.side('A').display_name_snapshot} "
+        f"{values['score_a']}-{values['score_b']} "
+        f"{match.side('B').display_name_snapshot}"
+    )
 
 
 def _match_status(state_status: str) -> str:
@@ -145,7 +154,6 @@ def state_payload(match: Match, *, include_lineups: bool = True) -> dict:
                 "seq": event.seq,
                 "event_type": event.event_type,
                 "payload": event.payload,
-                "actor": event.actor.username if event.actor else None,
                 "created_at": event.created_at.isoformat(),
                 "voided": event.voided_at is not None,
             }
@@ -404,11 +412,9 @@ def record_event(
     if event_type == "full_time":
         match.ended_at = now
         match.winner_side = engine.winner_side(new_values)
-        match.result_summary = (
-            f"{match.side('A').display_name_snapshot} "
-            f"{new_values['score_a']}-{new_values['score_b']} "
-            f"{match.side('B').display_name_snapshot}"
-        )
+        match.result_summary = _result_summary(match, new_values)
+    if match.status == "completed":
+        update_later_rounds(match)
     db.session.commit()
     return state_payload(match)
 
@@ -506,6 +512,8 @@ def undo_event(
     match.score_summary = {"a": state.score_a, "b": state.score_b}
     if state.status == "completed":
         match.winner_side = engine.winner_side(_state_dict(state))
+        match.result_summary = _result_summary(match, _state_dict(state))
+    update_later_rounds(match)
     db.session.commit()
     return state_payload(match)
 

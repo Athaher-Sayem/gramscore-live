@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ _('My matches') }} — {{ app_name }}{% endblock %}
+{% block content %}
+{% set to_console = true %}
+<section class="section">
+  <div class="container">
+    <h1 class="page-title">{{ _('My matches') }}</h1>
+    <p class="page-facts">{{ _('Choose a match to open its scoring screen.') }}</p>
+    {% for title, matches in groups if matches %}
+      <h2 class="section-gap">{{ title }}</h2>
+      <div class="score-grid">{% for match in matches %}{% include "public/_match_card.html" %}{% endfor %}</div>
+    {% else %}
+      <div class="empty-state"><h3>{{ _('No matches to score.') }}</h3><p>{{ _('Ask the organizer to assign you to a match.') }}</p></div>
+    {% endfor %}
+    <form method="post" action="{{ url_for('auth.logout') }}" class="section-gap">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-secondary" type="submit">{{ _('Sign out') }}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

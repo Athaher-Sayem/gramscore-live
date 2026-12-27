@@ -4,20 +4,28 @@ Community sports live scoring and tournament management for local football, cric
 
 GramScore lets organizers run village and neighborhood competitions, lets scorers record matches from a phone, and lets anyone follow live scores without an account.
 
-## Status
+![A live football match as spectators see it](docs/images/live-match.png)
 
-Under active development. See [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md) for the current phase and verified test results.
+## What it does
 
-## Planned features
+- **Public score pages, no account needed:** live scores, results, fixtures, standings, lineups, football timelines, cricket scorecards and badminton games. Open pages update by themselves, every 5 seconds during a match.
+- **Scoring screens for phones** in football, cricket and badminton, with undo and a full event history.
+- **Tournaments:** knockout, round robin, league, and groups followed by knockout. Winners move into the next round when a result comes in, and out again if it is undone.
+- **Local rules:** overs, players, points and match length are set per tournament and saved with each match.
+- **Bangla first,** with English as the second language.
+- **Roles:** administrators run tournaments; scorers see only the matches they were given.
 
-- Public live scores, fixtures, results, tournaments, teams, and player profiles.
-- Dedicated scoring consoles for football, cricket, and badminton.
-- Tournament formats: knockout, round robin, league, and group stage plus knockout.
-- Configurable local rulesets, versioned and snapshotted onto every match.
-- Bengali-first interface with an English option.
-- Offline-capable scoring with IndexedDB and idempotent synchronization.
-- Role-based administration with scoped tournament and match permissions.
-- Audit history for scoring events, undo, and corrections.
+Not built yet: scoring without an internet connection, and public player and team pages. [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md) has the history.
+
+## Try it with demo data
+
+After the installation below:
+
+```powershell
+flask seed-demo --password choose-a-password
+```
+
+This adds three tournaments with finished, live and coming matches. Sign in as `demo_scorer` with that password to score. Without `--password`, nobody can sign in to the demo account. All teams and people are invented.
 
 ## Technology stack
 
@@ -95,7 +103,7 @@ The community directory includes locations, venues, sports and categories, teams
 
 ## Scoring a football match
 
-1. Open the match from the admin Fixtures page and choose **Score**, or go to `/scorer/matches/<match_id>`.
+1. Open the match from **My matches**, or go to `/scorer/matches/<match_id>`.
 2. Confirm both lineups first, including starters, substitutes, captain, and goalkeeper.
 3. Start the clock, record goals, own goals, penalties, cards, substitutions, injuries, shootout kicks, and stoppage time.
 4. Undo an accidental goal, card, or substitution from the event history. Clock events require an administrative correction.
@@ -107,7 +115,7 @@ Only a super administrator can create or edit staff accounts. Administrators can
 
 ## Scoring a cricket match
 
-1. Open the match from the admin Fixtures page and choose **Score**, or go to `/scorer/cricket/matches/<match_id>`.
+1. Open the match from **My matches**, or go to `/scorer/cricket/matches/<match_id>`.
 2. Confirm both XIs, the toss, and the opening batters and bowler.
 3. Record each delivery with the 0–6 run buttons, extras, and wicket fields. The console prompts for a new bowler after every over.
 4. Undo the last delivery with a reason if the score is wrong.
@@ -117,7 +125,7 @@ Wides, no-balls, and penalty runs do not count as legal balls; byes and leg byes
 
 ## Scoring a badminton match
 
-1. Open the match from the admin Fixtures page and choose **Score**, or go to `/scorer/badminton/matches/<match_id>`.
+1. Open the match from **My matches**, or go to `/scorer/badminton/matches/<match_id>`.
 2. Confirm the first serving side, first server, and first receiver.
 3. Tap the side that wins each rally. The console tracks points, service, server, receiver, and service courts.
 4. At a game break, start the next game. The previous game's winner serves first.

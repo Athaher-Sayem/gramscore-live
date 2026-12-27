@@ -308,3 +308,28 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 - The development server runs with the Flask debugger enabled; keep it bound to `127.0.0.1` and do not expose it to a shared network.
 - The local super admin password is intentionally simple for local use; change it before sharing the machine or database.
 - The app keeps CSRF protection, role-based authorization, security headers, upload re-encoding, and login rate limiting. Scoring mutations require an assigned scorer or administrator.
+
+## 2026-12-27 — Public score pages
+
+### Implemented
+
+- Public home, tournament and match pages for all three sports, refreshed with ETag polling.
+- Winners and group places move into later rounds, and are taken out again when a result is undone. Matches that already started are left alone.
+- "My matches" for scorers. Before this, a scorer who signed in got a 403 page.
+- `flask seed-demo`.
+
+### Changed
+
+- The public state API no longer contains the scorer's username, and hides matches of draft tournaments.
+- Undoing a goal after full time now also corrects the stored result text.
+
+### Verified results
+
+- 219 tests passed on PostgreSQL 18.
+- In a browser: a goal entered by the scorer appeared on an open spectator page within 2 seconds; no sideways scrolling at 360 px in Bangla or English; the "connection lost" message appears and clears.
+
+### Known gaps
+
+- No offline scoring. No public player or team pages.
+- The Bangla texts have not been read by a native speaker.
+- Not tested with many spectators at once.

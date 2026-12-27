@@ -23,19 +23,27 @@
       <span class="live-note"><span class="live-dot" aria-hidden="true"></span>{{ _('Updates automatically') }}</span>
     </div>
 
-    <div class="empty-state">
-      <div class="empty-icon" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" focusable="false">
-          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
-        </svg>
-      </div>
-      <h3>{{ _('No matches are live right now.') }}</h3>
-      <p>{{ _('Once a scorer starts a match, the score will appear here.') }}</p>
+    <div data-live-url="{{ url_for('public.live_list') }}" data-poll="10">
+      {% include "public/_live_list.html" %}
     </div>
+    <p class="live-problem" data-live-problem hidden>{{ _('Connection lost. Trying again.') }}</p>
   </div>
 </section>
+
+{% if upcoming or results %}
+<section class="section" aria-labelledby="results-heading">
+  <div class="container">
+    {% if results %}
+      <div class="section-header"><h2 id="results-heading">{{ _('Latest results') }}</h2></div>
+      <div class="score-grid">{% for match in results %}{% include "public/_match_card.html" %}{% endfor %}</div>
+    {% endif %}
+    {% if upcoming %}
+      <div class="section-header section-gap"><h2{% if not results %} id="results-heading"{% endif %}>{{ _('Coming up') }}</h2></div>
+      <div class="score-grid">{% for match in upcoming %}{% include "public/_match_card.html" %}{% endfor %}</div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
 
 <section class="section section-alt" aria-labelledby="sports-heading">
   <div class="container">
@@ -87,3 +95,5 @@
   </div>
 </section>
 {% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/live.js') }}" defer></script>{% endblock %}

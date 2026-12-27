@@ -1,0 +1,31 @@
+{% if detail.toss_side %}
+  <p class="page-facts">{% if detail.toss_decision == 'bat' %}{{ _('%(team)s won the toss and chose to bat.', team=detail.toss_side.display_name_snapshot) }}{% else %}{{ _('%(team)s won the toss and chose to bowl.', team=detail.toss_side.display_name_snapshot) }}{% endif %}</p>
+{% endif %}
+{% if detail.current and detail.current.recent %}
+  <h2 class="section-gap">{{ _('Last balls') }}</h2>
+  <ol class="balls">
+    {% for ball in detail.current.recent %}
+      <li class="ball{% if ball.wicket %} is-wicket{% elif ball.runs >= 4 and not ball.extras %} is-boundary{% endif %}">{% if ball.wicket %}W{% else %}{{ ball.runs }}{% endif %}{% if ball.extras %}<small>{{ {'wide': 'wd', 'no_ball': 'nb', 'bye': 'b', 'leg_bye': 'lb'}.get(ball.extras, 'p') }}</small>{% endif %}</li>
+    {% endfor %}
+  </ol>
+{% endif %}
+{% for card in detail.innings %}
+  <h2 class="section-gap">{{ match.side(card.innings.batting_side).display_name_snapshot }} · {{ card.innings.runs }}/{{ card.innings.wickets }} <small class="muted-text">({{ _('%(overs)s ov', overs=card.innings.overs) }})</small></h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="{{ _('Batting') }}">
+    <table class="scorecard">
+      <thead><tr><th>{{ _('Batting') }}</th><th>{{ _('Runs') }}</th><th>{{ _('Balls') }}</th><th>4</th><th>6</th><th>{{ _('Strike rate') }}</th></tr></thead>
+      <tbody>
+        {% for row in card.batting if not row.did_not_bat %}
+          <tr><td><strong>{{ row.player_name }}</strong><span class="score-meta-line">{% if row.not_out %}{{ _('not out') }}{% else %}{{ row.dismissal }}{% endif %}</span></td><td><strong>{{ row.runs }}</strong></td><td>{{ row.balls }}</td><td>{{ row.fours }}</td><td>{{ row.sixes }}</td><td>{{ row.strike_rate }}</td></tr>
+        {% endfor %}
+        <tr><td>{{ _('Extras') }}</td><td colspan="5">{{ card.extras.total }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap table-gap" tabindex="0" role="region" aria-label="{{ _('Bowling') }}">
+    <table class="scorecard">
+      <thead><tr><th>{{ _('Bowling') }}</th><th>{{ _('Overs') }}</th><th>{{ _('Maidens') }}</th><th>{{ _('Runs') }}</th><th>{{ _('Wickets') }}</th><th>{{ _('Economy') }}</th></tr></thead>
+      <tbody>{% for row in card.bowling %}<tr><td><strong>{{ row.player_name }}</strong></td><td>{{ row.overs }}</td><td>{{ row.maidens }}</td><td>{{ row.runs }}</td><td><strong>{{ row.wickets }}</strong></td><td>{{ row.economy }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+{% endfor %}

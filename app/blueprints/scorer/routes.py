@@ -29,7 +29,7 @@ from app.services.football_scoring import (
     save_lineups,
     state_payload,
 )
-from app.services.scoring.access import can_score_match
+from app.services.scoring.access import can_score_match, matches_to_score
 
 scorer_bp = Blueprint("scorer", __name__, url_prefix="/scorer")
 
@@ -69,6 +69,20 @@ def _set_lineup_choices(form: FootballLineupForm, match: Match) -> None:
         getattr(form, f"{prefix}_substitutes").choices = choices
         getattr(form, f"{prefix}_captain").choices = optional_choices(players)
         getattr(form, f"{prefix}_goalkeeper").choices = optional_choices(players)
+
+
+@scorer_bp.get("/")
+@login_required
+def my_matches():
+    matches = matches_to_score(current_user)
+    return render_template(
+        "scorer/my_matches.html",
+        groups=[
+            (_("Live now"), [m for m in matches if m.status in ("live", "paused", "interval")]),
+            (_("Coming up"), [m for m in matches if m.status in ("scheduled", "ready")]),
+            (_("Finished today"), [m for m in matches if m.status == "completed"]),
+        ],
+    )
 
 
 @scorer_bp.get("/matches/<int:match_id>")
