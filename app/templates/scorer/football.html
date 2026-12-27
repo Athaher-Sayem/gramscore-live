@@ -6,6 +6,7 @@
 <div id="scorer"
      class="scorer-console"
      data-match-id="{{ match.id }}"
+     data-user-id="{{ current_user.id }}"
      data-version="{{ state.match.version }}"
      data-etag="{{ state.etag }}"
      data-state-url="{{ state_url }}"
@@ -55,6 +56,7 @@
     </div>
   </section>
 
+  {% include "scorer/_waiting.html" %}
   <div id="scorer-error" class="alert alert-danger" hidden></div>
 
   <section class="scorer-panel" aria-labelledby="clock-heading">
@@ -175,5 +177,6 @@
 {% endblock %}
 
 {% block scripts %}
+  <script src="{{ url_for('static', filename='js/score_queue.js') }}" defer></script>
   <script src="{{ url_for('static', filename='js/football_scorer.js') }}" defer></script>
 {% endblock %}

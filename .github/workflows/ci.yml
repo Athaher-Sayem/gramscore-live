@@ -76,6 +76,9 @@ jobs:
       - name: Run tests
         run: pytest --cov=app --cov-report=term-missing --cov-fail-under=80
 
+      - name: Test the offline score list
+        run: node --test tests/js/*.test.js
+
       - name: Import and route check
         run: |
           python -c "from app import create_app; app = create_app('testing'); print(sorted(str(rule) for rule in app.url_map.iter_rules()))"

@@ -330,6 +330,25 @@ Sources and implementation notes are in [`SCORING_RULES.md`](SCORING_RULES.md).
 
 ### Known gaps
 
-- No offline scoring. No public player or team pages.
+- No public player or team pages.
 - The Bangla texts have not been read by a native speaker.
 - Not tested with many spectators at once.
+
+## 2026-12-27 — Scoring without a connection
+
+### How it works
+
+- `score_queue.js` keeps each action in the browser until the server confirms it. Every action has its own id and the server ignores an id it already saved, so sending again is safe.
+- Football actions are sent with their age in seconds, so a late goal gets the minute in which it was pressed. An age is used, not a clock time, because phone clocks can be wrong.
+- If someone else changed the match, or the server refuses a waiting action, sending stops and the scorer decides.
+
+### Verified results
+
+- 220 Python tests and 9 JavaScript tests passed.
+- In a browser with the network off: football, badminton and cricket actions waited and were counted once after reconnecting. A goal whose answer was lost was sent twice and counted once. A waiting point survived closing the page.
+
+### Known gaps
+
+- The scoring page must be open before the connection drops.
+- The football clock on the screen does not react to waiting clock actions until they are sent.
+- Not tested on a real phone or with two scorers on one match.

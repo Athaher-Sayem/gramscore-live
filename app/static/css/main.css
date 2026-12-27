@@ -2667,3 +2667,13 @@ tr:last-child td {
     padding: 9px 7px;
   }
 }
+
+.waiting-box ol {
+  margin: var(--space-2) 0;
+  padding-left: 20px;
+}
+
+.waiting-problem {
+  color: var(--danger);
+  font-weight: 700;
+}

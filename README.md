@@ -10,12 +10,13 @@ GramScore lets organizers run village and neighborhood competitions, lets scorer
 
 - **Public score pages, no account needed:** live scores, results, fixtures, standings, lineups, football timelines, cricket scorecards and badminton games. Open pages update by themselves, every 5 seconds during a match.
 - **Scoring screens for phones** in football, cricket and badminton, with undo and a full event history.
+- **Keeps scoring when the connection drops:** actions wait on the phone and are sent in order when it returns, and nothing is counted twice. In cricket only one ball can wait, because the next ball depends on the server's answer. The scoring page must already be open; it cannot be opened without a connection.
 - **Tournaments:** knockout, round robin, league, and groups followed by knockout. Winners move into the next round when a result comes in, and out again if it is undone.
 - **Local rules:** overs, players, points and match length are set per tournament and saved with each match.
 - **Bangla first,** with English as the second language.
 - **Roles:** administrators run tournaments; scorers see only the matches they were given.
 
-Not built yet: scoring without an internet connection, and public player and team pages. [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md) has the history.
+Not built yet: public player and team pages. [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md) has the history.
 
 ## Try it with demo data
 
