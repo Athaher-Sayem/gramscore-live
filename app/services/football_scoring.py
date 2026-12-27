@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from app.extensions import db
 from app.models import (
@@ -15,6 +15,9 @@ from app.services.progression import update_later_rounds
 from app.services.scoring import football as engine
 from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload
+
+# An event can wait on an offline phone for one long match.
+MAX_SECONDS_AGO = 4 * 60 * 60
 
 
 class VersionConflict(Exception):
@@ -299,7 +302,9 @@ def record_event(
     payload: dict,
     client_uuid: str,
     expected_version: int,
+    seconds_ago: int = 0,
 ) -> dict:
+    """Save one event. ``seconds_ago`` is for events a phone kept while it was offline."""
     if not client_uuid:
         raise ValueError("A client UUID is required.")
     if event_type not in engine.FOOTBALL_EVENT_TYPES:
@@ -327,7 +332,10 @@ def record_event(
 
     state = get_or_create_state(match)
     state_values = _state_dict(state)
-    now = datetime.now(UTC)
+    now = datetime.now(UTC) - timedelta(seconds=min(max(seconds_ago, 0), MAX_SECONDS_AGO))
+    if state.clock_started_at is not None:
+        # Never before the clock was last started.
+        now = max(now, state.clock_started_at)
 
     payload = dict(payload or {})
     player_name = None

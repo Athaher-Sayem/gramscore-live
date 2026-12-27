@@ -11,7 +11,8 @@
   let version = Number(root.dataset.version || 1);
   let etag = root.dataset.etag || "";
   let state = null;
-  let busy = false;
+  // Points pressed without a connection. They are shown, but not confirmed yet.
+  let waitingPoints = { A: 0, B: 0 };
 
   const errorEl = document.getElementById("scorer-error");
   const pointButtons = Array.from(
@@ -85,13 +86,23 @@
     );
   }
 
+  /** The same rule as the server, so that no point is added to a finished game. */
+  function gameIsOver(a, b) {
+    const high = Math.max(a, b);
+    return (
+      high >= Number(root.dataset.maxPoints) ||
+      (high >= Number(root.dataset.pointsToWin) &&
+        Math.abs(a - b) >= Number(root.dataset.winBy))
+    );
+  }
+
   function renderScoreboard(current) {
     for (const side of ["a", "b"]) {
       const summary = state.score?.[side] || { games: 0, points: 0 };
       const games = document.getElementById(`games-${side}`);
       const points = document.getElementById(`points-${side}`);
       if (games) games.textContent = summary.games;
-      if (points) points.textContent = summary.points;
+      if (points) points.textContent = summary.points + waitingPoints[side.toUpperCase()];
     }
     document.querySelectorAll(".badminton-side").forEach((element) => {
       element.classList.toggle(
@@ -107,7 +118,10 @@
     const receiver = document.getElementById("receiver-name");
     if (server) server.textContent = current.server || "—";
     if (receiver) receiver.textContent = current.receiver || "—";
+    const waitingTotal = waitingPoints.A + waitingPoints.B;
     const locked =
+      (waitingTotal > 0 &&
+        gameIsOver(current.points_a + waitingPoints.A, current.points_b + waitingPoints.B)) ||
       current.game_break ||
       current.status === "completed" ||
       current.status === "setup";
@@ -173,72 +187,54 @@
     return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
   }
 
-  async function post(url, body) {
-    if (busy) return false;
-    busy = true;
+  const waiting = connectScoreQueue({
+    root,
+    csrf,
+    getVersion: () => version,
+    onState: renderState,
+    showError,
+    onWaiting(items) {
+      waitingPoints = { A: 0, B: 0 };
+      for (const item of items) {
+        if (item.body.scoring_side) waitingPoints[item.body.scoring_side] += 1;
+      }
+      if (state) renderScoreboard(state.state);
+    },
+  });
+
+  function post(url, body, label) {
     hideError();
-    try {
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-CSRFToken": csrf,
-        },
-        body: JSON.stringify(body),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (response.status === 409) {
-        showError("The match changed. Reloading the latest state.");
-        setTimeout(() => window.location.reload(), 900);
-        return false;
-      }
-      if (!response.ok) {
-        showError(data.error?.message || "Could not save the rally.");
-        return false;
-      }
-      renderState(data);
-      return true;
-    } catch (error) {
-      showError("Network error. The rally was not confirmed.");
-      return false;
-    } finally {
-      busy = false;
-    }
+    return waiting.post(url, body, label);
   }
 
   pointButtons.forEach((button) => {
     button.addEventListener("click", () => {
       if (button.disabled) return;
-      post(ralliesUrl, {
-        client_uuid: uuid(),
-        expected_version: version,
-        scoring_side: button.dataset.side,
-      });
+      const side = button.dataset.side;
+      post(
+        ralliesUrl,
+        { client_uuid: uuid(), scoring_side: side },
+        `+1 ${state?.sides?.[side]?.display_name || side}`,
+      );
     });
   });
 
   startButton?.addEventListener("click", () => {
-    post(gameStartUrl, {
-      client_uuid: uuid(),
-      expected_version: version,
-    });
+    post(gameStartUrl, { client_uuid: uuid() }, startButton.textContent.trim());
   });
 
   undoButton?.addEventListener("click", () => {
+    if (waiting.queue.removeLast()) return;
     const reason = prompt("Reason for the correction?", "Scorer correction");
     if (reason === null) return;
-    post(undoUrl, {
-      client_uuid: uuid(),
-      expected_version: version,
-      reason: reason || "Scorer correction",
-    });
+    post(undoUrl, { client_uuid: uuid(), reason: reason || "Scorer correction" }, "Undo");
   });
 
   window.addEventListener("online", updateNetwork);
   window.addEventListener("offline", updateNetwork);
 
   setInterval(async () => {
-    if (!navigator.onLine || busy) return;
+    if (!navigator.onLine || waiting.queue.items.length) return;
     try {
       const response = await fetch(stateUrl, {
         headers: etag ? { "If-None-Match": etag } : {},

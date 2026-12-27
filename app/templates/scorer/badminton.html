@@ -7,6 +7,10 @@
 <div id="badminton-scorer"
      class="scorer-console badminton-console"
      data-match-id="{{ match.id }}"
+     data-user-id="{{ current_user.id }}"
+     data-points-to-win="{{ match.ruleset_snapshot.get('points_to_win', 21) }}"
+     data-win-by="{{ match.ruleset_snapshot.get('win_by', 2) }}"
+     data-max-points="{{ match.ruleset_snapshot.get('max_points', 30) }}"
      data-version="{{ state.match.version }}"
      data-etag="{{ state.etag }}"
      data-state-url="{{ state_url }}"
@@ -78,6 +82,7 @@
     </div>
   </section>
 
+  {% include "scorer/_waiting.html" %}
   <div id="scorer-error" class="alert alert-danger" hidden></div>
 
   {% if current.status != 'setup' %}
@@ -143,5 +148,6 @@
 
 {% block scripts %}
   <script type="application/json" id="badminton-initial-state">{{ state|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/score_queue.js') }}" defer></script>
   <script src="{{ url_for('static', filename='js/badminton_scorer.js') }}" defer></script>
 {% endblock %}

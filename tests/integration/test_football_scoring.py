@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from uuid import uuid4
 
 import pytest
@@ -380,3 +380,30 @@ def test_public_state_and_scorer_pages(
     lineups = admin_client.get(f"/scorer/matches/{match_id}/lineups?lang=en")
     assert lineups.status_code == 200
     assert "Confirm lineups" in lineups.get_data(as_text=True)
+
+
+def test_events_kept_by_an_offline_phone_get_the_right_minute(app, sports, categories, division_id):
+    match_id, actor_id, players_a, _players_b = _setup(app, sports, categories, division_id)
+    _event(app, match_id, actor_id, "match_start")
+    with app.app_context():
+        match = db.session.get(Match, match_id)
+        match.football_state.clock_started_at -= timedelta(minutes=10)
+        db.session.commit()
+        actor = db.session.get(User, actor_id)
+
+        def goal(seconds_ago):
+            state = record_event(
+                match_id,
+                actor=actor,
+                event_type="goal",
+                payload={"side": "A", "player_id": players_a[2]},
+                client_uuid=str(uuid4()),
+                expected_version=match.version,
+                seconds_ago=seconds_ago,
+            )
+            return state["events"][-1]["payload"]["minute"]
+
+        assert goal(0) == 11
+        assert goal(6 * 60) == 5
+        # Longer ago than the match itself: counted at the start, not before it.
+        assert goal(10**9) == 1

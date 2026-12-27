@@ -170,49 +170,39 @@
     return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
   }
 
-  async function post(url, body) {
+  const waiting = connectScoreQueue({
+    root,
+    csrf,
+    getVersion: () => version,
+    onState: renderState,
+    showError,
+  });
+
+  function post(url, body, label) {
     hideError();
-    try {
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-CSRFToken": csrf,
-        },
-        body: JSON.stringify(body),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (response.status === 409) {
-        showError("The match changed. Reloading the latest state.");
-        setTimeout(() => window.location.reload(), 900);
-        return;
-      }
-      if (!response.ok) {
-        showError(data.error?.message || "Could not save the event.");
-        return;
-      }
-      renderState(data);
-    } catch (error) {
-      showError("Network error. The event was not confirmed.");
-    }
+    return waiting.post(url, body, label);
+  }
+
+  function playerName(id) {
+    const button = document.querySelector(`.player-btn[data-player-id="${Number(id)}"]`);
+    return button?.querySelector(".player-name")?.textContent.trim() || "";
   }
 
   function postEvent(type, payload = {}) {
-    return post(eventsUrl, {
-      client_uuid: uuid(),
-      expected_version: version,
-      event_type: type,
-      payload,
-    });
+    const names = [labelFor(type), payload.player_id && playerName(payload.player_id)];
+    return post(
+      eventsUrl,
+      { client_uuid: uuid(), event_type: type, payload },
+      names.filter(Boolean).join(" · "),
+    );
   }
 
   function postUndo(targetEventId, reason) {
-    return post(undoUrl, {
-      client_uuid: uuid(),
-      expected_version: version,
-      target_event_id: targetEventId,
-      reason,
-    });
+    return post(
+      undoUrl,
+      { client_uuid: uuid(), target_event_id: targetEventId, reason },
+      "Undo",
+    );
   }
 
   document.querySelectorAll(".player-btn").forEach((button) => {
@@ -297,7 +287,8 @@
   }, 1000);
 
   setInterval(async () => {
-    if (!navigator.onLine) return;
+    // While actions wait, the server state is behind this screen.
+    if (!navigator.onLine || waiting.queue.items.length) return;
     try {
       const response = await fetch(stateUrl, {
         headers: etag ? { "If-None-Match": etag } : {},

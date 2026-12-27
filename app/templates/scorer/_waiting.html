@@ -1,0 +1,13 @@
+<div id="waiting-box" class="alert alert-warning waiting-box" role="status" hidden>
+  <strong>{{ _('Waiting to be sent') }}</strong>
+  <p>{{ _('These actions are saved on this phone. They are sent when the connection is back. Keep this page open.') }}</p>
+  <ol id="waiting-list"></ol>
+  <p id="waiting-problem" class="waiting-problem" hidden
+     data-stopped="{{ _('Sending stopped:') }}"
+     data-sign-in="{{ _('You are signed out. Sign in again; the actions stay on this phone.') }}"></p>
+  <div class="cluster">
+    <button id="waiting-retry" class="btn btn-secondary btn-sm" type="button">{{ _('Send now') }}</button>
+    <button id="waiting-undo" class="btn btn-secondary btn-sm" type="button">{{ _('Remove the last one') }}</button>
+    <button id="waiting-clear" class="btn btn-secondary btn-sm" type="button" data-confirm="{{ _('Remove all waiting actions? They will not be counted.') }}">{{ _('Remove all') }}</button>
+  </div>
+</div>

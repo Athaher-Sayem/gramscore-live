@@ -78,6 +78,9 @@ def events(match_id: int):
         return _error("invalid_request", "event_type and client_uuid are required.", 400)
     if not isinstance(expected_version, int):
         return _error("invalid_request", "expected_version must be an integer.", 400)
+    seconds_ago = data.get("seconds_ago", 0)
+    if not isinstance(seconds_ago, int) or isinstance(seconds_ago, bool) or seconds_ago < 0:
+        return _error("invalid_request", "seconds_ago must be a positive integer.", 400)
     if not isinstance(payload, dict):
         return _error("invalid_request", "payload must be an object.", 400)
 
@@ -89,6 +92,7 @@ def events(match_id: int):
             payload=payload,
             client_uuid=client_uuid,
             expected_version=expected_version,
+            seconds_ago=seconds_ago,
         )
     except VersionConflict:
         return _error(

@@ -11,7 +11,6 @@
   let etag = root.dataset.etag || "";
   let state = null;
   let selectedRuns = 0;
-  let busy = false;
 
   const errorEl = document.getElementById("scorer-error");
   const runsButtons = Array.from(document.querySelectorAll("[data-runs]"));
@@ -260,37 +259,23 @@
     return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
   }
 
-  async function post(url, body) {
-    if (busy) return;
-    busy = true;
-    hideError();
-    try {
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-CSRFToken": csrf,
-        },
-        body: JSON.stringify(body),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (response.status === 409) {
-        showError("The match changed. Reloading the latest state.");
-        setTimeout(() => window.location.reload(), 900);
-        return false;
-      }
-      if (!response.ok) {
-        showError(data.error?.message || "Could not save the delivery.");
-        return false;
-      }
-      renderState(data);
-      return true;
-    } catch (error) {
-      showError("Network error. The delivery was not confirmed.");
+  const waiting = connectScoreQueue({
+    root,
+    csrf,
+    getVersion: () => version,
+    onState: renderState,
+    showError,
+  });
+
+  // The next ball depends on this one (strike, bowler, end of the over), and only the
+  // server works that out. So one ball can wait for a connection, but not a second.
+  async function post(url, body, label) {
+    if (waiting.queue.items.length) {
+      showError("The last ball is waiting for a connection. Record the next one after it is sent.");
       return false;
-    } finally {
-      busy = false;
     }
+    hideError();
+    return waiting.post(url, body, label);
   }
 
   function selectRuns(value) {
@@ -351,11 +336,16 @@
     if (!card.current.bowler_id) {
       payload.new_bowler_id = Number(bowlerSelect?.value || 0) || null;
     }
-    const saved = await post(deliveriesUrl, {
-      client_uuid: uuid(),
-      expected_version: version,
-      payload,
-    });
+    const label = [
+      `${payload.runs_batter + payload.extras_runs} runs`,
+      payload.extras_type?.replace("_", " "),
+      payload.is_wicket && "wicket",
+    ];
+    const saved = await post(
+      deliveriesUrl,
+      { client_uuid: uuid(), payload },
+      label.filter(Boolean).join(" · "),
+    );
     if (saved) {
       selectRuns(0);
       if (extrasType) extrasType.value = "";
@@ -368,20 +358,21 @@
   });
 
   document.getElementById("undo-delivery")?.addEventListener("click", async () => {
+    if (waiting.queue.removeLast()) return;
     const reason = prompt("Reason for the correction?", "Scorer correction");
     if (reason === null) return;
-    await post(undoUrl, {
-      client_uuid: uuid(),
-      expected_version: version,
-      reason: reason || "Scorer correction",
-    });
+    await post(
+      undoUrl,
+      { client_uuid: uuid(), reason: reason || "Scorer correction" },
+      "Undo",
+    );
   });
 
   window.addEventListener("online", updateNetwork);
   window.addEventListener("offline", updateNetwork);
 
   setInterval(async () => {
-    if (!navigator.onLine || busy) return;
+    if (!navigator.onLine || waiting.queue.items.length) return;
     try {
       const response = await fetch(stateUrl, {
         headers: etag ? { "If-None-Match": etag } : {},
