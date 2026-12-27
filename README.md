@@ -180,3 +180,7 @@ The interface uses **Hind Siliguri**, bundled locally under the SIL Open Font Li
 - Email delivery is not configured, so there is no email verification or self-service password reset in the first release.
 - Bengali interface strings are maintained in the repository; native-speaker review is recommended before a public launch.
 - Performance figures are measured on the development machine and are not production claims.
+
+## Licence
+
+[MIT](LICENSE). The Hind Siliguri font has its own licence, the SIL Open Font License.
