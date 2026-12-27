@@ -18,6 +18,22 @@ GramScore lets organizers run village and neighborhood competitions, lets scorer
 
 Not built yet: public player and team pages. [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md) has the history.
 
+## How it fits together
+
+```mermaid
+flowchart TD
+    S[Scorer's phone] --> Q[Queue on the phone]
+    Q -->|in order, each once| F[Flask]
+    F --> E[Match events]
+    E --> R[Score, clock, standings]
+    R --> K[Winner moves to the next round]
+    E --> DB[(PostgreSQL)]
+    R --> DB
+    A[Administrator] -->|teams, fixtures, rules| F
+    DB --> P[Public score pages]
+    V[Spectator, no account] -->|asks again every 5 seconds| P
+```
+
 ## Try it with demo data
 
 After the installation below:
